@@ -1,0 +1,1420 @@
+{
+ "version": "0.1",
+ "skill_code": "HI02H02_L01_S01",
+ "lo_code": "HI02H02_L01",
+ "grade": "02",
+ "attribute": "H02",
+ "skill_type": "CORE",
+ "part_label": "",
+ "medium": "hi",
+ "title": {
+  "hi": "तेज़ चला मेले में",
+  "en": "Tez goes to the fair (story reading + comprehension)"
+ },
+ "subtitle_hi": "",
+ "theme": "toybox",
+ "skill_description_hi": "कहानी को पढ़ता है और कहानी की घटनाओं, पात्रों और उनके क्रम से जुड़े प्रश्नों के उत्तर देता है।",
+ "landing_audio": "vo_landing",
+ "landing_hero": {
+  "kind": "image",
+  "src": "assets/Images/scn_title.webp?v=__IMG_V_STAMP__",
+  "title_first": true
+ },
+ "phase_transition_audio": {
+  "tutorial": "vo_pt_tutorial",
+  "guided": "vo_pt_guided",
+  "practice": "vo_pt_practice"
+ },
+ "phase_transition_title": {
+  "tutorial": "चलिए, शुरू करें!",
+  "guided": "चलिए, साथ में करें!",
+  "practice": "अब आपकी बारी!"
+ },
+ "phase_distribution": {
+  "tutorial": 13,
+  "guided": 3,
+  "practice": 2
+ },
+ "ui_sfx": {
+  "play": "sfx_play_button",
+  "next": "sfx_next_button"
+ },
+ "gate": {
+  "at": {},
+  "title_cue_ms": {
+   "tutorial": 0,
+   "guided": 0,
+   "practice": 0
+  }
+ },
+ "scaffold_rules": {
+  "nudge_timeout_ms": {
+   "tutorial": 13000,
+   "guided": 13000,
+   "practice": 13000
+  },
+  "idle_vo_replay_ms": 13000,
+  "max_attempts": 3,
+  "hint_levels": 3,
+  "hand_on_attempt": 3,
+  "hand_on_hint3": true,
+  "lock_after_hint3": true,
+  "reveal_on_attempt": null,
+  "silent_on_late_correct": false
+ },
+ "signals_expected": [
+  "slide_entered",
+  "slide_completed",
+  "evidence_qa_first_try",
+  "picture_order_first_try",
+  "answer_wrong",
+  "hint_shown",
+  "phase_transition",
+  "mastery_score",
+  "lesson_completed"
+ ],
+ "_emoji_fallback": {
+  "scn_cover": "🎡",
+  "obj_wolf": "🐺",
+  "obj_bear": "🐻",
+  "obj_rabbit": "🐰",
+  "obj_ducks": "🐥",
+  "obj_icecream": "🍦",
+  "obj_balloons": "🎈",
+  "obj_jhoola": "🎡"
+ },
+ "assets": {
+  "audio": {
+   "vo_cel_prompt": "assets/Audio/vo_cel_prompt.ogg",
+   "vo_hint1": "assets/Audio/vo_hint1.ogg",
+   "vo_landing": "assets/Audio/vo_landing.ogg",
+   "vo_nav_nudge": "assets/Audio/vo_nav_nudge.ogg",
+   "vo_pt_guided": "assets/Audio/vo_pt_guided.ogg",
+   "vo_pt_practice": "assets/Audio/vo_pt_practice.ogg",
+   "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.ogg",
+   "vo_q1_h3": "assets/Audio/vo_q1_h3.ogg",
+   "vo_q1_ok": "assets/Audio/vo_q1_ok.ogg",
+   "vo_q1_opt1": "assets/Audio/vo_q1_opt1.ogg",
+   "vo_q1_opt2": "assets/Audio/vo_q1_opt2.ogg",
+   "vo_q1_opt3": "assets/Audio/vo_q1_opt3.ogg",
+   "vo_q1_prompt": "assets/Audio/vo_q1_prompt.ogg",
+   "vo_q2_h3": "assets/Audio/vo_q2_h3.ogg",
+   "vo_q2_ok": "assets/Audio/vo_q2_ok.ogg",
+   "vo_q2_opt1": "assets/Audio/vo_q2_opt1.ogg",
+   "vo_q2_opt2": "assets/Audio/vo_q2_opt2.ogg",
+   "vo_q2_opt3": "assets/Audio/vo_q2_opt3.ogg",
+   "vo_q2_prompt": "assets/Audio/vo_q2_prompt.ogg",
+   "vo_q3_h3": "assets/Audio/vo_q3_h3.ogg",
+   "vo_q3_ok": "assets/Audio/vo_q3_ok.ogg",
+   "vo_q3_opt1": "assets/Audio/vo_q3_opt1.ogg",
+   "vo_q3_opt2": "assets/Audio/vo_q3_opt2.ogg",
+   "vo_q3_opt3": "assets/Audio/vo_q3_opt3.ogg",
+   "vo_q3_prompt": "assets/Audio/vo_q3_prompt.ogg",
+   "vo_q4_h3": "assets/Audio/vo_q4_h3.ogg",
+   "vo_q4_ok": "assets/Audio/vo_q4_ok.ogg",
+   "vo_q4_opt1": "assets/Audio/vo_q4_opt1.ogg",
+   "vo_q4_opt2": "assets/Audio/vo_q4_opt2.ogg",
+   "vo_q4_opt3": "assets/Audio/vo_q4_opt3.ogg",
+   "vo_q4_prompt": "assets/Audio/vo_q4_prompt.ogg",
+   "vo_q5_h3": "assets/Audio/vo_q5_h3.ogg",
+   "vo_q5_ok": "assets/Audio/vo_q5_ok.ogg",
+   "vo_q5_opt1": "assets/Audio/vo_q5_opt1.ogg",
+   "vo_q5_opt2": "assets/Audio/vo_q5_opt2.ogg",
+   "vo_q5_opt3": "assets/Audio/vo_q5_opt3.ogg",
+   "vo_q5_prompt": "assets/Audio/vo_q5_prompt.ogg",
+   "vo_q6_h3": "assets/Audio/vo_q6_h3.ogg",
+   "vo_q6_ok": "assets/Audio/vo_q6_ok.ogg",
+   "vo_q6_opt1": "assets/Audio/vo_q6_opt1.ogg",
+   "vo_q6_opt2": "assets/Audio/vo_q6_opt2.ogg",
+   "vo_q6_opt3": "assets/Audio/vo_q6_opt3.ogg",
+   "vo_q6_prompt": "assets/Audio/vo_q6_prompt.ogg",
+   "vo_q7_h1": "assets/Audio/vo_q7_h1.ogg",
+   "vo_q7_h3": "assets/Audio/vo_q7_h3.ogg",
+   "vo_q7_ok": "assets/Audio/vo_q7_ok.ogg",
+   "vo_q7_opt1": "assets/Audio/vo_q7_opt1.ogg",
+   "vo_q7_opt2": "assets/Audio/vo_q7_opt2.ogg",
+   "vo_q7_opt3": "assets/Audio/vo_q7_opt3.ogg",
+   "vo_q7_prompt": "assets/Audio/vo_q7_prompt.ogg",
+   "vo_q8_h2": "assets/Audio/vo_q8_h2.ogg",
+   "vo_q8_h3": "assets/Audio/vo_q8_h3.ogg",
+   "vo_q8_item1": "assets/Audio/vo_q8_item1.ogg",
+   "vo_q8_item2": "assets/Audio/vo_q8_item2.ogg",
+   "vo_q8_item3": "assets/Audio/vo_q8_item3.ogg",
+   "vo_q8_item4": "assets/Audio/vo_q8_item4.ogg",
+   "vo_q8_ok": "assets/Audio/vo_q8_ok.ogg",
+   "vo_q8_prompt": "assets/Audio/vo_q8_prompt.ogg",
+   "vo_s01": "assets/Audio/vo_s01.ogg",
+   "vo_s02": "assets/Audio/vo_s02.ogg",
+   "vo_s03_lead": "assets/Audio/vo_s03_lead.ogg",
+   "vo_s03_say": "assets/Audio/vo_s03_say.ogg",
+   "vo_s04_lead": "assets/Audio/vo_s04_lead.ogg",
+   "vo_s04_say": "assets/Audio/vo_s04_say.ogg",
+   "vo_s05_say": "assets/Audio/vo_s05_say.ogg",
+   "vo_s06": "assets/Audio/vo_s06.ogg",
+   "vo_s07": "assets/Audio/vo_s07.ogg",
+   "vo_s08": "assets/Audio/vo_s08.ogg",
+   "vo_s09": "assets/Audio/vo_s09.ogg",
+   "vo_s10": "assets/Audio/vo_s10.ogg",
+   "vo_s11": "assets/Audio/vo_s11.ogg",
+   "vo_s12": "assets/Audio/vo_s12.ogg",
+   "vo_s13": "assets/Audio/vo_s13.ogg",
+   "vo_try_again": "assets/Audio/vo_try_again.ogg",
+   "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
+   "sfx_correct": "assets/Audio/sfx_correct.ogg",
+   "sfx_wrong": "assets/Audio/sfx_wrong.ogg",
+   "sfx_tap": "assets/Audio/sfx_tap.ogg",
+   "sfx_pop": "assets/Audio/sfx_pop.ogg",
+   "sfx_fb_correct": "assets/Audio/sfx_fb_correct.ogg",
+   "sfx_fb_incorrect": "assets/Audio/sfx_fb_incorrect.ogg",
+   "sfx_play_button": "assets/Audio/sfx_play_button.ogg",
+   "sfx_next_button": "assets/Audio/sfx_next_button.ogg",
+   "sfx_whoosh": "assets/Audio/sfx_whoosh.ogg",
+   "sfx_dumdum": "assets/Audio/sfx_dumdum.ogg",
+   "sfx_dumdum2": "assets/Audio/sfx_dumdum2.ogg",
+   "sfx_ducks": "assets/Audio/sfx_ducks.ogg",
+   "sfx_river": "assets/Audio/sfx_river.ogg",
+   "sfx_drum": "assets/Audio/sfx_drum.ogg",
+   "sfx_noori": "assets/Audio/sfx_noori.ogg",
+   "sfx_skate": "assets/Audio/sfx_skate.ogg"
+  },
+  "audio_text": {
+   "vo_s01": "तेज़ पेड़ के नीचे लेटा आराम कर रहा था।",
+   "vo_s02": "अरे! ये कैसी आवाज़ है?",
+   "vo_s03_lead": "नूरी ने कहा,",
+   "vo_s03_say": "अरे! तुम्हें नहीं पता? आज मेला लगा है।",
+   "vo_s04_lead": "तेज़ ने पूछा,",
+   "vo_s04_say": "मेला! कहाँ? और वहाँ पहुँचना कैसे है?",
+   "vo_s05_say": "चलो मेरे साथ, रास्ता मैं बताती हूँ।",
+   "vo_s06": "नूरी और तेज़ जंगल के रास्ते मेले को चले, गाते-गाते आगे बढ़े।",
+   "vo_s07": "चलते-चलते नदी नज़र आई, नीले पानी में लहरें छाईं।",
+   "vo_s08": "नदी किनारे भेड़िया सोया, उसे देखकर चैन खोया।",
+   "vo_s09": "दूर देखा, पुल था आगे, उस पर चढ़कर झटपट भागे।",
+   "vo_s10": "छप-छप करती बत्तखें प्यारी, एक, दो और तीन हैं सारी।",
+   "vo_s11": "फूलों वाली राह अपनाई, डम-डम की आवाज़ फिर से आई।",
+   "vo_s12": "खेल-खिलौनों का मेला आया,",
+   "vo_s13": "पर तेज़ को झूला ही भाया।",
+   "vo_hint1": "फिर से कोशिश कीजिए, कहानी याद कीजिए।",
+   "vo_q1_opt1": "पेड़ के नीचे आराम से लेटा था",
+   "vo_q1_opt2": "नदी में तैर रहा था",
+   "vo_q1_opt3": "मेले में झूला झूल रहा था",
+   "vo_q1_prompt": "कहानी की शुरुआत में तेज़ क्या कर रहा था?",
+   "vo_q1_h3": "कहानी की शुरुआत में तेज़, पेड़ के नीचे आराम से लेटा था। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_q1_ok": "शाबाश! कहानी की शुरुआत में तेज़, पेड़ के नीचे आराम से लेटा था।",
+   "vo_q2_opt1": "जंगल के रास्ते",
+   "vo_q2_opt2": "समुद्र के रास्ते",
+   "vo_q2_opt3": "रेलगाड़ी से",
+   "vo_q2_prompt": "मेले तक पहुँचने के लिए तेज़ और नूरी किस रास्ते से गए थे?",
+   "vo_q2_h3": "तेज़ और नूरी जंगल के रास्ते से मेले को गए थे। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_q2_ok": "शाबाश! तेज़ और नूरी जंगल के रास्ते से मेले को गए थे।",
+   "vo_q3_opt1": "सोए हुए भेड़िये को",
+   "vo_q3_opt2": "सोए हुए शेर को",
+   "vo_q3_opt3": "सोए हुए हाथी को",
+   "vo_q3_prompt": "तेज़ और नूरी पगडंडी पर किसे देखकर डर गए थे?",
+   "vo_q3_h3": "तेज़ और नूरी सोए हुए भेड़िये को देखकर डर गए थे। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_q3_ok": "शाबाश! तेज़ और नूरी सोए हुए भेड़िये को देखकर डर गए थे।",
+   "vo_q4_opt1": "लकड़ी के पुल से",
+   "vo_q4_opt2": "नदी में तैरकर",
+   "vo_q4_opt3": "नाव में बैठकर",
+   "vo_q4_prompt": "तेज़ और नूरी ने नदी कैसे पार की?",
+   "vo_q4_h3": "तेज़ और नूरी ने लकड़ी के पुल से नदी पार की थी। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_q4_ok": "शाबाश! तेज़ और नूरी ने लकड़ी के पुल से नदी पार की थी।",
+   "vo_q5_opt1": "बत्तख के बच्चे",
+   "vo_q5_opt2": "छोटी मछलियाँ",
+   "vo_q5_opt3": "मगरमच्छ के बच्चे",
+   "vo_q5_prompt": "तेज़ और नूरी को नदी में क्या तैरते हुए दिखे?",
+   "vo_q5_h3": "तेज़ और नूरी को नदी में बत्तख के बच्चे तैरते हुए दिखे थे। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_q5_ok": "शाबाश! तेज़ और नूरी को नदी में बत्तख के बच्चे तैरते हुए दिखे थे।",
+   "vo_q6_opt1": "आइसक्रीम",
+   "vo_q6_opt2": "गुब्बारे",
+   "vo_q6_opt3": "झूला",
+   "vo_q6_prompt": "मेले में पहुँचकर तेज़ को क्या भाया?",
+   "vo_q6_h3": "तेज़ को मेले में झूला भाया। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_q6_ok": "शाबाश! तेज़ को मेले में झूला भाया।",
+   "vo_q7_opt1": "बहुत ख़ुश और रोमांचित है",
+   "vo_q7_opt2": "डरा हुआ है",
+   "vo_q7_opt3": "झूला पसंद नहीं आया",
+   "vo_q7_prompt": "चरखी में बैठे तेज़ का चेहरा देखकर पता चलता है कि वह — बहुत ख़ुश और रोमांचित है, डरा हुआ है, या उसे झूला पसंद नहीं आया?",
+   "vo_q7_h1": "फिर से कोशिश कीजिए, चित्र को ध्यान से देखिए।",
+   "vo_q7_h3": "चरखी में बैठकर तेज़ बहुत ख़ुश और रोमांचित लग रहा है। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_q7_ok": "शाबाश! चरखी में बैठकर तेज़ बहुत ख़ुश और रोमांचित लग रहा है।",
+   "vo_q8_prompt": "इन घटनाओं को सही क्रम में लगाओ। जो पहले हुआ, उस चित्र पर पहले टैप करो।",
+   "vo_q8_h2": "हर चित्र को ध्यान से देखिए और सुनिए।",
+   "vo_q8_h3": "कहानी में पहले तेज़ पेड़ के नीचे बैठा था। फिर तेज़ और नूरी को रास्ते में भेड़िया दिखा। फिर तेज़ और नूरी ने नदी में बत्तखें देखीं। आखिर में तेज़ और नूरी मेले पहुँचे।",
+   "vo_q8_ok": "शाबाश! आपने कहानी की सभी घटनाओं को क्रम से लगा दिया।",
+   "vo_q8_item1": "तेज़ पेड़ के नीचे बैठा था।",
+   "vo_q8_item2": "रास्ते में भेड़िया दिखा।",
+   "vo_q8_item3": "नदी में बत्तखें देखीं।",
+   "vo_q8_item4": "तेज़ और नूरी मेले पहुँचे।",
+   "vo_cel_prompt": "शाबाश! आपने कर दिखाया।",
+   "vo_landing": "नमस्ते दोस्त, मैं हूँ स्विफ्टी। आज हम एक कहानी पढ़ेंगे — तेज़ चला मेले में।",
+   "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
+   "vo_try_again": "फिर से कोशिश कीजिए।",
+   "vo_pt_tutorial": "ध्यान से देखिए और मेरे साथ पढ़िए, चलिए शुरू करें।",
+   "vo_pt_guided": "बहुत बढ़िया! अब हम साथ मिलकर शुरू करते हैं। चलिए, साथ में करें!",
+   "vo_pt_practice": "शाबाश! अब आपकी बारी।"
+  },
+  "image": {
+   "fx_dum": "assets/Images/fx_dum.webp",
+   "fx_dum_far": "assets/Images/fx_dum_far.webp",
+   "fx_elephant": "assets/Images/fx_elephant.webp",
+   "fx_hmm": "assets/Images/fx_hmm.webp",
+   "obj_baby_crocs": "assets/Images/obj_baby_crocs.webp",
+   "obj_balloons": "assets/Images/obj_balloons.webp",
+   "obj_boat": "assets/Images/obj_boat.webp",
+   "obj_ducks": "assets/Images/obj_ducks.webp",
+   "obj_elephant_sleep": "assets/Images/obj_elephant_sleep.webp",
+   "obj_fish": "assets/Images/obj_fish.webp",
+   "obj_icecream": "assets/Images/obj_icecream.webp",
+   "obj_jhoola": "assets/Images/obj_jhoola.webp",
+   "obj_lion_sleep": "assets/Images/obj_lion_sleep.webp",
+   "obj_swimming": "assets/Images/obj_swimming.webp",
+   "obj_wolf": "assets/Images/obj_wolf.webp",
+   "scn_bridge": "assets/Images/scn_bridge.webp",
+   "scn_ducks": "assets/Images/scn_ducks.webp",
+   "scn_dum": "assets/Images/scn_dum.webp",
+   "scn_fair": "assets/Images/scn_fair.webp",
+   "scn_flowers": "assets/Images/scn_flowers.webp",
+   "scn_noori": "assets/Images/scn_noori.webp",
+   "scn_path": "assets/Images/scn_path.webp",
+   "scn_q_bridge": "assets/Images/scn_q_bridge.webp",
+   "scn_q_ducks": "assets/Images/scn_q_ducks.webp",
+   "scn_q_fair": "assets/Images/scn_q_fair.webp",
+   "scn_q_river": "assets/Images/scn_q_river.webp",
+   "scn_q_swing": "assets/Images/scn_q_swing.webp",
+   "scn_q_tree": "assets/Images/scn_q_tree.webp",
+   "scn_q_wolf": "assets/Images/scn_q_wolf.webp",
+   "scn_river": "assets/Images/scn_river.webp",
+   "scn_swing": "assets/Images/scn_swing.webp",
+   "scn_title": "assets/Images/scn_title.webp",
+   "scn_tree": "assets/Images/scn_tree.webp",
+   "scn_walk": "assets/Images/scn_walk.webp",
+   "scn_wolf": "assets/Images/scn_wolf.webp"
+  },
+  "audio_ext": "ogg",
+  "img_ext": "webp"
+ },
+ "slides": [
+  {
+   "id": "R1",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_tree",
+    "words": [
+     "तेज़",
+     "पेड़",
+     "के",
+     "नीचे",
+     "लेटा",
+     "आराम",
+     "कर",
+     "रहा",
+     "था।"
+    ],
+    "narration": [
+     "vo_s01"
+    ],
+    "cues": [
+     [
+      270,
+      730,
+      1070,
+      1200,
+      1450,
+      1845,
+      2500,
+      2770,
+      3190
+     ]
+    ],
+    "sfx": "sfx_birds",
+    "overlays": [
+     {
+      "img": "fx_hmm",
+      "x": 565,
+      "y": 405,
+      "w": 440,
+      "h": 130
+     }
+    ]
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 1",
+   "dev_label": "Story 1 (p4) · तेज़ पेड़ के नीचे लेटा …"
+  },
+  {
+   "id": "R2",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_dum",
+    "words": [
+     "अरे!",
+     "यह",
+     "कैसी",
+     "आवाज़",
+     "है?",
+     "डम-डम!",
+     "डम-डम!"
+    ],
+    "narration": [
+     "vo_s02"
+    ],
+    "cues": [
+     [
+      270,
+      870,
+      1255,
+      1435,
+      1965
+     ]
+    ],
+    "overlays": [
+     {
+      "img": "fx_dum",
+      "x": 1145,
+      "y": 0,
+      "w": 760,
+      "h": 497,
+      "beat": true
+     }
+    ],
+    "sfx_after": "sfx_dumdum",
+    "tail_cues": [
+     150,
+     1300
+    ],
+    "tail_ms": 2600
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 2",
+   "dev_label": "Story 2 (p5) · अरे! यह कैसी आवाज़ है? …"
+  },
+  {
+   "id": "R3",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_noori",
+    "words": [
+     "नूरी",
+     "ने",
+     "कहा,",
+     "“अरे!",
+     "तुम्हें",
+     "नहीं",
+     "पता?",
+     "आज",
+     "मेला",
+     "लगा",
+     "है।”"
+    ],
+    "narration": [
+     "vo_s03_lead",
+     "vo_s03_say"
+    ],
+    "cues": [
+     [
+      300,
+      610,
+      915
+     ],
+     [
+      270,
+      1070,
+      1425,
+      1725,
+      2430,
+      2660,
+      3195,
+      3405
+     ]
+    ],
+    "sfx": "sfx_noori"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 3",
+   "dev_label": "Story 3 (p6) · नूरी ने कहा, “अरे! तुम्हें …"
+  },
+  {
+   "id": "R4",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_noori",
+    "words": [
+     "तेज़",
+     "ने",
+     "पूछा,",
+     "“मेला!",
+     "कहाँ?",
+     "और",
+     "वहाँ",
+     "पहुँचना",
+     "कैसे",
+     "है?”"
+    ],
+    "narration": [
+     "vo_s04_lead",
+     "vo_s04_say"
+    ],
+    "cues": [
+     [
+      270,
+      580,
+      845
+     ],
+     [
+      280,
+      1430,
+      2250,
+      2460,
+      2825,
+      3320,
+      3535
+     ]
+    ]
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 4",
+   "dev_label": "Story 4 (p7) · तेज़ ने पूछा, “मेला! कहाँ? …"
+  },
+  {
+   "id": "R5",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_path",
+    "words": [
+     "नूरी",
+     "ने",
+     "कहा,",
+     "“चलो",
+     "मेरे",
+     "साथ,",
+     "मैं",
+     "रास्ता",
+     "बताती",
+     "हूँ।”"
+    ],
+    "narration": [
+     "vo_s03_lead",
+     "vo_s05_say"
+    ],
+    "cues": [
+     [
+      300,
+      610,
+      915
+     ],
+     [
+      320,
+      577,
+      890,
+      1440,
+      1710,
+      2230,
+      2550
+     ]
+    ]
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 5",
+   "dev_label": "Story 5 (p8) · नूरी ने कहा, “चलो मेरे …"
+  },
+  {
+   "id": "R6",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_walk",
+    "words": [
+     "नूरी",
+     "और",
+     "तेज़",
+     "जंगल",
+     "के",
+     "रास्ते",
+     "मेले",
+     "को",
+     "चले,",
+     "गाते-गाते",
+     "आगे",
+     "बढ़े।"
+    ],
+    "narration": [
+     "vo_s06"
+    ],
+    "cues": [
+     [
+      290,
+      740,
+      935,
+      1445,
+      1780,
+      2155,
+      2535,
+      3040,
+      3170,
+      3860,
+      4595,
+      4865
+     ]
+    ],
+    "sfx": "sfx_skate"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 6",
+   "dev_label": "Story 6 (p9) · नूरी और तेज़ जंगल के …"
+  },
+  {
+   "id": "R7",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_river",
+    "words": [
+     "चलते-चलते",
+     "नदी",
+     "नज़र",
+     "आई,",
+     "नीले",
+     "पानी",
+     "में",
+     "लहरें",
+     "छाईं।"
+    ],
+    "narration": [
+     "vo_s07"
+    ],
+    "cues": [
+     [
+      280,
+      1040,
+      1425,
+      1755,
+      2540,
+      3040,
+      3250,
+      3545,
+      4185
+     ]
+    ],
+    "sfx": "sfx_river"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 7",
+   "dev_label": "Story 7 (p10) · चलते-चलते नदी नज़र आई, नीले …"
+  },
+  {
+   "id": "R8",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_wolf",
+    "words": [
+     "नदी",
+     "किनारे",
+     "भेड़िया",
+     "सोया,",
+     "उसे",
+     "देखकर",
+     "चैन",
+     "खोया।"
+    ],
+    "narration": [
+     "vo_s08"
+    ],
+    "cues": [
+     [
+      260,
+      665,
+      1355,
+      1890,
+      2660,
+      3020,
+      3660,
+      4105
+     ]
+    ],
+    "sfx": "sfx_snore"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 8",
+   "dev_label": "Story 8 (p11) · नदी किनारे भेड़िया सोया, उसे …"
+  },
+  {
+   "id": "R9",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_bridge",
+    "words": [
+     "दूर",
+     "देखा,",
+     "पुल",
+     "था",
+     "आगे,",
+     "उस",
+     "पर",
+     "चढ़कर",
+     "झटपट",
+     "भागे।"
+    ],
+    "narration": [
+     "vo_s09"
+    ],
+    "cues": [
+     [
+      250,
+      820,
+      1690,
+      1950,
+      2194,
+      2970,
+      3240,
+      3495,
+      4080,
+      4650
+     ]
+    ],
+    "sfx": "sfx_bridge_steps"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 9",
+   "dev_label": "Story 9 (p12) · दूर देखा, पुल था आगे, …"
+  },
+  {
+   "id": "R10",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_ducks",
+    "words": [
+     "छप-छप",
+     "करती",
+     "बत्तखें",
+     "प्यारी,",
+     "एक-दो",
+     "और",
+     "तीन",
+     "हैं",
+     "सारी।"
+    ],
+    "narration": [
+     "vo_s10"
+    ],
+    "cues": [
+     [
+      260,
+      980,
+      1545,
+      2160,
+      3050,
+      3725,
+      4265,
+      4856,
+      5200
+     ]
+    ],
+    "sfx": "sfx_ducks"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 10",
+   "dev_label": "Story 10 (p13) · छप-छप करती बत्तखें प्यारी, एक-दो …"
+  },
+  {
+   "id": "R11",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_flowers",
+    "words": [
+     "फूलों",
+     "वाली",
+     "राह",
+     "अपनाई,",
+     "डम-डम",
+     "की",
+     "आवाज़",
+     "फिर",
+     "से",
+     "आई।"
+    ],
+    "narration": [
+     "vo_s11"
+    ],
+    "cues": [
+     [
+      260,
+      648,
+      1030,
+      1510,
+      2650,
+      3275,
+      3485,
+      4070,
+      4375,
+      4505
+     ]
+    ],
+    "sfx": "sfx_breeze",
+    "overlays": [
+     {
+      "img": "fx_dum_far",
+      "x": 1340,
+      "y": 15,
+      "w": 580,
+      "h": 330,
+      "late": true
+     }
+    ],
+    "sfx_after": "sfx_dumdum2"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 11",
+   "dev_label": "Story 11 (p14) · फूलों वाली राह अपनाई, डम-डम …"
+  },
+  {
+   "id": "R12",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_fair",
+    "words": [
+     "खेल-खिलौनों",
+     "का",
+     "मेला",
+     "आया।"
+    ],
+    "narration": [
+     "vo_s12"
+    ],
+    "cues": [
+     [
+      300,
+      1365,
+      1550,
+      2036
+     ]
+    ],
+    "overlays": [
+     {
+      "img": "fx_elephant",
+      "x": 1177,
+      "y": 477,
+      "w": 395,
+      "h": 339,
+      "flip": true
+     }
+    ],
+    "sfx": "sfx_drum"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 12",
+   "dev_label": "Story 12 (p15) · खेल-खिलौनों का मेला आया।"
+  },
+  {
+   "id": "R13",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "STORY_READALONG",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "image": "scn_swing",
+    "words": [
+     "पर",
+     "तेज़",
+     "को",
+     "झूला",
+     "ही",
+     "भाया।"
+    ],
+    "narration": [
+     "vo_s13"
+    ],
+    "cues": [
+     [
+      250,
+      575,
+      1000,
+      1240,
+      1835,
+      1965
+     ]
+    ],
+    "sfx": "sfx_fair"
+   },
+   "dev_group": "Story · PDF p4–16",
+   "dev_short": "Story 13",
+   "dev_label": "Story 13 (p16) · पर तेज़ को झूला ही …"
+  },
+  {
+   "id": "Q1",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "EVIDENCE_QA",
+   "prompt_hi": "कहानी की शुरुआत में तेज़ क्या कर रहा था?",
+   "audio": {
+    "prompt": "vo_q1_prompt",
+    "hint1": "vo_hint1",
+    "hint": "vo_q1_h3",
+    "correct": "vo_q1_ok"
+   },
+   "data": {
+    "options": [
+     {
+      "label_hi": "पेड़ के नीचे आराम से लेटा था",
+      "audio": "vo_q1_opt1",
+      "img": "scn_q_tree",
+      "correct": true
+     },
+     {
+      "label_hi": "नदी में तैर रहा था",
+      "audio": "vo_q1_opt2",
+      "img": "scn_q_river"
+     },
+     {
+      "label_hi": "मेले में झूला झूल रहा था",
+      "audio": "vo_q1_opt3",
+      "img": "scn_q_swing"
+     }
+    ]
+   },
+   "dev_group": "Guided questions · PDF p18–20",
+   "dev_short": "Guided 1",
+   "dev_label": "Guided 1 (p18) · कहानी की शुरुआत में तेज़ …"
+  },
+  {
+   "id": "Q2",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "EVIDENCE_QA",
+   "prompt_hi": "मेले तक पहुँचने के लिए तेज़ और नूरी किस रास्ते से गए थे?",
+   "audio": {
+    "prompt": "vo_q2_prompt",
+    "hint1": "vo_hint1",
+    "hint": "vo_q2_h3",
+    "correct": "vo_q2_ok"
+   },
+   "data": {
+    "options": [
+     {
+      "label_hi": "जंगल के रास्ते",
+      "audio": "vo_q2_opt1",
+      "correct": true
+     },
+     {
+      "label_hi": "समुद्र के रास्ते",
+      "audio": "vo_q2_opt2"
+     },
+     {
+      "label_hi": "रेलगाड़ी से",
+      "audio": "vo_q2_opt3"
+     }
+    ],
+    "stim_img": "scn_walk"
+   },
+   "dev_group": "Guided questions · PDF p18–20",
+   "dev_short": "Guided 2",
+   "dev_label": "Guided 2 (p19) · मेले तक पहुँचने के लिए …"
+  },
+  {
+   "id": "Q3",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "EVIDENCE_QA",
+   "prompt_hi": "तेज़ और नूरी पगडंडी पर किसे देखकर डर गए थे?",
+   "audio": {
+    "prompt": "vo_q3_prompt",
+    "hint1": "vo_hint1",
+    "hint": "vo_q3_h3",
+    "correct": "vo_q3_ok"
+   },
+   "data": {
+    "options": [
+     {
+      "label_hi": "सोए हुए भेड़िये को",
+      "audio": "vo_q3_opt1",
+      "img": "obj_wolf",
+      "correct": true
+     },
+     {
+      "label_hi": "सोए हुए शेर को",
+      "audio": "vo_q3_opt2",
+      "img": "obj_lion_sleep"
+     },
+     {
+      "label_hi": "सोए हुए हाथी को",
+      "audio": "vo_q3_opt3",
+      "img": "obj_elephant_sleep"
+     }
+    ]
+   },
+   "dev_group": "Guided questions · PDF p18–20",
+   "dev_short": "Guided 3",
+   "dev_label": "Guided 3 (p20) · तेज़ और नूरी पगडंडी पर …"
+  },
+  {
+   "id": "GAME",
+   "phase": "practice",
+   "eis": "enactive",
+   "type": "MAP_GAME",
+   "prompt_hi": "मेले का सफ़र",
+   "audio": {},
+   "data": {
+    "src": "game/index.html?embed=1",
+    "questions": [
+     {
+      "id": "Q4",
+      "kind": "pick",
+      "text": "तेज़ और नूरी ने नदी कैसे पार की?",
+      "voice": "../assets/Audio/vo_q4_prompt.ogg",
+      "hint1": "../assets/Audio/vo_hint1.ogg",
+      "h3": "../assets/Audio/vo_q4_h3.ogg",
+      "ok": "../assets/Audio/vo_q4_ok.ogg",
+      "options": [
+       {
+        "label": "लकड़ी के पुल से",
+        "voice": "../assets/Audio/vo_q4_opt1.ogg",
+        "img": "scn_q_bridge",
+        "correct": true
+       },
+       {
+        "label": "नदी में तैरकर",
+        "voice": "../assets/Audio/vo_q4_opt2.ogg",
+        "img": "obj_swimming",
+        "emoji": "🏊"
+       },
+       {
+        "label": "नाव में बैठकर",
+        "voice": "../assets/Audio/vo_q4_opt3.ogg",
+        "img": "obj_boat",
+        "emoji": "🛶"
+       }
+      ],
+      "page": 21,
+      "celebPage": 22,
+      "tmplY": 118,
+      "textY": 267,
+      "gif": {
+       "src": "Assets/GIF/tez.gif",
+       "x": 745,
+       "y": 262,
+       "w": 429,
+       "h": 556
+      }
+     },
+     {
+      "id": "Q5",
+      "kind": "pick",
+      "text": "तेज़ और नूरी को नदी में क्या तैरते हुए दिखे?",
+      "voice": "../assets/Audio/vo_q5_prompt.ogg",
+      "hint1": "../assets/Audio/vo_hint1.ogg",
+      "h3": "../assets/Audio/vo_q5_h3.ogg",
+      "ok": "../assets/Audio/vo_q5_ok.ogg",
+      "options": [
+       {
+        "label": "बत्तख के बच्चे",
+        "voice": "../assets/Audio/vo_q5_opt1.ogg",
+        "img": "obj_ducks",
+        "correct": true
+       },
+       {
+        "label": "छोटी मछलियाँ",
+        "voice": "../assets/Audio/vo_q5_opt2.ogg",
+        "img": "obj_fish",
+        "emoji": "🐟"
+       },
+       {
+        "label": "मगरमच्छ के बच्चे",
+        "voice": "../assets/Audio/vo_q5_opt3.ogg",
+        "img": "obj_baby_crocs",
+        "emoji": "🐊"
+       }
+      ],
+      "page": 24,
+      "celebPage": 25,
+      "tmplY": 129,
+      "textY": 278,
+      "gif": {
+       "src": "Assets/GIF/noori.gif",
+       "x": 661,
+       "y": 275,
+       "w": 597,
+       "h": 530
+      }
+     },
+     {
+      "id": "Q6",
+      "kind": "pick",
+      "text": "मेले में पहुँचकर तेज़ को क्या भाया?",
+      "voice": "../assets/Audio/vo_q6_prompt.ogg",
+      "hint1": "../assets/Audio/vo_hint1.ogg",
+      "h3": "../assets/Audio/vo_q6_h3.ogg",
+      "ok": "../assets/Audio/vo_q6_ok.ogg",
+      "options": [
+       {
+        "label": "आइसक्रीम",
+        "voice": "../assets/Audio/vo_q6_opt1.ogg",
+        "img": "obj_icecream"
+       },
+       {
+        "label": "गुब्बारे",
+        "voice": "../assets/Audio/vo_q6_opt2.ogg",
+        "img": "obj_balloons"
+       },
+       {
+        "label": "झूला",
+        "voice": "../assets/Audio/vo_q6_opt3.ogg",
+        "img": "obj_jhoola",
+        "correct": true
+       }
+      ],
+      "page": 27,
+      "celebPage": 28,
+      "tmplY": 129,
+      "textY": 277,
+      "gif": {
+       "src": "Assets/GIF/tez.gif",
+       "x": 733,
+       "y": 245,
+       "w": 453,
+       "h": 588
+      }
+     },
+     {
+      "id": "Q7",
+      "kind": "text",
+      "text": "चरखी में बैठे तेज़ का चेहरा देखकर पता चलता है कि वह —",
+      "voice": "../assets/Audio/vo_q7_prompt.ogg",
+      "hint1": "../assets/Audio/vo_q7_h1.ogg",
+      "h3": "../assets/Audio/vo_q7_h3.ogg",
+      "ok": "../assets/Audio/vo_q7_ok.ogg",
+      "options": [
+       {
+        "label": "बहुत ख़ुश और रोमांचित है",
+        "voice": "../assets/Audio/vo_q7_opt1.ogg",
+        "correct": true
+       },
+       {
+        "label": "डरा हुआ है",
+        "voice": "../assets/Audio/vo_q7_opt2.ogg"
+       },
+       {
+        "label": "झूला पसंद नहीं आया",
+        "voice": "../assets/Audio/vo_q7_opt3.ogg"
+       }
+      ],
+      "stim": "scn_swing",
+      "page": 30,
+      "celebPage": 31,
+      "tmplY": 150,
+      "textY": 299,
+      "gif": {
+       "src": "Assets/GIF/noori.gif",
+       "x": 676,
+       "y": 287,
+       "w": 568,
+       "h": 504
+      }
+     },
+     {
+      "id": "Q8",
+      "kind": "order",
+      "text": "इन घटनाओं को सही क्रम में लगाओ।",
+      "voice": "../assets/Audio/vo_q8_prompt.ogg",
+      "hint1": "../assets/Audio/vo_hint1.ogg",
+      "hint2": "../assets/Audio/vo_q8_h2.ogg",
+      "h3": "../assets/Audio/vo_q8_h3.ogg",
+      "ok": "../assets/Audio/vo_q8_ok.ogg",
+      "items": [
+       {
+        "img": "scn_q_tree",
+        "voice": "../assets/Audio/vo_q8_item1.ogg"
+       },
+       {
+        "img": "scn_q_wolf",
+        "voice": "../assets/Audio/vo_q8_item2.ogg"
+       },
+       {
+        "img": "scn_q_ducks",
+        "voice": "../assets/Audio/vo_q8_item3.ogg"
+       },
+       {
+        "img": "scn_q_fair",
+        "voice": "../assets/Audio/vo_q8_item4.ogg"
+       }
+      ],
+      "page": 33,
+      "celebPage": 34,
+      "tmplY": 158,
+      "textY": 307,
+      "gif": {
+       "src": "Assets/GIF/elephant.gif",
+       "x": 621,
+       "y": 225,
+       "w": 677,
+       "h": 629
+      },
+      "celebSfx": {
+       "src": "Assets/Audio/Drum.mp3",
+       "volume": 0.5
+      }
+     }
+    ],
+    "options": [
+     {
+      "label": "लकड़ी के पुल से",
+      "voice": "../assets/Audio/vo_q4_opt1.ogg",
+      "img": "scn_q_bridge",
+      "correct": true
+     },
+     {
+      "label": "नदी में तैरकर",
+      "voice": "../assets/Audio/vo_q4_opt2.ogg",
+      "img": "obj_swimming",
+      "emoji": "🏊"
+     },
+     {
+      "label": "नाव में बैठकर",
+      "voice": "../assets/Audio/vo_q4_opt3.ogg",
+      "img": "obj_boat",
+      "emoji": "🛶"
+     },
+     {
+      "label": "बत्तख के बच्चे",
+      "voice": "../assets/Audio/vo_q5_opt1.ogg",
+      "img": "obj_ducks",
+      "correct": true
+     },
+     {
+      "label": "छोटी मछलियाँ",
+      "voice": "../assets/Audio/vo_q5_opt2.ogg",
+      "img": "obj_fish",
+      "emoji": "🐟"
+     },
+     {
+      "label": "मगरमच्छ के बच्चे",
+      "voice": "../assets/Audio/vo_q5_opt3.ogg",
+      "img": "obj_baby_crocs",
+      "emoji": "🐊"
+     },
+     {
+      "label": "आइसक्रीम",
+      "voice": "../assets/Audio/vo_q6_opt1.ogg",
+      "img": "obj_icecream"
+     },
+     {
+      "label": "गुब्बारे",
+      "voice": "../assets/Audio/vo_q6_opt2.ogg",
+      "img": "obj_balloons"
+     },
+     {
+      "label": "झूला",
+      "voice": "../assets/Audio/vo_q6_opt3.ogg",
+      "img": "obj_jhoola",
+      "correct": true
+     },
+     {
+      "label": "बहुत ख़ुश और रोमांचित है",
+      "voice": "../assets/Audio/vo_q7_opt1.ogg",
+      "correct": true
+     },
+     {
+      "label": "डरा हुआ है",
+      "voice": "../assets/Audio/vo_q7_opt2.ogg"
+     },
+     {
+      "label": "झूला पसंद नहीं आया",
+      "voice": "../assets/Audio/vo_q7_opt3.ogg"
+     }
+    ],
+    "items": [
+     {
+      "img": "scn_q_tree",
+      "voice": "../assets/Audio/vo_q8_item1.ogg"
+     },
+     {
+      "img": "scn_q_wolf",
+      "voice": "../assets/Audio/vo_q8_item2.ogg"
+     },
+     {
+      "img": "scn_q_ducks",
+      "voice": "../assets/Audio/vo_q8_item3.ogg"
+     },
+     {
+      "img": "scn_q_fair",
+      "voice": "../assets/Audio/vo_q8_item4.ogg"
+     }
+    ],
+    "stim_img": "scn_swing"
+   },
+   "dev_group": "Game · PDF p21–26",
+   "dev_label": "Game (p21–26) · मेले का सफ़र (map, Q4–Q8)",
+   "dev_short": "Game"
+  },
+  {
+   "id": "CEL",
+   "phase": "practice",
+   "eis": "iconic",
+   "type": "CELEBRATION",
+   "prompt_hi": "शाबाश! आपने कर दिखाया।",
+   "audio": {
+    "prompt": "vo_cel_prompt"
+   },
+   "data": {},
+   "dev_group": "End · PDF p27",
+   "dev_label": "Celebration (p27)",
+   "dev_short": "End"
+  }
+ ],
+ "end_anim": {
+  "base": "assets/UI/celebration/",
+  "vo": "vo_cel_prompt",
+  "meta": {
+   "cols": 6,
+   "frames": 36,
+   "fw": 329,
+   "fh": 440,
+   "shabaash": {
+    "src": "cel_shabaash.webp",
+    "pre": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "word": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "post": [
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   },
+   "talk": {
+    "src": "cel_talk.webp",
+    "open": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     15,
+     16,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   "idle": {
+    "src": "cel_idle.webp",
+    "loop": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   }
+  },
+  "track": {
+   "bits": "0000000000000000001111111000001111111111111111110000110000001110000000111100000011110000000000001111111111100000000000000000",
+   "step_ms": 25,
+   "ms": 3120
+  }
+ }
+}

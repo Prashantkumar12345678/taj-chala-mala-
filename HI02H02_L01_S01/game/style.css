@@ -1,0 +1,683 @@
+/* =========================================================================
+   तेज़ चला मेले में — Game section (Figma pages 19 → 35)
+   File: 50cpr8RU0OCmDWEJoBKiMn / "First Flow"
+
+   Everything is authored on a fixed 1920 x 1080 artboard using the exact
+   Figma coordinates, then scaled to the viewport, so the layout stays
+   pixel-identical to the design at any screen size. UI chrome (the start
+   gate and the replay button) lives OUTSIDE the artboard and is sized in
+   viewport units, so it is never cropped or blown up by that scaling.
+   ========================================================================= */
+
+/* ---------- The question mark ----------
+   One character, given its own family so that it can be set on its own.
+
+   The design draws the question mark that closes each question in Roboto
+   Medium, and only that: everything in front of it comes from the rest of
+   the stack exactly as it did before. So this is Roboto's Latin cut at 500 —
+   the one weight .q-text is set in — with `unicode-range` narrowed to U+003F
+   alone. A family that covers a single character contributes that character
+   and steps aside for the rest, so leading .q-text's font-family with it
+   puts the mark in Roboto and touches no other glyph: same faces, same
+   baseline. The mark is a hair wider than the one it replaces (34.1 to Baloo
+   Bhai 2's 32.8 of advance at 70px), and since the line is centred the words
+   drift about half a pixel to the left to make room, which no eye can see.
+   It needs no colour of its own: it takes the #fff the question is already
+   set in, which is the white the design asks for it too.
+
+   The story does the same for its speech, at 600; the two cuts sit side by
+   side in fonts/files/ under the family-weight-subset naming, and under the
+   same licence — see fonts/README.md.                                       */
+@font-face{
+  font-family:'Roboto Question';
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url(fonts/files/roboto-500-latin.woff2) format('woff2');
+  unicode-range:U+003F;
+}
+
+:root{
+  --scale-x: 1;
+  --scale-y: 1;
+
+  /* Sampled from the Figma artwork */
+  --wood-dark:   #4a2412;
+  --wood-mid:    #8a4520;
+  --wood-light:  #c9702f;
+  --wood-hi:     #e79a4a;
+  --board-cream: #f6d79b;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html,body{
+  width:100%; height:100%;
+  overflow:hidden;
+  background:#1c2a12;
+  font-family:'Baloo Bhai 2', 'Nirmala UI', system-ui, sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ---------- Scaling shell ----------
+   #stage is a flex item with a hard 1920px width. Without flex:0 0 auto the
+   browser shrinks it to the window width and overflow:hidden then crops the
+   right-hand side of every frame — the artboard MUST never shrink.           */
+#fit{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+  background:#0d1a06;
+  cursor:pointer;
+}
+
+/* The current page art, scaled to cover and blurred, so the area outside the
+   16:9 artboard is filled with the game's own colours instead of black bars. */
+.backdrop{
+  position:absolute; left:-4%; top:-4%;
+  width:108%; height:108%;
+  object-fit:cover;
+  filter:blur(40px) brightness(.66) saturate(1.1);
+  pointer-events:none; user-select:none; -webkit-user-drag:none;
+  transition:opacity .5s ease;
+}
+#fit.fill .backdrop{ opacity:0; }
+
+#stage{
+  position:relative;
+  flex:0 0 auto;                 /* never let flex shrink the artboard */
+  width:1920px; height:1080px;
+  transform-origin:center center;
+  transform:scale(var(--scale-x), var(--scale-y));
+  overflow:hidden;
+  background:#87c440;
+  box-shadow:0 0 70px rgba(0,0,0,.65);
+}
+
+/* ---------- Page plate (exported Figma artwork) ---------- */
+.plate{
+  position:absolute; left:0; top:0;
+  width:1920px; height:1080px;
+  object-fit:cover;
+  user-select:none; -webkit-user-drag:none;
+}
+.plate-next{ opacity:0; transition:opacity .45s ease; }
+.plate-next.show{ opacity:1; }
+
+.layer{
+  position:absolute; inset:0;
+  pointer-events:none;
+}
+
+#mapLayer{ transition:opacity .3s ease; }
+
+/* the "already ridden" trail eraser — sits on the plate, under the icons */
+.erase{
+  position:absolute; left:0; top:0;
+  width:1920px; height:1080px;
+  pointer-events:none;
+  transition:opacity .3s ease;
+}
+
+/* ---------- the travelling skateboard: Noori and Tez riding it ---------- */
+/* #trail carries no pixels: it exists so the script can ask the browser for
+   points along the Figma route with getPointAtLength().                   */
+#trail{
+  position:absolute; left:0; top:0;
+  width:1px; height:1px;
+  opacity:0; overflow:visible; pointer-events:none;
+}
+
+/* #skate is a point — the middle of the deck — and game.js moves it along
+   the route with translate(). The two drawings hang off it, each placed so
+   that its own deck centre lands on that point, and each turns about it.
+
+   --deck is how long the board is on the map, nose to tail. The two files
+   draw the board at different sizes (236px long side on, 214.4px from
+   above), so each is sized from its own deck length: the board stays the
+   same size whichever drawing is showing, and the two line up deck on deck
+   while they crossfade.
+
+   Both drawings come with their own soft shadow painted in, so the old
+   board's CSS drop-shadow is not put back on top of them.                 */
+.skate{
+  --deck:220px;
+  position:absolute; left:0; top:0;
+  width:0; height:0;
+  will-change:transform;
+  pointer-events:none;
+  transition:opacity .3s ease;
+}
+.skate img{
+  position:absolute;
+  display:block;
+  max-width:none;
+  will-change:transform, opacity;
+  user-select:none; -webkit-user-drag:none;
+}
+/* side on — 264 x 125, both facing right; deck 236 long, centred (131, 59) */
+.skate-side{
+  left:  calc(var(--deck) * -131 / 236);
+  top:   calc(var(--deck) *  -59 / 236);
+  width: calc(var(--deck) *  264 / 236);
+  height:calc(var(--deck) *  125 / 236);
+  transform-origin:calc(var(--deck) * 131 / 236) calc(var(--deck) * 59 / 236);
+}
+/* from above — 251 x 277, the deck laid at 60° with its nose up and to the
+   left; deck 214.4 long, centred (123.1, 135.4) */
+.skate-top{
+  left:  calc(var(--deck) * -123.1 / 214.4);
+  top:   calc(var(--deck) * -135.4 / 214.4);
+  width: calc(var(--deck) *  251   / 214.4);
+  height:calc(var(--deck) *  277   / 214.4);
+  transform-origin:calc(var(--deck) * 123.1 / 214.4) calc(var(--deck) * 135.4 / 214.4);
+  opacity:0;
+}
+
+.hidden{ display:none !important; }
+
+/* =========================================================================
+   MAP LAYER  — Figma pages 19 / 20 / 23 / 26 / 29 / 32 / 35
+   Checkpoint frames (image 172/173/187/186/198) live inside "image 170"
+   which sits at (-23, -50); the coordinates below are already absolute.
+   ========================================================================= */
+
+.cp{
+  position:absolute;
+  pointer-events:none;
+  transform-origin:50% 50%;
+}
+.cp img{
+  width:100%; height:100%;
+  object-fit:contain;
+  display:block;
+  -webkit-user-drag:none;
+}
+
+.cp{
+  width:146px;height:146px;box-sizing:border-box;display:grid;place-items:center;
+  border-radius:50%;border:8px solid #fffdf0;background:#fffbee;
+  box-shadow:0 7px 0 #aec073,0 12px 16px #34571635;
+}
+.cp.milestone{color:#26675c;font:800 76px/1 'Baloo 2',sans-serif;padding-top:9px;
+  background:#fffef6;border-color:#fffbdd;box-shadow:inset 0 0 0 4px #aed489,0 6px 0 #98b760,0 9px 10px #34571629}
+.cp.next-stop{background:#167b68;color:white;border-color:white;box-shadow:0 7px 0 #0f6155,0 10px 14px #34571630}
+.cp.sticker{padding:7px;background:#fff8d7;border-color:white}
+.cp.sticker img{min-width:0;min-height:0;filter:drop-shadow(0 3px 2px #704d292b)}
+.cp.pop{ animation:stickerPop 900ms cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes stickerPop{
+  0%   { transform:scale(0) rotate(-35deg); opacity:0; }
+  55%  { transform:scale(1.28) rotate(9deg); opacity:1; }
+  75%  { transform:scale(.94) rotate(-4deg); }
+  100% { transform:scale(1) rotate(0deg); opacity:1; }
+}
+
+/* a soft halo behind a freshly-won sticker */
+.cp-halo{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,244,180,.95) 0%, rgba(255,214,64,.55) 42%, rgba(255,214,64,0) 72%);
+  animation:haloBurst 1.1s ease-out forwards;
+  pointer-events:none;
+}
+@keyframes haloBurst{
+  0%  { transform:scale(.2); opacity:0; }
+  35% { transform:scale(1.05); opacity:1; }
+  100%{ transform:scale(1.7); opacity:0; }
+}
+
+/* =========================================================================
+   QUESTION LAYER — Figma pages 21 / 24 / 27 / 30 / 33
+   ========================================================================= */
+
+#qLayer{ opacity:0; visibility:hidden; transition:opacity .3s ease; }
+#qLayer.on{ opacity:1; visibility:visible; pointer-events:auto; }
+
+/* wooden plaque: image 270, 1262 x 421, horizontally centred */
+.q-tmpl{
+  position:absolute;
+  left:329px;                       /* Figma x for every question page */
+  width:1262px; height:421px;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));
+  -webkit-user-drag:none;
+  transform-origin:50% 50%;
+}
+.q-tmpl.in{ animation:plaqueDrop 620ms cubic-bezier(.22,1.4,.36,1) both; }
+@keyframes plaqueDrop{
+  0%  { transform:translateY(-130px) scale(.82); opacity:0; }
+  60% { transform:translateY(10px)  scale(1.04); opacity:1; }
+  100%{ transform:translateY(0)     scale(1);    opacity:1; }
+}
+
+/* question text: node 358:108 — Baloo Bhai 2 Medium 70px, w1360.
+
+   Set in white, which is the one departure from that node: the design has it
+   in gold, #f7cd54. All five questions are asked on the same dark wooden
+   plaque, and white carries further across a room on it than the gold does —
+   the plank runs about #8a4520 through the middle, where white lands near
+   7:1 against roughly 5:1 for the gold. The drop shadow below stays and does
+   more work now, holding the letters off the lighter grain at either end.
+
+   The "?" that closes each question is the one glyph set apart here — see
+   'Roboto Question' at the top of this file. The font-family below leads
+   with it, and the mark inherits this white. */
+.q-text{
+  position:absolute;
+  left:280px;                        /* Figma x for every question page */
+  width:1360px; height:100px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Roboto Question','Baloo Bhai 2','Nirmala UI',sans-serif;
+  font-weight:500;
+  font-size:70px;
+  line-height:1;
+  color:#fff;
+  text-align:center;
+  word-break:break-word;
+  text-shadow:0 2px 2px rgba(0,0,0,.45);
+  opacity:0;
+}
+.q-text.in{ animation:textFade 520ms ease 260ms both; }
+@keyframes textFade{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+
+/* ---------- MCQ option cards ---------- */
+.q-opts{ position:absolute; inset:0; }
+
+.opt{
+  position:absolute;
+  border:0; padding:0; margin:0;
+  background:transparent;
+  cursor:pointer;
+  transform-origin:50% 60%;
+  opacity:0;
+  transition:transform .18s ease, filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.opt img{
+  width:100%; height:100%;
+  object-fit:contain;
+  display:block;
+  pointer-events:none;
+  -webkit-user-drag:none;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.7));   /* Figma shadow on 358:97 / 358:102 */
+  transition:filter .22s ease;                     /* glows ease in and back out */
+}
+.opt.in{ animation:optRise 520ms cubic-bezier(.22,1.35,.36,1) both; }
+.opt.shown{ opacity:1; }
+/* Held back until the question has been read out: invisible is not enough,
+   an option that has not arrived yet must not be tappable either. */
+.opt:not(.in):not(.shown){ pointer-events:none; }
+
+/* And an option that HAS arrived is still not tappable while the set is being
+   introduced. The cards are dealt one at a time and each is named aloud as it
+   lands; only when the last has been named and "सही चित्र चुने" has been said
+   does game.js put `live` on the container. Until then a child cannot answer
+   a question they have not finished being told — and cannot answer it by
+   accident with a hand resting on the screen. */
+.q-opts:not(.live) .opt{ pointer-events:none; }
+
+/* Once the whole set is live they breathe gently, to invite a tap. The pulse
+   waits for `live` too: a card that is still being introduced sits perfectly
+   still, so the breathing means "your turn" rather than "here I am".
+   The pulse lives on the <img> so the button keeps its own hover / shake
+   transforms — an animation on the button would win over both.            */
+.q-opts.live .opt.shown img{ animation:optPulse 2s ease-in-out infinite; }
+@keyframes optPulse{
+  0%,100%{ transform:scale(1);     }
+  50%    { transform:scale(1.035); }
+}
+/* It settles while the option is reacting, and resumes on reset. Scoped to
+   `live` to match the rule above: these two have to stay level on
+   specificity, or a locked card would go on breathing.
+   `dim` is here too: a card that has been faded back by the nudge must stop
+   inviting the tap, or the page would be beckoning in two directions at
+   once — the hand pointing one way and four cards still breathing. */
+.q-opts.live .opt.locked img,
+.q-opts.live .opt.wrong img,
+.q-opts.live .opt.dim img{ animation:none; }
+@keyframes optRise{
+  0%  { opacity:0; transform:translateY(60px) scale(.7); }
+  100%{ opacity:1; transform:translateY(0)    scale(1);  }
+}
+
+/* The .wrong / .correct guards matter: with a mouse the cursor is still on
+   the option that was just tapped, and this hover rule outranks .opt.wrong img
+   on specificity — without them the gold hover glow paints over the red one. */
+@media (hover:hover){
+  .opt:not(.locked):not(.wrong):hover{ transform:translateY(-14px) scale(1.06); }
+  .opt:not(.locked):not(.wrong):hover img{ filter:drop-shadow(0 16px 14px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,236,150,.9)); }
+}
+.opt:not(.locked):not(.wrong):active{ transform:translateY(-4px) scale(.99); }
+.opt:focus-visible{ outline:6px dashed rgba(255,255,255,.9); outline-offset:10px; border-radius:18px; }
+
+.opt.locked{ cursor:default; }
+
+/* correct pick */
+.opt.correct{ animation:optCorrect 900ms cubic-bezier(.2,1.4,.4,1) both; z-index:5; }
+.opt.correct img{ filter:drop-shadow(0 10px 12px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(120,255,120,.95)); }
+@keyframes optCorrect{
+  0%  { transform:scale(1); }
+  40% { transform:scale(1.22) translateY(-24px); }
+  70% { transform:scale(1.10) translateY(-14px); }
+  100%{ transform:scale(1.14) translateY(-18px); }
+}
+
+/* Wrong pick: a small red glow and a brief "no" wobble, then everything is
+   put back exactly as it was so the child can simply try again. Nothing is
+   greyed out or taken away.                                                */
+.opt.wrong{ animation:optWrong 520ms ease both; }
+.opt.wrong img{
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))
+         drop-shadow(0 0 16px rgba(255,60,60,1))
+         drop-shadow(0 0 34px rgba(255,40,40,.75));
+}
+@keyframes optWrong{
+  0%,100%{ transform:translateX(0)     rotate(0);    }
+  16% { transform:translateX(-18px) rotate(-3deg); }
+  34% { transform:translateX(16px)  rotate(3deg);  }
+  54% { transform:translateX(-11px) rotate(-2deg); }
+  76% { transform:translateX(7px)   rotate(1.2deg); }
+}
+/* the non-picked options once the question is solved */
+.opt.faded{ opacity:.28; transform:scale(.9); }
+
+/* The wrong options while the hand is pointing. Two selectors deep so it
+   clears .opt.shown, which is what is holding them at full opacity.
+
+   .35, not the .28 of a solved question: these cards are still live and can
+   still be tapped, and a child should be able to tell "look over there" from
+   "this one is finished". No scale either — only the light goes down, so
+   nothing moves under a finger already on its way.
+
+   The transition is respelled rather than added to .opt, so the snap on
+   .faded at the end of a question stays exactly as it was.               */
+.opt.shown.dim{
+  opacity:.35;
+  transition:transform .18s ease, filter .18s ease, opacity .42s ease;
+}
+/* If a faded card is tapped anyway it comes back up to full for its "no" —
+   feedback a child cannot see is not feedback. */
+.opt.dim.wrong{ opacity:1; }
+
+/* ---------- the nudge ----------
+   The pointing hand that comes down over the right answer after two wrong
+   guesses, and taps it until it is taken.
+
+   pointer-events are off: it points at the card, it does not stand between
+   the card and the finger — a nudge that swallowed the tap it is asking for
+   would be a cruel joke. It is above the options so it is never behind the
+   card it is pointing at, and it is placed by its own fingertip in game.js,
+   so what lands on the card is the finger and not the middle of the picture.
+
+   Two animations, in order: it arrives once, then taps forever. The tap is
+   the later of the two in the list, so once its delay is up it wins the
+   transform over the arrival's held final frame.                          */
+.hand{
+  position:absolute;
+  z-index:6;
+  pointer-events:none;
+  -webkit-user-drag:none;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));
+  animation:handIn 320ms ease both,
+            handTap 1.5s ease-in-out 320ms infinite;
+}
+@keyframes handIn{
+  from{ opacity:0; transform:translateY(-26px) scale(.86); }
+  to  { opacity:1; transform:translateY(0)     scale(1);   }
+}
+/* down onto the card, a beat, and back — the shape of a real tap rather than
+   an even bob, which is why the fall is quicker than the lift */
+@keyframes handTap{
+  0%,100%{ transform:translateY(0)    scale(1);    }
+  30%    { transform:translateY(18px) scale(.95);  }
+  46%    { transform:translateY(18px) scale(.95);  }
+  62%    { transform:translateY(0)    scale(1);    }
+}
+
+/* =========================================================================
+   CELEBRATION LAYER — Figma pages 22 / 25 / 28 / 31 / 34
+   ========================================================================= */
+
+#celebLayer{ opacity:0; visibility:hidden; transition:opacity .35s ease; }
+#celebLayer.on{ opacity:1; visibility:visible; }
+
+.celeb-gif{
+  position:absolute;
+  object-fit:contain;
+  -webkit-user-drag:none;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));
+}
+.celeb-gif.in{ animation:celebIn 700ms cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes celebIn{
+  0%  { opacity:0; transform:scale(.55) translateY(70px); }
+  100%{ opacity:1; transform:scale(1)   translateY(0);    }
+}
+
+/* ---------- image 228, shedding ----------
+   The leaves that Figma paints as one still sheet fall instead. game.js
+   spawns one .leaf per airborne leaf into #leaves, each a window onto a
+   single leaf inside image 228.png.
+
+   Two nested elements so nothing fights over `transform`: .leaf carries the
+   fall (straight down plus a little net sideways drift), its <i> child
+   carries the flutter — the sway and rock a leaf does on the way down.
+
+   Every leaf keeps background-size at the sheet's natural 1920x1080 and gets
+   its on-screen size from scale() inside the flutter keyframes, so the
+   browser rasterises the sheet ONCE however many leaves are in the air.   */
+.leaves{
+  position:absolute; inset:0;
+  pointer-events:none;
+}
+.leaf{
+  position:absolute; top:0;
+  will-change:transform;
+  animation:leafFall var(--fall,3200ms) linear both;
+}
+@keyframes leafFall{
+  0%  { transform:translate3d(0,-200px,0); }
+  100%{ transform:translate3d(var(--drift,0px),1240px,0); }
+}
+.leaf > i{
+  display:block;
+  background-image:url("Assets/Story elements/image 228.png");
+  background-repeat:no-repeat;
+  background-size:1920px 1080px;      /* natural — one rasterisation for all */
+  will-change:transform;
+  animation:leafFlutter 1800ms ease-in-out infinite alternate;
+}
+@keyframes leafFlutter{
+  0%  { transform:translateX(calc(var(--sway) * -1))
+                  rotate(calc(var(--rot0) - var(--tilt)))
+                  scale(var(--k)) scaleX(var(--flip)); }
+  100%{ transform:translateX(var(--sway))
+                  rotate(calc(var(--rot0) + var(--tilt)))
+                  scale(var(--k)) scaleX(var(--flip)); }
+}
+
+/* =========================================================================
+   HAPPY ENDING — the film that closes the journey
+   ========================================================================= */
+.finale-video{
+  position:absolute; left:0; top:0;
+  width:1920px; height:1080px;
+  object-fit:cover;                /* 1920x1080 film in a 1920x1080 box */
+  z-index:50;                      /* over every page layer inside the stage */
+  background:#000;
+  opacity:0; visibility:hidden;
+  transition:opacity .6s ease;
+  -webkit-user-drag:none;
+}
+.finale-video.on{ opacity:1; visibility:visible; }
+
+/* =========================================================================
+   FX — sparkles on a correct answer
+   ========================================================================= */
+.fx-layer{ z-index:40; }
+.spark{
+  position:absolute;
+  width:26px; height:26px;
+  border-radius:50%;
+  background:radial-gradient(circle, #fff 0%, #ffe680 45%, rgba(255,214,64,0) 72%);
+  animation:sparkFly var(--dur,1100ms) ease-out forwards;
+}
+@keyframes sparkFly{
+  0%  { transform:translate(0,0) scale(.3); opacity:0; }
+  15% { opacity:1; }
+  100%{ transform:translate(var(--dx),var(--dy)) scale(1.25); opacity:0; }
+}
+
+/* =========================================================================
+   Wooden UI chrome (kept small and out of the artwork)
+   ========================================================================= */
+
+.wood-pill{
+  font-family:'Baloo Bhai 2','Nirmala UI',sans-serif;
+  font-weight:600;
+  color:#fff5d8;
+  text-shadow:0 3px 0 rgba(0,0,0,.45);
+  border:6px solid var(--wood-dark);
+  border-radius:999px;
+  background:linear-gradient(180deg, var(--wood-hi) 0%, var(--wood-light) 45%, var(--wood-mid) 100%);
+  box-shadow:0 10px 0 var(--wood-dark), 0 18px 26px rgba(0,0,0,.45), inset 0 4px 8px rgba(255,220,160,.5);
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.wood-pill:hover{ transform:translateY(-4px); }
+.wood-pill:active{ transform:translateY(6px); box-shadow:0 4px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.4), inset 0 4px 8px rgba(255,220,160,.45); }
+
+#btnReplay{
+  position:fixed;
+  left:50%; bottom:clamp(16px, 5vh, 62px);
+  transform:translateX(-50%);
+  font-size:clamp(24px, 3.6vmin, 54px);
+  padding:clamp(10px,1.3vmin,18px) clamp(30px,4.6vmin,64px) clamp(14px,1.8vmin,24px);
+  border-width:clamp(3px,.45vmin,6px);
+  z-index:60;
+  animation:pillPop 600ms cubic-bezier(.2,1.5,.4,1), pillGlow 2s ease-in-out 600ms infinite;
+}
+#btnReplay:hover{ transform:translateX(-50%) translateY(-4px); }
+#btnReplay:active{ transform:translateX(-50%) translateY(6px); }
+@keyframes pillPop{ 0%{opacity:0; transform:translateX(-50%) scale(.5);} 100%{opacity:1; transform:translateX(-50%) scale(1);} }
+@keyframes pillGlow{ 0%,100%{ filter:drop-shadow(0 0 0 rgba(255,230,140,0)); } 50%{ filter:drop-shadow(0 0 26px rgba(255,230,140,.9)); } }
+
+/* ---------- Start gate ---------- */
+.start-gate{
+ position:fixed;inset:0;z-index:80;overflow:hidden;
+ background:#8bebff url(fair-road.webp) center/cover;
+ transition:opacity .45s ease;
+}
+.start-gate.gone{opacity:0;pointer-events:none}
+.fair-scene{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:max(100vw,177.78vh);height:max(100vh,56.25vw);
+ background:url(fair-road.webp) center/100% 100%;
+}
+.start-title{
+ position:absolute;top:9%;left:46%;margin:0;transform:translateX(-50%) rotate(-3deg);
+ font:800 min(9vw,16vh)/1.2 'Baloo 2',sans-serif;white-space:nowrap;
+ color:#ffd536;paint-order:stroke fill;-webkit-text-stroke:.105em #162f73;
+ filter:drop-shadow(0 .048em 0 #162f73) drop-shadow(0 .03em 0 white) drop-shadow(0 .055em .04em #17447355);
+ animation:fair-title .65s ease-out both;
+}
+.start-title span{display:inline-block}
+.start-title span+span{color:#fff9eb;transform:rotate(5deg) translateY(.03em)}
+.start-gate .fair-scene{width:100%;height:100%;background-size:100% 100%}
+.duo,[data-friend] i,.passenger{
+ display:block;aspect-ratio:3/2;background:url(friends.webp) 0 0/200% 200% no-repeat;
+}
+.fair-riders{position:absolute;width:min(38vw,65vh);left:6%;bottom:10%;filter:drop-shadow(0 .65vh .4vh #76380d44)}
+.companions{position:absolute;right:4%;bottom:12%;width:51%;text-align:center;transition:opacity .24s}
+#chooseFriend{display:inline-block;margin:0 0 3vh;padding:.4em 1.15em .28em;background:#163a80;color:white;border:.22vh solid white;border-radius:3em;font:700 min(3vw,5vh)/1.2 'Baloo 2',sans-serif;box-shadow:0 .5vh 0 #11285355}
+.choices{display:flex;gap:1.2vw}
+.choices button{flex:1;min-width:0;border:.55vh solid white;border-radius:3vh;
+ color:#153578;background:linear-gradient(#fffcf0,#ffe69d);padding:1.5vh 0 .8vh;
+ box-shadow:0 .75vh 0 #cd762d,0 1vh 1.4vh #582e1855;
+ font:700 min(2.5vw,4.2vh)/1.35 'Baloo 2',sans-serif;cursor:pointer;transition:translate .17s}
+.choices button:is(:hover,:focus-visible){translate:0 -1vh;outline:.5vh solid #1558bd}
+.choices i{width:100%;margin:0 auto .8vh}
+[data-friend=rabbit] i,.passenger.rabbit{background-position:100% 0}
+[data-friend=squirrel] i,.passenger.squirrel{background-position:0 100%}
+[data-friend=cat] i,.passenger.cat{background-position:100% 100%}
+.passenger{position:absolute;width:70%;left:38%;bottom:17%}
+.passenger.squirrel{left:39%;width:67%}
+.boarding .companions{opacity:0;pointer-events:none}
+.skate .duo{position:absolute;width:calc(var(--deck)*1.15);left:calc(var(--deck)*-.575);top:calc(var(--deck)*-.6);transform-origin:50% 78%}
+@keyframes fair-title{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+#btnStart{
+ position:absolute;right:5%;bottom:6%;width:clamp(58px,15vmin,148px);aspect-ratio:1;
+ padding:0;border:none;border-radius:50%;background:transparent url(../assets/Images/play_btn.svg) center/contain no-repeat;
+ cursor:pointer;filter:drop-shadow(0 5px 5px #66381b55);
+}
+#btnStart:focus-visible{outline:4px solid #172e72}
+#btnStart:active{scale:.95}
+@media(max-aspect-ratio: 3/2){
+ .fair-scene{width:100%;height:100%;background-size:100% 100%}
+
+ .start-title{font-size:10vw;left:47%}
+}
+@media(min-aspect-ratio: 19/10){
+ .fair-scene{height:100%;width:100%;background-size:100% 100%}
+
+}
+@media(prefers-reduced-motion:reduce){.fair-riders,.start-title{animation:none}}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  /* Collapsing leafFall would drop every leaf below the frame and leave the
+     celebration bare. Park them where they were spawned instead: no motion,
+     but the page still reads as the leaf-framed still Figma drew.        */
+  .leaf{
+    animation:none !important;
+    transform:translate3d(0, var(--rest,0px), 0) !important;
+  }
+  .leaf > i{
+    animation:none !important;
+    transform:rotate(var(--rot0)) scale(var(--k)) scaleX(var(--flip)) !important;
+  }
+}
+
+/* [HI02H02] answer cards for the PDF's questions: the picture on a white card, its words under it */
+.opt .card{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; padding:16px 16px 12px; box-sizing:border-box; background:#FFFDF6; border:6px solid #E7B66A; border-radius:34px;
+  box-shadow:0 10px 0 #B97A35, 0 18px 26px rgba(70,35,5,.35); transition:box-shadow .2s, border-color .2s; }
+.opt .card img{ position:static; width:100%; flex:1 1 auto; min-height:0; object-fit:contain; border-radius:20px; }
+.opt .card .emo{ flex:1 1 auto; display:flex; align-items:center; font-size:190px; line-height:1; }
+.opt .card .lbl{ flex:0 0 auto; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:44px; line-height:1.15; color:#5A2D0C; text-align:center; }
+.opt-txt .card{ flex-direction:row; padding:10px 24px; }
+.opt-txt .card .lbl{ font-size:46px; }
+.opt-ord .card{ padding:10px; border-radius:28px; }
+.opt-ord .card img{ object-fit:cover; height:100%; }
+.opt.speaking .card{ border-color:#FFB300; box-shadow:0 10px 0 #B97A35, 0 0 0 10px rgba(255,200,40,.75), 0 18px 26px rgba(70,35,5,.35); }
+.opt.hint .card{ border-color:#3FBF4A; box-shadow:0 10px 0 #2E8A36, 0 0 0 12px rgba(90,220,100,.7), 0 18px 26px rgba(70,35,5,.35); }
+.opt.correct .card,.opt.placed .card{ border-color:#3FBF4A; }
+.opt.placed{ transition:left .55s cubic-bezier(.3,1.3,.5,1), top .55s cubic-bezier(.3,1.3,.5,1); z-index:4; }
+.q-opts.live .opt .card img{ animation:none; }
+.q-stim{ position:absolute; border-radius:30px; overflow:hidden; border:8px solid #fff; box-shadow:0 14px 30px rgba(70,35,5,.4); animation:optRise 520ms cubic-bezier(.22,1.35,.36,1) both; }
+.q-stim img{ width:100%; height:100%; object-fit:cover; display:block; }
+.q-slot{ position:absolute; border:6px dashed rgba(150,90,30,.55); border-radius:28px; background:rgba(255,240,205,.55); display:flex; align-items:center; justify-content:center; box-sizing:border-box; }
+.q-slot .num{ width:84px; height:84px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:52px; color:#8A4A14; box-shadow:0 4px 10px rgba(0,0,0,.2); }
+.q-text.long{ font-size:54px; }
+
+.story-reward {
+  position:absolute; inset:0; z-index:12; overflow:hidden;
+  background:#86cdea center/cover no-repeat;
+  animation:textFade .32s both;
+}
+.story-reward strong {
+  position:absolute; bottom:48px; left:50%; transform:translateX(-50%);
+  white-space:nowrap; color:#fff9dc; background:#49250ff5; border:7px solid #ffcf64;
+  padding:16px 52px; border-radius:80px; font:600 58px/1.45 'Baloo Bhai 2',sans-serif;
+  box-shadow:0 9px 0 #572b14; z-index:1;
+}
+.story-reward span {position:absolute;bottom:160px;color:#ff4061;font-size:100px;-webkit-text-stroke:4px white}
+.story-bridge {
+  position:absolute;left:0;right:0;bottom:320px;height:54px;
+  background:repeating-linear-gradient(105deg,#743711 0 6px,#ffc162 7px 14px,#cf782d 15px 92px);
+  border-block:7px solid #642f12;box-shadow:0 16px #9b501e,0 24px #562b10,0 36px 18px #27170859;
+}
+@media(prefers-reduced-motion:reduce){.story-reward{animation:none}}
