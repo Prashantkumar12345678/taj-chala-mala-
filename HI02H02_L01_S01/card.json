@@ -262,13 +262,16 @@
    "obj_balloons": "assets/Images/obj_balloons.webp",
    "obj_boat": "assets/Images/obj_boat.webp",
    "obj_ducks": "assets/Images/obj_ducks.webp",
-   "obj_elephant_sleep": "assets/Images/obj_elephant_sleep.webp",
    "obj_fish": "assets/Images/obj_fish.webp",
    "obj_icecream": "assets/Images/obj_icecream.webp",
    "obj_jhoola": "assets/Images/obj_jhoola.webp",
-   "obj_lion_sleep": "assets/Images/obj_lion_sleep.webp",
    "obj_swimming": "assets/Images/obj_swimming.webp",
-   "obj_wolf": "assets/Images/obj_wolf.webp",
+   "q1_rest": "assets/Images/q1_rest.webp",
+   "q1_ride": "assets/Images/q1_ride.webp",
+   "q1_swim": "assets/Images/q1_swim.webp",
+   "q3_elephant": "assets/Images/q3_elephant.webp",
+   "q3_lion": "assets/Images/q3_lion.webp",
+   "q3_wolf": "assets/Images/q3_wolf.webp",
    "scn_bridge": "assets/Images/scn_bridge.webp",
    "scn_ducks": "assets/Images/scn_ducks.webp",
    "scn_dum": "assets/Images/scn_dum.webp",
@@ -279,8 +282,6 @@
    "scn_q_bridge": "assets/Images/scn_q_bridge.webp",
    "scn_q_ducks": "assets/Images/scn_q_ducks.webp",
    "scn_q_fair": "assets/Images/scn_q_fair.webp",
-   "scn_q_river": "assets/Images/scn_q_river.webp",
-   "scn_q_swing": "assets/Images/scn_q_swing.webp",
    "scn_q_tree": "assets/Images/scn_q_tree.webp",
    "scn_q_wolf": "assets/Images/scn_q_wolf.webp",
    "scn_river": "assets/Images/scn_river.webp",
@@ -334,10 +335,11 @@
     "overlays": [
      {
       "img": "fx_hmm",
-      "x": 565,
-      "y": 405,
+      "x": 720,
+      "y": 400,
       "w": 440,
-      "h": 130
+      "h": 130,
+      "hmm": true
      }
     ]
    },
@@ -903,18 +905,18 @@
      {
       "label_hi": "पेड़ के नीचे आराम से लेटा था",
       "audio": "vo_q1_opt1",
-      "img": "scn_q_tree",
+      "img": "q1_rest",
       "correct": true
      },
      {
       "label_hi": "नदी में तैर रहा था",
       "audio": "vo_q1_opt2",
-      "img": "scn_q_river"
+      "img": "q1_swim"
      },
      {
       "label_hi": "मेले में झूला झूल रहा था",
       "audio": "vo_q1_opt3",
-      "img": "scn_q_swing"
+      "img": "q1_ride"
      }
     ]
    },
@@ -973,18 +975,18 @@
      {
       "label_hi": "सोए हुए भेड़िये को",
       "audio": "vo_q3_opt1",
-      "img": "obj_wolf",
+      "img": "q3_wolf",
       "correct": true
      },
      {
       "label_hi": "सोए हुए शेर को",
       "audio": "vo_q3_opt2",
-      "img": "obj_lion_sleep"
+      "img": "q3_lion"
      },
      {
       "label_hi": "सोए हुए हाथी को",
       "audio": "vo_q3_opt3",
-      "img": "obj_elephant_sleep"
+      "img": "q3_elephant"
      }
     ]
    },

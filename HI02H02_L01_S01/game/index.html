@@ -17,9 +17,9 @@
 <!-- The map is the first screen and the biggest thing on it: ask for it
      before anything else, so it is never left waiting behind the fonts and
      scripts. Everything after the first screen is loaded by game.js. -->
-<link rel="preload" as="image" href="meadow.webp" fetchpriority="high">
+<link rel="preload" as="image" href="park.webp" fetchpriority="high">
 <link href="fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=b16c57e397">
+<link rel="stylesheet" href="style.css?v=054cd47e76">
 </head>
 <body>
 
@@ -27,38 +27,72 @@
 <div id="fit">
 
   <!-- the current page art, blown up and blurred, so no bare letterbox shows -->
-  <img id="backdrop" class="backdrop" src="meadow.webp" alt="" aria-hidden="true">
+  <img id="backdrop" class="backdrop" src="park.webp" alt="" aria-hidden="true">
 
   <div id="stage">
 
+    <div id="world">
     <!-- Page plate: the exact exported Figma artwork for the current page.
          Every plate is served as the .jpg made from its .png export by
          tools/build-jpg.py — a quarter of the size or less, and the same
          picture. This one is the first thing anyone sees, so it is fetched
          ahead of everything else on the page. -->
-    <img id="plate" class="plate" src="meadow.webp" alt="" fetchpriority="high">
+    <img id="plate" class="plate" src="park.webp" alt="" fetchpriority="high">
     <img id="plateNext" class="plate plate-next" src="" alt="" aria-hidden="true">
 
 
     <!-- The road, its dotted guide and the ride share one path. -->
     <svg id="erase" class="erase" viewBox="0 0 1920 1080" aria-hidden="true">
       <defs>
-        <path id="trailPath" d="M205 917 C400 870 590 929 820 900 S1310 878 1480 800 C1690 704 1470 556 1120 584 S365 674 350 465 C338 297 673 283 910 308 S1330 413 1580 337"/>
-        <linearGradient id="sand" x1="0" x2="0" y1="0" y2="1">
-          <stop stop-color="#ffe4a1"/><stop offset="1" stop-color="#ffcf83"/>
-        </linearGradient>
+        <path id="trailPath" d="M130 877 C365 807 515 880 725 880 C1020 880 1510 944 1550 706 C1590 460 1130 580 880 572 C560 562 211 655 213 449 C216 235 580 318 760 306 C1100 280 1550 484 1650 248"/>
+        <pattern id="sand" width="142" height="68" patternUnits="userSpaceOnUse">
+          <rect width="142" height="68" fill="#ffcf81"/>
+          <path d="M9 15h7m16 27h4m46-12h8m26 24h5" stroke="#df9348" opacity=".46" stroke-width="4" stroke-linecap="round"/>
+          <path d="M13 62h8m38-51h6m48 12h12" stroke="#fff2b4" opacity=".6" stroke-width="4" stroke-linecap="round"/>
+        </pattern>
+        <linearGradient id="steel"><stop stop-color="#103f58"/><stop offset=".45" stop-color="#3cc9db"/><stop offset="1" stop-color="#08314d"/></linearGradient>
+        <g id="duckling">
+          <ellipse rx="36" ry="8" fill="#11657c" fill-opacity=".4" stroke="#d6ffff" stroke-width="2"/>
+          <image href="duckling.svg" x="-42" y="-65" width="84" height="70"/>
+        </g>
         <mask id="ahead" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
           <rect width="1920" height="1080" fill="white"/>
           <use id="erasePath" href="#trailPath" stroke="black" stroke-width="24" fill="none" stroke-dasharray="0 99999"/>
         </mask>
       </defs>
       <g fill="none" stroke-linecap="round">
-        <use href="#trailPath" stroke="#936a28" stroke-opacity=".23" stroke-width="120" y="6"/>
-        <use href="#trailPath" stroke="#fff0c5" stroke-width="116"/>
-        <use href="#trailPath" stroke="url(#sand)" stroke-width="102"/>
-        <use href="#trailPath" stroke="#b77a39" stroke-width="9" stroke-dasharray="1 29" mask="url(#ahead)"/>
+        <use href="#trailPath" stroke="#64802a" stroke-width="119" opacity=".4"/>
+        <use href="#trailPath" stroke="#be7937" stroke-width="104"/>
+        <use href="#trailPath" stroke="#ffe8a2" stroke-width="97"/>
+        <use href="#trailPath" stroke="url(#sand)" stroke-width="85"/>
+      </g>
+      <image id="footbridge" href="little-bridge.webp" width="385" height="257"/>
+      <g class="flock"><g class="paddle">
+        <use href="#duckling" x="1632" y="920"/>
+        <use href="#duckling" x="1735" y="960"/>
+        <use href="#duckling" x="1820" y="882"/>
+      </g></g>
+
+      <image href="../assets/Images/obj_balloons.webp" id="balloonStop" x="0" y="0" width="126" height="143"/>
+      <!-- The sequence activity opens beside the final tent. -->
+      <g class="storyBook" transform="translate(1260 485)">
+        <image href="storybook.webp" x="-97" y="-65" width="194" height="130"/>
+        <path class="pageTurn" d="M0 -45Q27 -59 84 -49L90 26Q36 17 0 30Z" fill="#fff3d3" stroke="#d59144"/>
+      </g>
+      <g class="fairWheel" transform="translate(480 147)">
+        <ellipse cy="132" rx="106" ry="10" fill="#483611" opacity=".32"/>
+        <path d="M-64 126L0 0 64 126Z" fill="none" stroke="#62352c" stroke-width="18" stroke-linejoin="round"/>
+        <path d="M-64 126L0 0 64 126Z" fill="none" stroke="url(#steel)" stroke-width="14" stroke-linejoin="round"/>
+        <g class="turnWheel">
+          <image href="rim.webp" x="-101" y="-101" width="202" height="202"/>
+          <g id="cabins"></g>
+        </g>
+      </g>
+      <g class="guide" fill="none" stroke-linecap="round">
+        <use href="#trailPath" stroke="#fff8dd" stroke-width="7" stroke-opacity=".85" stroke-dasharray="18 22" mask="url(#ahead)"/>
       </g>
     </svg>
+    <img class="arch" src="arch.webp" alt="">
     <div id="mapLayer" class="layer"></div>
 
     <!-- Noori and Tez on their skateboard, drawn two ways: side on for the
@@ -72,11 +106,12 @@
       <img id="skateTop"  class="skate-top"  src="Assets/Story elements/Skateboard diagonal.png"  alt="">
     </div>
 
+    </div>
     <!-- ============ QUESTION LAYER (Figma pages 21, 24, 27, 30, 33) ============ -->
     <div id="qLayer" class="layer">
       <!-- data-src, not src: not part of the first screen, so game.js asks for
            it once the map has arrived ("loading order" in game.js) -->
-      <img id="qTmpl" class="q-tmpl" data-src="Assets/Story elements/Question Template.png" alt="">
+      <div id="qTmpl" class="q-tmpl" aria-hidden="true"></div>
       <p id="qText" class="q-text"></p>
       <div id="qOpts" class="q-opts"></div>
     </div>
@@ -140,7 +175,7 @@
      then the game, which only ever talks to GameBus — see XAPI_EVENTS.md -->
 <script src="swiftpal-bridge.js?v=1"></script>
 <script src="xapi.js?v=2"></script>
-<script src="questions.js?v=b16c57e397"></script>
-<script src="game.js?v=b16c57e397"></script>
+<script src="questions.js?v=054cd47e76"></script>
+<script src="game.js?v=054cd47e76"></script>
 </body>
 </html>

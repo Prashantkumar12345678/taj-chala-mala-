@@ -74,16 +74,15 @@ const plate = n => 'Assets/Images/Page ' + n + '.jpg';
 
 /* ------------------------------------------------------- map checkpoints */
 
-const STOP_PARK = [null, {x:820,y:900}, {x:1480,y:800}, {x:1120,y:584},
-  {x:350,y:465}, {x:910,y:308}, {x:1580,y:337}];
+const STOP_PARK = [null]; // filled from the road after the SVG is mounted
 const CHECKPOINTS = [
-  {src:'Assets/Stickers/image 226 (1).png',alt:'नदी'},
-  {src:'Assets/Stickers/image 230 (1).png',alt:'भेड़िया'},
-  {src:'Assets/Stickers/image 247.png',alt:'बत्तखें'},
-  {src:'Assets/Stickers/image 266.png',alt:'फूलों वाला रास्ता'},
-  {src:'Assets/Stickers/image 260 (1).png',alt:'झूला'},
+  {src:'little-bridge.webp',alt:'पुल'},
+  {src:'duckling.svg',alt:'बत्तखें'},
+  {src:'../assets/Images/obj_balloons.webp',alt:'मेले के गुब्बारे'},
+  {src:'rim.webp',alt:'झूला'},
+  {src:'finish.svg',alt:'सफ़र पूरा'}
 ].map((art,i)=>({
-  sticker:{...art,x:STOP_PARK[i+1].x-73,y:STOP_PARK[i+1].y-73,w:146,h:146}
+  sticker:{...art,w:108,h:108}
 }));
 
 /* ------------------------------------------------------------ the nudge */
@@ -125,12 +124,8 @@ const LESSON_IMG = n => '../assets/Images/' + n + '.webp';
 /* earned = stickers visible · skate = the stop the skateboard ends up on
    (0 = trail start, 1-5 = checkpoints, 6 = the mela)
 
-   Every map screen is drawn on the Page 19 plate. Pages 20/23/26/29/32/35
-   have the skateboard painted into the artwork, so using them would leave a
-   second, motionless board on the map while the live one rides past. Page 19
-   is the only plate exported without it, and it carries the full dashed
-   route — which is exactly the line the board now travels.                 */
-const MAP_PLATE = 'meadow.webp';
+   The guide and skateboard follow the painted hillside road. */
+const MAP_PLATE = 'park.webp';
 const MAP_DWELL = 5000;         // the map is never on screen for less than this
 
 const FLOW = [
@@ -511,7 +506,7 @@ let restLoading = false;
 function loadTheRest(){
   if(restLoading) return;
   restLoading = true;
-  elQTmpl.src = elQTmpl.getAttribute('data-src');
+
 
 
   preloadImages();
@@ -523,13 +518,13 @@ const SOUND = () => Audio2.preload();
 
 function preloadImages(){
   const list = [MAP_PLATE,
-                'Assets/Story elements/Question Template.png',
+
                 'Assets/Story elements/Skateboard horizontal.png',
                 'Assets/Story elements/Skateboard diagonal.png'];
   FLOW.forEach(s => {
     if(s.type === 'q'){
       const q = QUESTIONS[s.qi];
-      list.push(plate(q.page));
+      
       (q.options || q.items || []).forEach(o => { if(o.img) list.push(LESSON_IMG(o.img)); });
       if(q.stim) list.push(LESSON_IMG(q.stim));
       if(s.qi === 0) list.push(SOUND);
@@ -537,9 +532,7 @@ function preloadImages(){
     }
     if(s.type === 'celeb'){
       const q = QUESTIONS[s.qi];
-      list.push(plate(q.celebPage), q.gif.src,
-                'Assets/Story elements/image 228.png',      // the leaves it sheds
-                CHECKPOINTS[s.qi].sticker.src);              // won on the map after it
+      list.push(CHECKPOINTS[s.qi].sticker.src);
     }
   });
 
@@ -607,7 +600,23 @@ function setPlate(src, crossfade = true){
 
 function px(v){ return v + 'px'; }
 
+// A counter-rotating hinge keeps each cabin upright.
+$('cabins').innerHTML=Array.from({length:8},(_,i)=>{
+  const angle = 45*i;
+  return `<g transform="rotate(${angle}) translate(0 -93) rotate(${-angle})"><g class="hinge">
+    <image class="${i===0?'emptySeat':''}" href="cabin.webp" x="-23" y="-3" width="46" height="46"/>
+    ${i===0?'<image class="tezRide" href="../motion/swing-sprites.webp" x="-32" y="-3" width="64" height="64"/>':''}
+  </g></g>`;
+}).join('');
+
+// Start the wheel and counter-rotating seats on the same animation frame.
+elErase.classList.add('assembled');
+
 function renderMap(step){
+
+
+  elErase.classList.toggle('onRide',step.earned>=4);
+  elErase.classList.toggle('finished',step.earned===5);
   elMap.innerHTML = '';
   CHECKPOINTS.forEach((cp, i) => {
     const n = i + 1;
@@ -676,24 +685,22 @@ function measureTrail(){
   trailEl  = document.getElementById('trailPath');
   trailLen = trailEl.getTotalLength();
 
-  // Sample the route once, then snap each checkpoint to its nearest point on
-  // it, so the stops are real arc-length positions rather than guesses.
-  const N = 1600, pts = [];
-  for(let i = 0; i <= N; i++){
-    const d = trailLen * i / N;
-    const q = trailEl.getPointAtLength(d);
-    pts.push({ d, x: q.x + TRAIL_OFF.x, y: q.y + TRAIL_OFF.y });
-  }
-  stopDist = STOP_PARK.map((park, idx) => {
-    if(idx === 0) return Math.min(START_AT, trailLen);
-    if(idx === STOP_PARK.length - 1) return trailLen;
-    let best = 0, bestD = Infinity;
-    for(const p of pts){
-      const dd = (p.x - park.x) ** 2 + (p.y - park.y) ** 2;
-      if(dd < bestD){ bestD = dd; best = p.d; }
-    }
-    return best;
+  // Reserve a run-up to the bridge and the final stretch to the fair.
+  // SVG arc length keeps all four intervals equal, including on the bends.
+  const first = 590, finish = trailLen - 440;
+  const spacing = (finish - first) / (CHECKPOINTS.length - 1);
+  stopDist = [START_AT, ...CHECKPOINTS.map((_, i) => first + i * spacing), trailLen];
+  stopDist.forEach((d,i) => { if(i) STOP_PARK[i] = pointAt(d); });
+  CHECKPOINTS.forEach(({sticker}, i) => {
+    const p = STOP_PARK[i+1];
+    sticker.x = p.x - sticker.w/2;
+    sticker.y = p.y - sticker.h/2;
   });
+  const [ , bridge, , balloons, wheel, book ] = STOP_PARK;
+  $('footbridge').setAttribute('transform', `translate(${bridge.x-192} ${bridge.y-124})`);
+  $('balloonStop').setAttribute('transform', `translate(${balloons.x-63} ${balloons.y-205})`);
+  elErase.querySelector('.fairWheel').setAttribute('transform', `translate(${wheel.x+82} 130)`);
+  elErase.querySelector('.storyBook').setAttribute('transform', `translate(${book.x} ${book.y+110}) scale(.76)`);
 
   measureHeading();
   measureBends();
@@ -791,7 +798,14 @@ function setErase(d){
 /* Put the board's deck centre at (x, y), travelling at heading `a` (deg),
    showing `w` of the overhead drawing and the rest side on. */
 function placeSkate(x, y, a, w){
-  elSkate.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+  // The final arch sits over the tent entrance.
+  const gateDistance = Math.hypot(x - STOP_PARK[6].x, y - STOP_PARK[6].y);
+  const bridgeDistance = Math.hypot(x - STOP_PARK[1].x, y - STOP_PARK[1].y);
+  const gateScale = .57 + .43 * easeInOut(Math.min(1, Math.max(0, (gateDistance - 65) / 125)));
+  // Keep the deck and both passengers together through the bridge approaches.
+  const bridgeScale = .70 + .30 * easeInOut(Math.min(1, Math.max(0, (bridgeDistance - 130) / 175)));
+  const scale = Math.min(gateScale, bridgeScale);
+  elSkate.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${scale})`;
 
   /* Side on: mirrored when the road runs leftwards, so the pair face where
      they are going, and banked with the road. The bank is held to SKATE_BANK
@@ -803,9 +817,10 @@ function placeSkate(x, y, a, w){
     target.style.opacity=Math.min(1,Math.max(0,(Math.hypot(pos.x-x,pos.y-y)-80)/105));
   }
   const right = Math.cos(a * Math.PI / 180) >= 0;
+  world.classList.toggle('through-gate', gateDistance < 32);
   if(mapPair){
     const tilt=Math.max(-24,Math.min(24,((right?a:a+180)%360+540)%360-180));
-    mapPair.style.transform='rotate('+tilt+'deg) scaleX('+(right?1:-1)+')';
+    mapPair.style.transform='rotate('+(tilt*scale)+'deg) scaleX('+(right?1:-1)+')';
     return;
   }
   const lim   = SKATE_BANK + (90 - SKATE_BANK) * w;
@@ -873,6 +888,7 @@ function rideSkate(from, to, ms, my){
         x = c.x; y = c.y;
         setErase(d);                                  // the trail goes with him
       }
+
       placeSkate(x, y, headingAt(d) + back, viewAt(d));
 
       if(t < 1) requestAnimationFrame(frame);
@@ -1059,16 +1075,16 @@ const ZONE = { x0: 300, x1: 1620, y0: 440, y1: 940 };
 function layout(q){
   const n = (q.kind === 'order' ? q.items : q.options).length;
   if(q.kind === 'text'){
-    q._stim = { x: 330, y: 470, w: 600, h: 420 };
-    return q.options.map((o, i) => ({ x: 1000, y: 460 + i * 150, w: 600, h: 120 }));
+    q._stim = { x: 265, y: 438, w: 660, h: 460 };
+    return q.options.map((o, i) => ({ x: 980, y: 438 + i * 165, w: 675, h: 130 }));
   }
   if(q.kind === 'order'){
-    const w = 292, h = 219, gap = 34, x0 = 960 - (n * w + (n - 1) * gap) / 2;
-    q._slots = q.items.map((_, i) => ({ x: x0 + i * (w + gap), y: 430, w, h }));
-    return q.items.map((_, i) => ({ x: x0 + i * (w + gap), y: 690, w, h }));
+    const w = 320, h = 240, gap = 34, x0 = 960 - (n * w + (n - 1) * gap) / 2;
+    q._slots = q.items.map((_, i) => ({ x: x0 + i * (w + gap), y: 410, w, h }));
+    return q.items.map((_, i) => ({ x: x0 + i * (w + gap), y: 685, w, h }));
   }
-  const w = n > 2 ? 380 : 430, h = 420, gap = n > 2 ? 70 : 140, x0 = 960 - (n * w + (n - 1) * gap) / 2;
-  return q.options.map((o, i) => ({ x: x0 + i * (w + gap), y: 470, w, h }));
+  const w = n > 2 ? 432 : 460, h = 450, gap = n > 2 ? 48 : 140, x0 = 960 - (n * w + (n - 1) * gap) / 2;
+  return q.options.map((o, i) => ({ x: x0 + i * (w + gap), y: 440, w, h }));
 }
 function cardHTML(o, withLabel){
   const pic = o.img ? `<img src="${encodeURI(LESSON_IMG(o.img))}" alt="${o.label || ''}">`
@@ -1077,10 +1093,10 @@ function cardHTML(o, withLabel){
 }
 let orderNext = 0;
 function renderQuestion(q){
-  elQTmpl.style.top = px(q.tmplY);
-  elQText.style.top = px(q.textY);
+  elQ.dataset.question = q.id;
   elQText.textContent = q.text;
-  elQText.classList.toggle('long', q.text.length > 34);
+  elQText.classList.toggle('long', q.text.length > 38);
+  elQText.classList.toggle('compact', q.kind === 'text');
   elQTmpl.classList.remove('in'); void elQTmpl.offsetWidth; elQTmpl.classList.add('in');
   elQText.classList.remove('in'); void elQText.offsetWidth; elQText.classList.add('in');
   elQOpts.innerHTML = '';
@@ -1210,58 +1226,14 @@ function walkOptions(my, done){
 }
 
 let correctTurn = 0;
-// Play the consequence of the child's choice alongside the answer narration.
-const rewards = {
-  Q4:['river','लकड़ी के पुल से नदी पार की।'],
-  Q5:['river','नदी में बत्तख के बच्चे तैर रहे थे।'],
-  Q6:['fair','तेज़ को झूला भाया।'],
-  Q7:['swing','तेज़ बहुत ख़ुश था!']
-};
-function playReward(q){
-  const reward = rewards[q.id];
-  if(!reward) return;
-  const panel = document.createElement('div');
-  panel.className = 'story-reward';
-  panel.dataset.scene = q.id;
-  panel.style.backgroundImage = 'url('+LESSON_IMG('scn_'+reward[0])+')';
-  const caption = document.createElement('strong');
-  caption.textContent = reward[1];
-  panel.append(caption);
-  elQ.append(panel);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function move(item,frames,duration,delay=0){
-    item.animate(frames,{duration:reduced?1:duration,delay:reduced?0:delay,fill:'both',easing:'ease-in-out'});
-  }
-  function sprite(src,x,y,w){
-    const im = new Image();
-    im.src=src;
-    im.style.cssText='position:absolute;left:'+px(x)+';bottom:'+px(y)+';width:'+px(w);
-    panel.append(im);
-    return im;
-  }
-  if(q.id==='Q4'){
-    const bridge=document.createElement('div');
-    bridge.className='story-bridge';
-    panel.append(bridge);
-    move(bridge,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],850);
-    const pair=sprite(elSkateSide.src,40,376,350);
-    move(pair,[{transform:'translateX(0)'},{transform:'translateX(1450px)'}],1850,750);
-  }else if(q.id==='Q5'){
-    const ducks=sprite(LESSON_IMG('obj_ducks'),640,260,640);
-    move(ducks,Array.from({length:13},(_,i)=>({transform:'translate('+((i-12)*75)+'px,'+(i%2?14:0)+'px)'})),2800);
-  }else if(q.id==='Q6'){
-    const wheel=sprite(LESSON_IMG('obj_jhoola'),620,230,680);
-    move(wheel,[{transform:'translateY(750px) scale(.25)'},{transform:'translateY(-30px) scale(1.08)'},{transform:'none'}],900);
-    for(let i=0;i<7;i++) sparkle(710+i*80,280+Math.sin(i)*80,8);
-  }else{
-    for(let i=0;i<8;i++){
-      const heart=document.createElement('span');
-      heart.textContent='♥';
-      heart.style.left=px(140+i*220);
-      panel.append(heart);
-      move(heart,[{transform:'translateY(0)',opacity:0},{opacity:1,offset:.22},{transform:'translateY(-780px)',opacity:0}],1900,i*150);
-    }
-  }
+// Keep the selected riders and the current landmark visible during feedback.
+function revealMapAnswer(q, my){
+  showLayer('map');
+  world.classList.remove('soft');
+  if(q.id === 'Q6') focusStop(2); // Keep the riders beside the wheel.
+  Audio2.say(q.ok, { onend: () => {
+    if(alive(my)) setTimeout(() => { if(alive(my)) nextStep(); }, 400);
+  } });
 }
 
 function pick(i){
@@ -1294,8 +1266,7 @@ function pick(i){
       Audio2.say(opt.voice, { onend: () => {
         if(!alive(my)) return;
         if(!last){ answering = true; if(wrongCount >= 3) showNudge(); return; }
-        burstConfetti();
-        Audio2.say(q.ok, { onend: () => { if(alive(my)) setTimeout(nextStep, 400); } });
+        revealMapAnswer(q, my);
       } });
       return;
     }
@@ -1313,11 +1284,7 @@ function pick(i){
       if(!alive(my)) return;
       Audio2.say(opt.voice, { onend: () => {
         if(!alive(my)) return;
-        playReward(q);
-        const earliest = performance.now() + 2700;
-        Audio2.say(q.ok, { onend: () => {
-          if(alive(my)) setTimeout(()=>{ if(alive(my)) nextStep(); }, Math.max(500, earliest-performance.now()));
-        } });
+        revealMapAnswer(q, my);
       } });
     }, 500);
     return;
@@ -1363,9 +1330,25 @@ function replayVoice(){
 
 /* ================================================================== screens */
 
+// Centres in the same 1920 x 1080 coordinates as the painted route.
+const world = $('world');
+const views = [null,null,[648,356,1.75],[468,153,3.25],[1400,298,1.76]];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function focusStop(i, framing = views[i]){
+  if(!framing) return resetView();
+  const [x,y,k] = framing;
+  const pan = (n,size) => Math.max(size*(1-k), Math.min(0,size/2-n*k));
+  world.dataset.stop = i+1;
+  world.style.transform = 'translate('+pan(x,1920)+'px,'+pan(y,1080)+'px) scale('+k+')';
+}
+function resetView(){
+  world.classList.remove('soft');
+  delete world.dataset.stop;
+  world.style.transform = '';
+}
+
 function showLayer(which){
-  const onMap = (which === 'map');
-  elQ.querySelector('.story-reward')?.remove();
+  const onMap = which === 'map' || which === 'q';
   elQ.classList.toggle('on', which === 'q');
   elCeleb.classList.toggle('on', which === 'celeb');
   if(which !== 'celeb') retireLeaves();
@@ -1407,17 +1390,20 @@ async function runStep(i){
     if(!first) GameBus.emit('screen:viewed', { id: 'P' + step.page, index: i, template: 'MAP_JOURNEY' });
     // 19 → 20 stays continuous; arriving from a question/celebration page the
     // overlay waits for the plate crossfade so it never sits on the old art.
+    const zoomed = !!world.dataset.stop;
+    resetView();
     const continuous = first || prev === 'map';
     const from = lastSkate, to = step.skate;
 
     if(continuous){ showLayer('map'); renderMap(step); parkSkate(from); }
-    else { showLayer('none'); }
+    else if(prev !== 'celeb'){ showLayer('none'); }
 
     await setPlate(MAP_PLATE, !first);
     if(!alive(my)) return;
 
     if(!continuous){ renderMap(step); parkSkate(from); showLayer('map'); }
 
+    if(prev === 'celeb' && zoomed){ await sleep(reducedMotion.matches ? 100 : 1100); if(!alive(my)) return; }
     if(first){ lastSkate = to; return; }        // page 19 waits for the start gate
 
     const shownAt = performance.now();
@@ -1430,7 +1416,7 @@ async function runStep(i){
     // The rolling sound runs under the ride and nowhere else: it starts as the
     // board pulls away and is cut the moment it lands on the checkpoint.
     Audio2.loopSfx(A.skateboard, 0.7);
-    const ride = rideSkate(from, to, 3400, my);
+    const ride = rideSkate(from, to, Math.max(1750, Math.min(6200,(stopDist[to]-stopDist[from])*3.1)), my);
     if(step.pop){
       await sleep(600);
       if(!alive(my)) return;
@@ -1487,11 +1473,20 @@ async function runStep(i){
                                        template: 'CHOOSE_CORRECT_PICTURE', format: 'mcq' });
     answering = false;
     Audio2.stopSfx(A.skateboard);               // never let it run under a question
-    showLayer('none');
-    await setPlate(plate(q.page));
+    showLayer('map');
+    await setPlate(MAP_PLATE);
+    if(!alive(my)) return;
+    if(step.qi>=3) elErase.classList.add('onRide');
+
+    focusStop(step.qi);
+    await sleep(reducedMotion.matches || !views[step.qi] ? 500 : 2350);
+    if(!alive(my)) return;
+    // Keep the turning wheel in the clear strip beside the Q6 board.
+    if(q.id === 'Q6') focusStop(step.qi, [760,258,2.18]);
+    world.classList.add('soft');
+    await sleep(q.id === 'Q6' && !reducedMotion.matches ? 1100 : 450);
     if(!alive(my)) return;
 
-    if(rewards[q.id]) (new Image()).src = LESSON_IMG('scn_'+rewards[q.id][0]);
     renderQuestion(q);
     showLayer('q');
     Audio2.sfx(A.plaquePop, 0.8);
@@ -1519,31 +1514,14 @@ async function runStep(i){
   if(step.type === 'celeb'){
     const q = QUESTIONS[step.qi];
     GameBus.emit('screen:viewed', { id: 'P' + q.celebPage, index: i, template: 'CELEBRATION' });
-    showLayer('none');
-    await setPlate(plate(q.celebPage));
+    showLayer('map');
+    world.classList.remove('soft');
     if(!alive(my)) return;
-    showLayer('celeb');
-
-    elGif.classList.remove('in');
-    elGif.style.cssText = `left:${px(q.gif.x)};top:${px(q.gif.y)};width:${px(q.gif.w)};height:${px(q.gif.h)}`;
-    elGif.removeAttribute('src');               // restart the sprite loop
-    elGif.src = encodeURI(q.gif.src);
-    void elGif.offsetWidth;
-    elGif.classList.add('in');
-
-    // The leaves let go as the GIF pops in, and the shedding clip starts on
-    // the same beat so the sound is the fall the player is watching.
-    shedLeaves(q.gif);
-
+    if(!reducedMotion.matches) burstConfetti();
     Audio2.sfx(A.celebration, 0.8);
-    Audio2.sfx(A.leaves, 0.55);
     if(q.celebSfx) Audio2.sfx(q.celebSfx.src, q.celebSfx.volume);
     Audio2.duckBgm(false);
-
-    await sleep(3200);
-    if(!alive(my)) return;
-    Audio2.fadeSfx(A.leaves, 400);              // the fall settles with the page
-    await sleep(400);
+    await sleep(1200);
     if(!alive(my)) return;
     nextStep();
     return;
@@ -1711,6 +1689,7 @@ elReplay.addEventListener('click', e => {
   prevType = null;
   lastSkate = 0;
   voicePlayed.clear();          // a fresh run reads the questions out again
+  resetView();
   parkSkate(0);
   elFx.innerHTML = '';
   runStep(1);
