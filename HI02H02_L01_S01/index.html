@@ -4597,7 +4597,7 @@ body.spk-replay .tut-card, body.spk-replay .tut-card *{ pointer-events:none !imp
 
 .eq-pics .opt-grid{ max-width:1040px; }
 .eq-pics .opt-grid.cols-3{ grid-template-columns:repeat(3, minmax(0, 320px)); align-items:stretch; }
-.eq-pics .opt-cell.eq-pic .eq-lbl{ font-size:25px; flex:1; display:flex; align-items:center; justify-content:center; }
+.eq-pics .opt-cell.eq-pic .eq-lbl{ font-size:36px; line-height:1.15; text-wrap:balance; flex:1; display:flex; align-items:center; justify-content:center; }
 .eq-pics .opt-cell.eq-pic{ min-height:0 !important; padding:12px 12px 10px; gap:8px; justify-content:flex-start; }
 .eq-picbox{ width:100%; aspect-ratio:4/3; border-radius:20px; overflow:hidden; background:#F4F8FE;
   display:flex; align-items:center; justify-content:center; }
@@ -4642,43 +4642,29 @@ body.spk-replay .tut-card, body.spk-replay .tut-card *{ pointer-events:none !imp
 #startGate .sg-card{background:#f6f4dc url("assets/Images/scn_title.webp?v=b4dea6c51a6b") center/cover no-repeat!important}
 
 #startGate .sg-content{
-  position:absolute!important;inset:21% auto auto 17%!important;width:42%!important;height:17%!important;
-  padding:0!important;transform-origin:50% 0;display:grid!important;place-items:center;
-  background:none!important;
-  filter:drop-shadow(0 6px 4px #61291438)
+ position:absolute!important;inset:7% auto auto 5.5%!important;width:62%!important;height:30%!important;
+ display:grid!important;place-items:center;padding:0!important;background:none!important
 }
 #startGate #sgTitle{
-  display:flex!important;flex-flow:row nowrap!important;align-items:center;justify-content:center;white-space:nowrap;
-  gap:.32em!important;translate:0 6%!important;transform:none!important;
-  font-size:70px!important;font-weight:800!important;line-height:1!important;
-  color:#cb146a!important;filter:none!important;text-shadow:none!important;
-  -webkit-text-stroke:0!important;animation:none!important
+ position:relative;display:flex!important;align-items:center;justify-content:center;white-space:nowrap;
+ width:9em!important;height:2.7em;gap:.24em!important;font-size:84px!important;font-weight:800!important;
+ line-height:1!important;animation:none!important;transform:none!important;translate:none!important;
+ text-shadow:none!important;filter:drop-shadow(0 5px 3px #61253642)!important
 }
+.fair-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #startGate #sgTitle .hi03-tw{
-  --ink:#830d46;--face:linear-gradient(#ff84ca,#ff2987 45%,#ef176c 85%);
-  position:relative;transform:none!important;animation:none!important;translate:0 0;rotate:0deg;
+  --ink:#391573;--face:linear-gradient(#af80ff,#753bd1 45%,#46208f 80%);
+  position:relative;z-index:1;font-size:1.06em;animation:none!important;translate:0 0;rotate:0deg;
   background:none!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;
-  -webkit-text-stroke:8px white!important;paint-order:stroke fill;text-shadow:none!important;
-  filter:drop-shadow(0 4px 0 #b5692ca1)
+  -webkit-text-stroke:10px #fff!important;paint-order:stroke fill;text-shadow:none!important;
+  filter:drop-shadow(0 3px 0 #b7a1dc);transform-origin:center!important
 }
-#startGate #sgTitle .hi03-tw:nth-child(n+3){
-  --ink:#390e60;--face:linear-gradient(#a24dce,#7528a6 45%,#551382 85%);font-size:1em
-}
-#startGate #sgTitle .hi03-tw:nth-child(odd){rotate:0deg}
-#startGate #sgTitle .hi03-tw:nth-child(even){rotate:0deg}
-#startGate #sgTitle .hi03-tw::before{
+#startGate #sgTitle .fair-letter{position:relative;display:inline-block;line-height:1}
+#startGate #sgTitle .fair-letter::before{
   content:attr(data-word);position:absolute;inset:-.35em -.15em auto;padding:.35em .15em;
   background:var(--face);background-clip:text;-webkit-background-clip:text;
   -webkit-text-fill-color:transparent;-webkit-text-stroke:0;filter:drop-shadow(1px 0 var(--ink)) drop-shadow(-1px 0 var(--ink)) drop-shadow(0 1.4px var(--ink)) drop-shadow(0 -1.4px var(--ink));pointer-events:none
 }
-#startGate #sgTitle .title-feet{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.title-feet svg{position:absolute;width:.67em;top:78%;left:-2%;transform-origin:70% 0;overflow:visible}
-.title-feet svg+svg{left:51%}
-#startGate #sgTitle .title-balloons{
- position:absolute;pointer-events:none;bottom:99%;left:3%;width:166%;height:1.4em;
- background:url("assets/Images/obj_balloons.webp") center top/auto 78% no-repeat
-}
-.title-balloons svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
 @media (prefers-reduced-motion:reduce){ .ra-img, .ra-ov, #navBtn.ra-call{ animation:none !important; } }
 
 
@@ -4686,7 +4672,8 @@ body.spk-replay .tut-card, body.spk-replay .tut-card *{ pointer-events:none !imp
 .dev-nav-lbl{ min-width:96px !important; }
 
 
-.tg-root{ position:fixed; inset:0; width:100vw; height:100vh; z-index:99990; background:#5fae2e; overflow:hidden; }
+
+.tg-root{ position:fixed; inset:0; width:100vw; height:100vh; z-index:99990; background:#cdf4ff url("game/fair-meadow.webp") center/100% 100% no-repeat; overflow:hidden; }
 .tg-frame{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
 .mela-intro{position:absolute;inset:8px;border-radius:32px;overflow:hidden;pointer-events:none}
 .mela-rider,.mela-owl{position:absolute;transform-origin:50% 100%}
@@ -4736,6 +4723,33 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
 
 .ra-caption .ra-w.ra-read{ color:#FF8A00; }
 @media (prefers-reduced-motion:reduce){ .ra-mic.mx-mic{ animation:none !important; } }
+
+#stage .q-row.eq-has-stim .eq-stim{ width:680px; border-radius:24px; }
+
+#stage .eq-pics .opt-grid{ max-width:1180px !important; }
+#stage .eq-pics .opt-grid.cols-3{ grid-template-columns:repeat(3, minmax(0, 370px)) !important; gap:26px !important; }
+#stage .eq-pics .opt-cell.eq-pic{ padding:0 0 12px !important; gap:10px !important; overflow:hidden; }
+#stage .eq-pics .opt-cell.eq-pic .eq-picbox{ border-radius:0 !important; padding:0 !important; background:none; }
+#stage .eq-pics .opt-cell.eq-pic .eq-picbox img{ object-fit:cover; }
+#stage .eq-pics .opt-cell.eq-pic .eq-lbl{ padding:0 12px; }
+
+
+#stage .eq-pics .opt-cell.eq-pic .eq-picbox{ aspect-ratio:704/528 !important; position:relative; display:block !important;
+  border-radius:15px 15px 0 0 !important; }
+#stage .eq-pics .opt-cell.eq-pic .eq-picbox img[src*="/q1_"],
+#stage .eq-pics .opt-cell.eq-pic .eq-picbox img[src*="/q3_"]{ width:113.637%; max-width:none; height:auto; aspect-ratio:1;
+  margin:-19.319% 0 0 -6.819%; object-fit:fill; }
+#stage .eq-pics .opt-grid.cols-3{ width:calc(100% + 120px); margin:0 -60px; justify-content:center; }
+
+
+#startGate .sg-content{ inset:0 auto auto 7.7%!important; width:48%!important; height:auto!important; aspect-ratio:2172/724;
+  background:none!important; clip-path:inset(8px -80px -80px -80px); }   
+#startGate .sg-content::before{ content:""; position:absolute; inset:0; display:block!important;
+  background:url("story-sign-title.webp") 0 0/100% 100% no-repeat;
+  transform-origin:50% 0; animation:signSwing 3.6s ease-in-out infinite; pointer-events:none; }
+@keyframes signSwing{ 0%,100%{ transform:rotate(-1.2deg) } 50%{ transform:rotate(1.2deg) } }
+#startGate #sgTitle{ opacity:0!important; }
+@media (prefers-reduced-motion:reduce){ #startGate .sg-content::before{ animation:none; } }
 
 
 </style>
@@ -5902,6 +5916,16 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
         "emoji": "🛶"
        }
       ],
+      "cues": [
+       270,
+       755,
+       1059,
+       1453,
+       1745,
+       2085,
+       2445,
+       2835
+      ],
       "page": 21,
       "celebPage": 22,
       "tmplY": 118,
@@ -5942,6 +5966,18 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
         "emoji": "🐊"
        }
       ],
+      "cues": [
+       290,
+       575,
+       800,
+       1200,
+       1355,
+       1615,
+       1895,
+       2215,
+       2530,
+       2975
+      ],
       "page": 24,
       "celebPage": 25,
       "tmplY": 129,
@@ -5980,6 +6016,15 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
         "correct": true
        }
       ],
+      "cues": [
+       280,
+       555,
+       885,
+       1600,
+       2005,
+       2195,
+       2430
+      ],
       "page": 27,
       "celebPage": 28,
       "tmplY": 129,
@@ -6016,6 +6061,21 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
        }
       ],
       "stim": "scn_swing",
+      "cues": [
+       250,
+       515,
+       700,
+       1075,
+       1320,
+       1450,
+       1650,
+       2215,
+       2420,
+       2705,
+       2845,
+       3050,
+       3380
+      ],
       "page": 30,
       "celebPage": 31,
       "tmplY": 150,
@@ -6054,6 +6114,15 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
         "img": "scn_q_fair",
         "voice": "../assets/Audio/vo_q8_item4.ogg"
        }
+      ],
+      "cues": [
+       270,
+       650,
+       1080,
+       1335,
+       1475,
+       1855,
+       2074
       ],
       "page": 33,
       "celebPage": 34,
@@ -6788,7 +6857,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "9013e5c9614e";
+var __AUDIO_V = "94f4c1cde3c0";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -6815,39 +6884,14 @@ function cueCoverTitle(src, offset){
   if(!/vo_landing[.]/.test(src) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const sign=document.querySelector("#startGate:not(.hidden) .sg-content");
   if(!sign || !sign.animate) return;
-  // Each entrance lands on its phrase in the greeting.
-  const words=sign.querySelectorAll(".hi03-tw");
-  if(words.length!==4) return;
-  const effects=[];
-  function move(el,frames,start,duration,extra={}){
-    effects.push(el.animate(frames,{delay:start-offset*1000,duration,fill:"backwards",...extra}));
-  }
-  words.forEach((word,i)=>{
-    if(i<2){
-      const start=i?5060:4660, duration=i?1040:840, steps=i?4:6;
-      const distance=(innerWidth-word.getBoundingClientRect().left+80)/(sign.getBoundingClientRect().width/sign.offsetWidth);
-      const frames=Array.from({length:steps*2+1},(_,k)=>{
-        const t=k/(steps*2);
-        return {translate:distance*(1-t)**1.24+"px "+(k%2?(i?-5:-12):0)+"px",rotate:(k===steps*2?0:k%4<2?3:-3)+"deg"};
-      });
-      move(word,frames,start,duration);
-      word.querySelectorAll("svg").forEach((foot,j)=>{
-        const stride=Array.from({length:steps*2+1},(_,k)=>{
-          const phase=Math.PI*k/2+j*Math.PI;
-          const angle=Math.sin(phase)*(i?19:22);
-          return {transform:"translateY("+Math.min(0,Math.cos(phase))*(i?5:10)+"px) rotate("+angle+"deg)"};
-        });
-        stride[0]=stride[stride.length-1]={transform:"none"};
-        move(foot,stride,start,duration);
-      });
-    }else{
-      move(word,[{translate:"0 -55vh",easing:"ease-in"},
-        {translate:"0 9px",offset:.58,easing:"ease-out"},
-        {translate:"0 -7px",offset:.77,easing:"ease-in-out"},
-        {translate:"0 0"}],5750,1170);
-    }
-  });
-  move(words[2].querySelector(".title-balloons"),[{rotate:"-10deg"},{rotate:"9deg"},{rotate:"-5deg"},{rotate:"0deg"}],5750,1170);
+  const letters=sign.querySelectorAll(".fair-letter");
+  const flags=sign.querySelector(".fair-art");
+  if(!letters.length || !flags) return;
+  const delay=5390-offset*1000;
+  const effects=Array.from(letters,(glyph,i)=>glyph.animate([{opacity:0},{opacity:1}],
+    {delay:delay+i*190,duration:65,fill:"backwards"}));
+  effects.push(flags.animate([{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)"}],
+    {delay:delay+50,duration:1190,fill:"backwards"}));
   return {cancel(){effects.forEach(effect=>effect.cancel());}};
 }
 function play(src, onEnd){
@@ -16205,27 +16249,30 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     const words = t.textContent.trim().split(/\s+/), n = words.length; if(n < 2) return;
     t.textContent = "";
     words.forEach((w, i)=>{
-      const pos = (i - (n - 1) / 2) / ((n - 1) / 2);            /* -1 … 1 */
-      const sp = document.createElement("span"); sp.className = "hi03-tw"; sp.textContent = w; sp.dataset.word = w;
-      sp.style.transform = "translateY(" + (pos * pos * 14).toFixed(1) + "px) rotate(" + (pos * 4.5).toFixed(1) + "deg)";
-      // Keep each Hindi word intact. The footwear and balloon strings are decorative.
-      if(n===4 && i<3){
-        const art=document.createElement("span");
-        art.setAttribute("aria-hidden","true");
-        art.className=i===2?"title-balloons":"title-feet";
-        if(i===2){
-          art.innerHTML='<svg viewBox="0 0 160 100"><path d="M25 99 Q68 85 80 55 Q91 82 143 99" fill="none" stroke="#874024" stroke-width="2"/></svg>';
-        }else{
-          const sole=i===0?
-            '<path fill="#1483ec" d="M4 47Q5 36 19 36L34 24Q43 30 49 25L53 46Z"/><path fill="#ffcc28" d="M18 38L42 30L34 36L44 35L23 43L29 38Z"/><path stroke="white" d="M26 30l5 4M31 26l5 4"/><path fill="white" d="M4 44Q21 48 53 43V51Q22 55 5 50Z"/>':
-            '<path fill="#ffba35" d="M7 44Q8 39 25 38L34 28H45L49 45Z"/><path fill="#23d7c4" d="M14 44Q16 30 30 31L40 44H32Q23 34 22 45Z"/><path fill="#02b7aa" d="M3 42Q23 46 53 42V49Q24 53 4 48Z"/>';
-          const foot='<svg viewBox="0 0 56 56"><g stroke="#392348" stroke-width="2.5" stroke-linejoin="round"><path d="M39 0L39 28" stroke-width="6"/>'+sole+'</g></svg>';
-          art.innerHTML=foot+foot;
-        }
-        sp.appendChild(art);
-      }
+      const sp=document.createElement("span");
+      sp.className="hi03-tw";
+      const pos=[-.76,-.23,.33,.87][i] || 0;
+      sp.style.transform="translateY("+(pos*pos*21-15)+"px) rotate("+(pos*7)+"deg)";
+      // Reveal complete Hindi syllables including vowel marks and nukta.
+      const letters=w.match(/\P{M}\p{M}*/gu)||[w];
+      letters.forEach(letter=>{
+        const glyph=document.createElement("span");
+        glyph.className="fair-letter";
+        glyph.textContent=letter;
+        glyph.dataset.word=letter;
+        sp.appendChild(glyph);
+      });
       t.appendChild(sp); if(i < n - 1) t.appendChild(document.createTextNode(" "));
     });
+    const colors=["#ff405e","#13bca5","#ffae12","#3185ed","#f85ca4","#9655dc","#f97026","#07bad4"];
+    const flags=Array.from({length:15},(_,i)=>{
+      const x=142+i*44, y=186+29*(1-((x-450)/330)**2);
+      return `<path transform="translate(${x} ${y}) rotate(${(450-x)*.03})" d="M-15 0H15L0 26Z" fill="${colors[i%8]}" stroke="#fff9dc" stroke-width="1.5"/>`;
+    }).join("");
+    t.insertAdjacentHTML("beforeend",`<svg class="fair-art" aria-hidden="true" viewBox="0 0 900 270" stroke-linejoin="round">
+      <path d="M152 159L120 186Q450 244 780 186L749 159" stroke="#a9652d" stroke-width="4" fill="none"/>${flags}
+      <g fill="#ffc53a" stroke="#a9652d" stroke-width="2"><circle cx="120" cy="186" r="6"/><circle cx="780" cy="186" r="6"/></g>
+    </svg>`);
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", hi03ArcTitle); else hi03ArcTitle();
 
@@ -20527,7 +20574,7 @@ window.__afterCover = function(fn){
      exact URL play() uses; pictures are decoded and held in memory; the music's <audio> gets a
      blob: URL (window.__hi03Local), with a one-time fallback to the file if the blob ever fails.
    Browser support: WebP + Ogg (Vorbis) - Chrome, Edge, Firefox, Safari 14.1+ / iOS 14.5+. */
-const _HI03_PRE = [["assets/Audio/bgm_lesson.ogg?v=9013e5c9614e",173451],["assets/Audio/sfx_birds.ogg?v=9013e5c9614e",16088],["assets/Audio/sfx_breeze.ogg?v=9013e5c9614e",22470],["assets/Audio/sfx_bridge_steps.ogg?v=9013e5c9614e",18168],["assets/Audio/sfx_celebrate.ogg?v=9013e5c9614e",5939],["assets/Audio/sfx_correct.ogg?v=9013e5c9614e",3069],["assets/Audio/sfx_drum.ogg?v=9013e5c9614e",8280],["assets/Audio/sfx_ducks.ogg?v=9013e5c9614e",23906],["assets/Audio/sfx_dumdum.ogg?v=9013e5c9614e",24434],["assets/Audio/sfx_dumdum2.ogg?v=9013e5c9614e",19690],["assets/Audio/sfx_fair.ogg?v=9013e5c9614e",29990],["assets/Audio/sfx_fb_correct.ogg?v=9013e5c9614e",24614],["assets/Audio/sfx_fb_incorrect.ogg?v=9013e5c9614e",15178],["assets/Audio/sfx_next_button.ogg?v=9013e5c9614e",5099],["assets/Audio/sfx_noori.ogg?v=9013e5c9614e",10109],["assets/Audio/sfx_play_button.ogg?v=9013e5c9614e",7797],["assets/Audio/sfx_pop.ogg?v=9013e5c9614e",793],["assets/Audio/sfx_river.ogg?v=9013e5c9614e",19676],["assets/Audio/sfx_skate.ogg?v=9013e5c9614e",31657],["assets/Audio/sfx_snore.ogg?v=9013e5c9614e",36204],["assets/Audio/sfx_tap.ogg?v=9013e5c9614e",621],["assets/Audio/sfx_train_move.ogg?v=9013e5c9614e",115278],["assets/Audio/sfx_whistle.ogg?v=9013e5c9614e",52878],["assets/Audio/sfx_whoosh.ogg?v=9013e5c9614e",22384],["assets/Audio/sfx_wrong.ogg?v=9013e5c9614e",1599],["assets/Audio/vo_cel_prompt.ogg?v=9013e5c9614e",25790],["assets/Audio/vo_hint1.ogg?v=9013e5c9614e",29393],["assets/Audio/vo_landing.ogg?v=9013e5c9614e",53106],["assets/Audio/vo_nav_nudge.ogg?v=9013e5c9614e",18833],["assets/Audio/vo_pt_guided.ogg?v=9013e5c9614e",44018],["assets/Audio/vo_pt_practice.ogg?v=9013e5c9614e",23519],["assets/Audio/vo_pt_tutorial.ogg?v=9013e5c9614e",41142],["assets/Audio/vo_q1_h3.ogg?v=9013e5c9614e",57131],["assets/Audio/vo_q1_ok.ogg?v=9013e5c9614e",47346],["assets/Audio/vo_q1_opt1.ogg?v=9013e5c9614e",25275],["assets/Audio/vo_q1_opt2.ogg?v=9013e5c9614e",17762],["assets/Audio/vo_q1_opt3.ogg?v=9013e5c9614e",22542],["assets/Audio/vo_q1_prompt.ogg?v=9013e5c9614e",26777],["assets/Audio/vo_q2_h3.ogg?v=9013e5c9614e",52645],["assets/Audio/vo_q2_ok.ogg?v=9013e5c9614e",40965],["assets/Audio/vo_q2_opt1.ogg?v=9013e5c9614e",16937],["assets/Audio/vo_q2_opt2.ogg?v=9013e5c9614e",15480],["assets/Audio/vo_q2_opt3.ogg?v=9013e5c9614e",15033],["assets/Audio/vo_q2_prompt.ogg?v=9013e5c9614e",36806],["assets/Audio/vo_q3_h3.ogg?v=9013e5c9614e",46043],["assets/Audio/vo_q3_ok.ogg?v=9013e5c9614e",43295],["assets/Audio/vo_q3_opt1.ogg?v=9013e5c9614e",19143],["assets/Audio/vo_q3_opt2.ogg?v=9013e5c9614e",18087],["assets/Audio/vo_q3_opt3.ogg?v=9013e5c9614e",17463],["assets/Audio/vo_q3_prompt.ogg?v=9013e5c9614e",29843],["assets/Audio/vo_q4_h3.ogg?v=9013e5c9614e",51814],["assets/Audio/vo_q4_ok.ogg?v=9013e5c9614e",48235],["assets/Audio/vo_q4_opt1.ogg?v=9013e5c9614e",21309],["assets/Audio/vo_q4_opt2.ogg?v=9013e5c9614e",16979],["assets/Audio/vo_q4_opt3.ogg?v=9013e5c9614e",16462],["assets/Audio/vo_q4_prompt.ogg?v=9013e5c9614e",28291],["assets/Audio/vo_q5_h3.ogg?v=9013e5c9614e",56616],["assets/Audio/vo_q5_ok.ogg?v=9013e5c9614e",48856],["assets/Audio/vo_q5_opt1.ogg?v=9013e5c9614e",17046],["assets/Audio/vo_q5_opt2.ogg?v=9013e5c9614e",14504],["assets/Audio/vo_q5_opt3.ogg?v=9013e5c9614e",18028],["assets/Audio/vo_q5_prompt.ogg?v=9013e5c9614e",28626],["assets/Audio/vo_q6_h3.ogg?v=9013e5c9614e",41186],["assets/Audio/vo_q6_ok.ogg?v=9013e5c9614e",34110],["assets/Audio/vo_q6_opt1.ogg?v=9013e5c9614e",13153],["assets/Audio/vo_q6_opt2.ogg?v=9013e5c9614e",13176],["assets/Audio/vo_q6_opt3.ogg?v=9013e5c9614e",12830],["assets/Audio/vo_q6_prompt.ogg?v=9013e5c9614e",26455],["assets/Audio/vo_q7_h1.ogg?v=9013e5c9614e",30698],["assets/Audio/vo_q7_h3.ogg?v=9013e5c9614e",54874],["assets/Audio/vo_q7_ok.ogg?v=9013e5c9614e",45808],["assets/Audio/vo_q7_opt1.ogg?v=9013e5c9614e",22029],["assets/Audio/vo_q7_opt2.ogg?v=9013e5c9614e",14880],["assets/Audio/vo_q7_opt3.ogg?v=9013e5c9614e",18795],["assets/Audio/vo_q7_prompt.ogg?v=9013e5c9614e",76151],["assets/Audio/vo_q8_h2.ogg?v=9013e5c9614e",28387],["assets/Audio/vo_q8_h3.ogg?v=9013e5c9614e",108515],["assets/Audio/vo_q8_item1.ogg?v=9013e5c9614e",20254],["assets/Audio/vo_q8_item2.ogg?v=9013e5c9614e",20581],["assets/Audio/vo_q8_item3.ogg?v=9013e5c9614e",19595],["assets/Audio/vo_q8_item4.ogg?v=9013e5c9614e",21874],["assets/Audio/vo_q8_ok.ogg?v=9013e5c9614e",39125],["assets/Audio/vo_q8_prompt.ogg?v=9013e5c9614e",47961],["assets/Audio/vo_read_prompt.ogg?v=9013e5c9614e",157280],["assets/Audio/vo_s01.ogg?v=9013e5c9614e",30199],["assets/Audio/vo_s02.ogg?v=9013e5c9614e",19546],["assets/Audio/vo_s03_lead.ogg?v=9013e5c9614e",15043],["assets/Audio/vo_s03_say.ogg?v=9013e5c9614e",30619],["assets/Audio/vo_s04_lead.ogg?v=9013e5c9614e",14041],["assets/Audio/vo_s04_say.ogg?v=9013e5c9614e",31455],["assets/Audio/vo_s05_say.ogg?v=9013e5c9614e",27118],["assets/Audio/vo_s06.ogg?v=9013e5c9614e",46279],["assets/Audio/vo_s07.ogg?v=9013e5c9614e",39270],["assets/Audio/vo_s08.ogg?v=9013e5c9614e",39827],["assets/Audio/vo_s09.ogg?v=9013e5c9614e",40880],["assets/Audio/vo_s10.ogg?v=9013e5c9614e",45778],["assets/Audio/vo_s11.ogg?v=9013e5c9614e",40373],["assets/Audio/vo_s12.ogg?v=9013e5c9614e",23474],["assets/Audio/vo_s13.ogg?v=9013e5c9614e",22900],["assets/Audio/vo_try_again.ogg?v=9013e5c9614e",16726],["assets/Images/balloon_cover_0.webp?v=b4dea6c51a6b",93034],["assets/Images/balloon_cover_1.webp?v=b4dea6c51a6b",90044],["assets/Images/bg_sky.webp?v=b4dea6c51a6b",43552],["assets/Images/fx_dum.webp?v=b4dea6c51a6b",56180],["assets/Images/fx_dum_far.webp?v=b4dea6c51a6b",35942],["assets/Images/fx_elephant.webp?v=b4dea6c51a6b",1198826],["assets/Images/fx_hmm.webp?v=b4dea6c51a6b",7856],["assets/Images/intro_rider.webp?v=b4dea6c51a6b",203768],["assets/Images/intro_wings.webp?v=b4dea6c51a6b",145726],["assets/Images/intro_wings.webp",145726],["assets/Images/obj_baby_crocs.webp?v=b4dea6c51a6b",59444],["assets/Images/obj_balloons.webp?v=b4dea6c51a6b",30514],["assets/Images/obj_balloons.webp",30514],["assets/Images/obj_bear.webp?v=b4dea6c51a6b",35530],["assets/Images/obj_boat.webp?v=b4dea6c51a6b",122660],["assets/Images/obj_ducks.webp?v=b4dea6c51a6b",39178],["assets/Images/obj_elephant_sleep.webp?v=b4dea6c51a6b",61320],["assets/Images/obj_fish.webp?v=b4dea6c51a6b",57740],["assets/Images/obj_icecream.webp?v=b4dea6c51a6b",30762],["assets/Images/obj_jhoola.webp?v=b4dea6c51a6b",48026],["assets/Images/obj_lion_sleep.webp?v=b4dea6c51a6b",77038],["assets/Images/obj_rabbit.webp?v=b4dea6c51a6b",25940],["assets/Images/obj_swimming.webp?v=b4dea6c51a6b",127220],["assets/Images/obj_wolf.webp?v=b4dea6c51a6b",29388],["assets/Images/play_btn.svg?v=b4dea6c51a6b",2645],["assets/Images/play_btn.svg",2645],["assets/Images/play_btn_disabled.svg?v=b4dea6c51a6b",2655],["assets/Images/q1_rest.webp?v=b4dea6c51a6b",115942],["assets/Images/q1_ride.webp?v=b4dea6c51a6b",76420],["assets/Images/q1_swim.webp?v=b4dea6c51a6b",111502],["assets/Images/q3_elephant.webp?v=b4dea6c51a6b",148132],["assets/Images/q3_lion.webp?v=b4dea6c51a6b",148938],["assets/Images/q3_wolf.webp?v=b4dea6c51a6b",144856],["assets/Images/scn_bridge.webp?v=b4dea6c51a6b",205096],["assets/Images/scn_cover.webp?v=b4dea6c51a6b",226202],["assets/Images/scn_ducks.webp?v=b4dea6c51a6b",224384],["assets/Images/scn_dum.webp?v=b4dea6c51a6b",189142],["assets/Images/scn_fair.webp?v=b4dea6c51a6b",219438],["assets/Images/scn_flowers.webp?v=b4dea6c51a6b",155858],["assets/Images/scn_noori.webp?v=b4dea6c51a6b",188956],["assets/Images/scn_path.webp?v=b4dea6c51a6b",206336],["assets/Images/scn_q_bridge.webp?v=b4dea6c51a6b",74122],["assets/Images/scn_q_ducks.webp?v=b4dea6c51a6b",88910],["assets/Images/scn_q_fair.webp?v=b4dea6c51a6b",92518],["assets/Images/scn_q_river.webp?v=b4dea6c51a6b",76546],["assets/Images/scn_q_swing.webp?v=b4dea6c51a6b",71606],["assets/Images/scn_q_tree.webp?v=b4dea6c51a6b",61662],["assets/Images/scn_q_wolf.webp?v=b4dea6c51a6b",71252],["assets/Images/scn_river.webp?v=b4dea6c51a6b",217638],["assets/Images/scn_swing.webp?v=b4dea6c51a6b",135210],["assets/Images/scn_title.webp?v=b4dea6c51a6b",236574],["assets/Images/scn_tree.webp?v=b4dea6c51a6b",149560],["assets/Images/scn_walk.webp?v=b4dea6c51a6b",169234],["assets/Images/scn_wolf.webp?v=b4dea6c51a6b",688084],["assets/UI/bgdeco_spark.svg",220],["assets/UI/bgdeco_star.svg",391],["assets/UI/bgdeco_star_o.svg",448],["assets/UI/end_screen.webp",20240],["assets/UI/favicon.ico",9036],["assets/UI/loader.webp",207538],["assets/UI/mascot.webp",6614],["assets/UI/mic.svg",5309],["assets/UI/mic_button.svg",1460],["assets/UI/new_landing_swiftee_anim.webp",1345868],["assets/UI/nudge_hand_new.svg",6860],["assets/UI/peeking.webp",557962],["assets/UI/peeking_talk_up.webp",1561680],["assets/UI/start_card.webp",1024],["assets/UI/start_mascot.webp",12566],["assets/UI/startnew_bg.webp",22512],["assets/UI/startnew_bg_plain.webp",19858],["assets/UI/sw_anim_rest.webp",7214],["assets/UI/sw_head_celebrate.webp",32852],["assets/UI/sw_head_celebrate_anim.webp",390546],["assets/UI/sw_head_hint.webp",29374],["assets/UI/sw_head_hint_anim.webp",435706],["assets/UI/sw_head_neutral.webp",25434],["assets/UI/sw_head_talking.webp",29412],["assets/UI/sw_head_tryagain.webp",39598],["assets/UI/sw_head_tryagain_anim.webp",429222],["assets/UI/sw_lg_celebrating_anim.webp",518146],["assets/UI/sw_lg_hint_anim.webp",878778],["assets/UI/train_spritesheet.webp",799966],["assets/UI/train_still.webp",154620],["assets/UI/celebration/cel_idle.webp",651146],["assets/UI/celebration/cel_shabaash.webp",684852],["assets/UI/celebration/cel_talk.webp",650742]];
+const _HI03_PRE = [["assets/Audio/bgm_lesson.ogg?v=94f4c1cde3c0",173451],["assets/Audio/sfx_birds.ogg?v=94f4c1cde3c0",16088],["assets/Audio/sfx_breeze.ogg?v=94f4c1cde3c0",22470],["assets/Audio/sfx_bridge_steps.ogg?v=94f4c1cde3c0",18168],["assets/Audio/sfx_celebrate.ogg?v=94f4c1cde3c0",5939],["assets/Audio/sfx_correct.ogg?v=94f4c1cde3c0",3069],["assets/Audio/sfx_drum.ogg?v=94f4c1cde3c0",8280],["assets/Audio/sfx_ducks.ogg?v=94f4c1cde3c0",23906],["assets/Audio/sfx_dumdum.ogg?v=94f4c1cde3c0",24434],["assets/Audio/sfx_dumdum2.ogg?v=94f4c1cde3c0",19690],["assets/Audio/sfx_fair.ogg?v=94f4c1cde3c0",29990],["assets/Audio/sfx_fb_correct.ogg?v=94f4c1cde3c0",24614],["assets/Audio/sfx_fb_incorrect.ogg?v=94f4c1cde3c0",15178],["assets/Audio/sfx_next_button.ogg?v=94f4c1cde3c0",5099],["assets/Audio/sfx_noori.ogg?v=94f4c1cde3c0",10109],["assets/Audio/sfx_play_button.ogg?v=94f4c1cde3c0",7797],["assets/Audio/sfx_pop.ogg?v=94f4c1cde3c0",793],["assets/Audio/sfx_river.ogg?v=94f4c1cde3c0",19676],["assets/Audio/sfx_skate.ogg?v=94f4c1cde3c0",31657],["assets/Audio/sfx_snore.ogg?v=94f4c1cde3c0",36204],["assets/Audio/sfx_tap.ogg?v=94f4c1cde3c0",621],["assets/Audio/sfx_train_move.ogg?v=94f4c1cde3c0",115278],["assets/Audio/sfx_whistle.ogg?v=94f4c1cde3c0",52878],["assets/Audio/sfx_whoosh.ogg?v=94f4c1cde3c0",22384],["assets/Audio/sfx_wrong.ogg?v=94f4c1cde3c0",1599],["assets/Audio/vo_cel_prompt.ogg?v=94f4c1cde3c0",25790],["assets/Audio/vo_hint1.ogg?v=94f4c1cde3c0",29393],["assets/Audio/vo_landing.ogg?v=94f4c1cde3c0",53106],["assets/Audio/vo_nav_nudge.ogg?v=94f4c1cde3c0",18833],["assets/Audio/vo_pt_guided.ogg?v=94f4c1cde3c0",44018],["assets/Audio/vo_pt_practice.ogg?v=94f4c1cde3c0",23519],["assets/Audio/vo_pt_tutorial.ogg?v=94f4c1cde3c0",41142],["assets/Audio/vo_q1_h3.ogg?v=94f4c1cde3c0",57131],["assets/Audio/vo_q1_ok.ogg?v=94f4c1cde3c0",47346],["assets/Audio/vo_q1_opt1.ogg?v=94f4c1cde3c0",25275],["assets/Audio/vo_q1_opt2.ogg?v=94f4c1cde3c0",17762],["assets/Audio/vo_q1_opt3.ogg?v=94f4c1cde3c0",22542],["assets/Audio/vo_q1_prompt.ogg?v=94f4c1cde3c0",26777],["assets/Audio/vo_q2_h3.ogg?v=94f4c1cde3c0",52645],["assets/Audio/vo_q2_ok.ogg?v=94f4c1cde3c0",40965],["assets/Audio/vo_q2_opt1.ogg?v=94f4c1cde3c0",16937],["assets/Audio/vo_q2_opt2.ogg?v=94f4c1cde3c0",15480],["assets/Audio/vo_q2_opt3.ogg?v=94f4c1cde3c0",15033],["assets/Audio/vo_q2_prompt.ogg?v=94f4c1cde3c0",36806],["assets/Audio/vo_q3_h3.ogg?v=94f4c1cde3c0",46043],["assets/Audio/vo_q3_ok.ogg?v=94f4c1cde3c0",43295],["assets/Audio/vo_q3_opt1.ogg?v=94f4c1cde3c0",19143],["assets/Audio/vo_q3_opt2.ogg?v=94f4c1cde3c0",18087],["assets/Audio/vo_q3_opt3.ogg?v=94f4c1cde3c0",17463],["assets/Audio/vo_q3_prompt.ogg?v=94f4c1cde3c0",29843],["assets/Audio/vo_q4_h3.ogg?v=94f4c1cde3c0",51814],["assets/Audio/vo_q4_ok.ogg?v=94f4c1cde3c0",48235],["assets/Audio/vo_q4_opt1.ogg?v=94f4c1cde3c0",17362],["assets/Audio/vo_q4_opt2.ogg?v=94f4c1cde3c0",16979],["assets/Audio/vo_q4_opt3.ogg?v=94f4c1cde3c0",16462],["assets/Audio/vo_q4_prompt.ogg?v=94f4c1cde3c0",28291],["assets/Audio/vo_q5_h3.ogg?v=94f4c1cde3c0",56616],["assets/Audio/vo_q5_ok.ogg?v=94f4c1cde3c0",48856],["assets/Audio/vo_q5_opt1.ogg?v=94f4c1cde3c0",17046],["assets/Audio/vo_q5_opt2.ogg?v=94f4c1cde3c0",14504],["assets/Audio/vo_q5_opt3.ogg?v=94f4c1cde3c0",18028],["assets/Audio/vo_q5_prompt.ogg?v=94f4c1cde3c0",28626],["assets/Audio/vo_q6_h3.ogg?v=94f4c1cde3c0",41186],["assets/Audio/vo_q6_ok.ogg?v=94f4c1cde3c0",34110],["assets/Audio/vo_q6_opt1.ogg?v=94f4c1cde3c0",13153],["assets/Audio/vo_q6_opt2.ogg?v=94f4c1cde3c0",13176],["assets/Audio/vo_q6_opt3.ogg?v=94f4c1cde3c0",12830],["assets/Audio/vo_q6_prompt.ogg?v=94f4c1cde3c0",26455],["assets/Audio/vo_q7_h1.ogg?v=94f4c1cde3c0",30698],["assets/Audio/vo_q7_h3.ogg?v=94f4c1cde3c0",54874],["assets/Audio/vo_q7_ok.ogg?v=94f4c1cde3c0",45808],["assets/Audio/vo_q7_opt1.ogg?v=94f4c1cde3c0",22029],["assets/Audio/vo_q7_opt2.ogg?v=94f4c1cde3c0",14880],["assets/Audio/vo_q7_opt3.ogg?v=94f4c1cde3c0",18795],["assets/Audio/vo_q7_prompt.ogg?v=94f4c1cde3c0",76151],["assets/Audio/vo_q8_h2.ogg?v=94f4c1cde3c0",28387],["assets/Audio/vo_q8_h3.ogg?v=94f4c1cde3c0",108515],["assets/Audio/vo_q8_item1.ogg?v=94f4c1cde3c0",20254],["assets/Audio/vo_q8_item2.ogg?v=94f4c1cde3c0",20581],["assets/Audio/vo_q8_item3.ogg?v=94f4c1cde3c0",19595],["assets/Audio/vo_q8_item4.ogg?v=94f4c1cde3c0",21874],["assets/Audio/vo_q8_ok.ogg?v=94f4c1cde3c0",39125],["assets/Audio/vo_q8_prompt.ogg?v=94f4c1cde3c0",47961],["assets/Audio/vo_read_prompt.ogg?v=94f4c1cde3c0",157280],["assets/Audio/vo_s01.ogg?v=94f4c1cde3c0",30199],["assets/Audio/vo_s02.ogg?v=94f4c1cde3c0",19546],["assets/Audio/vo_s03_lead.ogg?v=94f4c1cde3c0",15043],["assets/Audio/vo_s03_say.ogg?v=94f4c1cde3c0",30619],["assets/Audio/vo_s04_lead.ogg?v=94f4c1cde3c0",14041],["assets/Audio/vo_s04_say.ogg?v=94f4c1cde3c0",31455],["assets/Audio/vo_s05_say.ogg?v=94f4c1cde3c0",27118],["assets/Audio/vo_s06.ogg?v=94f4c1cde3c0",46279],["assets/Audio/vo_s07.ogg?v=94f4c1cde3c0",39270],["assets/Audio/vo_s08.ogg?v=94f4c1cde3c0",39827],["assets/Audio/vo_s09.ogg?v=94f4c1cde3c0",40880],["assets/Audio/vo_s10.ogg?v=94f4c1cde3c0",45778],["assets/Audio/vo_s11.ogg?v=94f4c1cde3c0",40373],["assets/Audio/vo_s12.ogg?v=94f4c1cde3c0",23474],["assets/Audio/vo_s13.ogg?v=94f4c1cde3c0",22900],["assets/Audio/vo_try_again.ogg?v=94f4c1cde3c0",16726],["assets/Images/balloon_cover_0.webp?v=b4dea6c51a6b",93034],["assets/Images/balloon_cover_1.webp?v=b4dea6c51a6b",90044],["assets/Images/bg_sky.webp?v=b4dea6c51a6b",43552],["assets/Images/fx_dum.webp?v=b4dea6c51a6b",56180],["assets/Images/fx_dum_far.webp?v=b4dea6c51a6b",35942],["assets/Images/fx_elephant.webp?v=b4dea6c51a6b",1198826],["assets/Images/fx_hmm.webp?v=b4dea6c51a6b",7856],["assets/Images/intro_rider.webp?v=b4dea6c51a6b",203768],["assets/Images/intro_wings.webp?v=b4dea6c51a6b",145726],["assets/Images/intro_wings.webp",145726],["assets/Images/obj_baby_crocs.webp?v=b4dea6c51a6b",59444],["assets/Images/obj_balloons.webp?v=b4dea6c51a6b",30514],["assets/Images/obj_bear.webp?v=b4dea6c51a6b",35530],["assets/Images/obj_boat.webp?v=b4dea6c51a6b",122660],["assets/Images/obj_ducks.webp?v=b4dea6c51a6b",39178],["assets/Images/obj_elephant_sleep.webp?v=b4dea6c51a6b",61320],["assets/Images/obj_fish.webp?v=b4dea6c51a6b",57740],["assets/Images/obj_icecream.webp?v=b4dea6c51a6b",30762],["assets/Images/obj_jhoola.webp?v=b4dea6c51a6b",48026],["assets/Images/obj_lion_sleep.webp?v=b4dea6c51a6b",77038],["assets/Images/obj_rabbit.webp?v=b4dea6c51a6b",25940],["assets/Images/obj_swimming.webp?v=b4dea6c51a6b",127220],["assets/Images/obj_wolf.webp?v=b4dea6c51a6b",29388],["assets/Images/play_btn.svg?v=b4dea6c51a6b",2645],["assets/Images/play_btn.svg",2645],["assets/Images/play_btn_disabled.svg?v=b4dea6c51a6b",2655],["assets/Images/q1_rest.webp?v=b4dea6c51a6b",115942],["assets/Images/q1_ride.webp?v=b4dea6c51a6b",76420],["assets/Images/q1_swim.webp?v=b4dea6c51a6b",111502],["assets/Images/q3_elephant.webp?v=b4dea6c51a6b",148132],["assets/Images/q3_lion.webp?v=b4dea6c51a6b",148938],["assets/Images/q3_wolf.webp?v=b4dea6c51a6b",144856],["assets/Images/scn_bridge.webp?v=b4dea6c51a6b",205096],["assets/Images/scn_cover.webp?v=b4dea6c51a6b",226202],["assets/Images/scn_ducks.webp?v=b4dea6c51a6b",224384],["assets/Images/scn_dum.webp?v=b4dea6c51a6b",189142],["assets/Images/scn_fair.webp?v=b4dea6c51a6b",219438],["assets/Images/scn_flowers.webp?v=b4dea6c51a6b",155858],["assets/Images/scn_noori.webp?v=b4dea6c51a6b",188956],["assets/Images/scn_path.webp?v=b4dea6c51a6b",206336],["assets/Images/scn_q_bridge.webp?v=b4dea6c51a6b",74122],["assets/Images/scn_q_ducks.webp?v=b4dea6c51a6b",88910],["assets/Images/scn_q_fair.webp?v=b4dea6c51a6b",92518],["assets/Images/scn_q_river.webp?v=b4dea6c51a6b",76546],["assets/Images/scn_q_swing.webp?v=b4dea6c51a6b",71606],["assets/Images/scn_q_tree.webp?v=b4dea6c51a6b",61662],["assets/Images/scn_q_wolf.webp?v=b4dea6c51a6b",71252],["assets/Images/scn_river.webp?v=b4dea6c51a6b",217638],["assets/Images/scn_swing.webp?v=b4dea6c51a6b",135210],["assets/Images/scn_title.webp?v=b4dea6c51a6b",236574],["assets/Images/scn_tree.webp?v=b4dea6c51a6b",149560],["assets/Images/scn_walk.webp?v=b4dea6c51a6b",169234],["assets/Images/scn_wolf.webp?v=b4dea6c51a6b",688084],["assets/UI/bgdeco_spark.svg",220],["assets/UI/bgdeco_star.svg",391],["assets/UI/bgdeco_star_o.svg",448],["assets/UI/end_screen.webp",20240],["assets/UI/favicon.ico",9036],["assets/UI/loader.webp",207538],["assets/UI/mascot.webp",6614],["assets/UI/mic.svg",5309],["assets/UI/mic_button.svg",1460],["assets/UI/new_landing_swiftee_anim.webp",1345868],["assets/UI/nudge_hand_new.svg",6860],["assets/UI/peeking.webp",557962],["assets/UI/peeking_talk_up.webp",1561680],["assets/UI/start_card.webp",1024],["assets/UI/start_mascot.webp",12566],["assets/UI/startnew_bg.webp",22512],["assets/UI/startnew_bg_plain.webp",19858],["assets/UI/sw_anim_rest.webp",7214],["assets/UI/sw_head_celebrate.webp",32852],["assets/UI/sw_head_celebrate_anim.webp",390546],["assets/UI/sw_head_hint.webp",29374],["assets/UI/sw_head_hint_anim.webp",435706],["assets/UI/sw_head_neutral.webp",25434],["assets/UI/sw_head_talking.webp",29412],["assets/UI/sw_head_tryagain.webp",39598],["assets/UI/sw_head_tryagain_anim.webp",429222],["assets/UI/sw_lg_celebrating_anim.webp",518146],["assets/UI/sw_lg_hint_anim.webp",878778],["assets/UI/train_spritesheet.webp",799966],["assets/UI/train_still.webp",154620],["assets/UI/celebration/cel_idle.webp",651146],["assets/UI/celebration/cel_shabaash.webp",684852],["assets/UI/celebration/cel_talk.webp",650742]];
 window.__hi03Blobs = window.__hi03Blobs || {};
 window.__hi03Local = (u)=> (window.__hi03Blobs && window.__hi03Blobs[u]) || u;
 function _hi03Preload(){

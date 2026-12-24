@@ -75,15 +75,7 @@ const plate = n => 'Assets/Images/Page ' + n + '.jpg';
 /* ------------------------------------------------------- map checkpoints */
 
 const STOP_PARK = [null]; // filled from the road after the SVG is mounted
-const CHECKPOINTS = [
-  {src:'little-bridge.webp',alt:'पुल'},
-  {src:'duckling.svg',alt:'बत्तखें'},
-  {src:'../assets/Images/obj_balloons.webp',alt:'मेले के गुब्बारे'},
-  {src:'rim.webp',alt:'झूला'},
-  {src:'finish.svg',alt:'सफ़र पूरा'}
-].map((art,i)=>({
-  sticker:{...art,w:108,h:108}
-}));
+const CHECKPOINTS = Array.from({length:5},()=>({sticker:{w:108,h:108}}));
 
 /* ------------------------------------------------------------ the nudge */
 
@@ -125,7 +117,7 @@ const LESSON_IMG = n => '../assets/Images/' + n + '.webp';
    (0 = trail start, 1-5 = checkpoints, 6 = the mela)
 
    The guide and skateboard follow the painted hillside road. */
-const MAP_PLATE = 'park.webp';
+const MAP_PLATE = 'river-fair.png';
 const MAP_DWELL = 5000;         // the map is never on screen for less than this
 
 const FLOW = [
@@ -530,10 +522,6 @@ function preloadImages(){
       if(s.qi === 0) list.push(SOUND);
       list.push(HAND_SRC);            // only after two wrong answers, so after the cards
     }
-    if(s.type === 'celeb'){
-      const q = QUESTIONS[s.qi];
-      list.push(CHECKPOINTS[s.qi].sticker.src);
-    }
   });
 
   const queue = [...new Set(list)];
@@ -600,22 +588,10 @@ function setPlate(src, crossfade = true){
 
 function px(v){ return v + 'px'; }
 
-// A counter-rotating hinge keeps each cabin upright.
-$('cabins').innerHTML=Array.from({length:8},(_,i)=>{
-  const angle = 45*i;
-  return `<g transform="rotate(${angle}) translate(0 -93) rotate(${-angle})"><g class="hinge">
-    <image class="${i===0?'emptySeat':''}" href="cabin.webp" x="-23" y="-3" width="46" height="46"/>
-    ${i===0?'<image class="tezRide" href="../motion/swing-sprites.webp" x="-32" y="-3" width="64" height="64"/>':''}
-  </g></g>`;
-}).join('');
-
-// Start the wheel and counter-rotating seats on the same animation frame.
-elErase.classList.add('assembled');
-
 function renderMap(step){
 
 
-  elErase.classList.toggle('onRide',step.earned>=4);
+
   elErase.classList.toggle('finished',step.earned===5);
   elMap.innerHTML = '';
   CHECKPOINTS.forEach((cp, i) => {
@@ -627,7 +603,7 @@ function renderMap(step){
     d.style.cssText='left:'+px(g.x)+';top:'+px(g.y);
     if(won){
       d.className='cp sticker';
-      d.innerHTML='<img src="'+encodeURI(g.src)+'" alt="'+g.alt+'">';
+      d.textContent='✓';
       if(step.pop===n)d.style.visibility='hidden';
     }else{
       d.className='cp milestone'+(n===step.earned+1?' next-stop':'');
@@ -685,23 +661,16 @@ function measureTrail(){
   trailEl  = document.getElementById('trailPath');
   trailLen = trailEl.getTotalLength();
 
-  // Reserve a run-up to the bridge and the final stretch to the fair.
-  // SVG arc length keeps all four intervals equal, including on the bends.
-  const first = 590, finish = trailLen - 440;
-  const spacing = (finish - first) / (CHECKPOINTS.length - 1);
-  stopDist = [START_AT, ...CHECKPOINTS.map((_, i) => first + i * spacing), trailLen];
+  // Space the approach evenly, then align the last two stops with the wheel and tent.
+  const first = 710, wheel = trailLen - 708, stalls = trailLen - 170;
+  const spacing = (wheel - first) / 3;
+  stopDist = [START_AT, first, first+spacing, first+2*spacing, wheel, stalls, trailLen];
   stopDist.forEach((d,i) => { if(i) STOP_PARK[i] = pointAt(d); });
   CHECKPOINTS.forEach(({sticker}, i) => {
     const p = STOP_PARK[i+1];
     sticker.x = p.x - sticker.w/2;
     sticker.y = p.y - sticker.h/2;
   });
-  const [ , bridge, , balloons, wheel, book ] = STOP_PARK;
-  $('footbridge').setAttribute('transform', `translate(${bridge.x-192} ${bridge.y-124})`);
-  $('balloonStop').setAttribute('transform', `translate(${balloons.x-63} ${balloons.y-205})`);
-  elErase.querySelector('.fairWheel').setAttribute('transform', `translate(${wheel.x+82} 130)`);
-  elErase.querySelector('.storyBook').setAttribute('transform', `translate(${book.x} ${book.y+110}) scale(.76)`);
-
   measureHeading();
   measureBends();
 }
@@ -800,11 +769,8 @@ function setErase(d){
 function placeSkate(x, y, a, w){
   // The final arch sits over the tent entrance.
   const gateDistance = Math.hypot(x - STOP_PARK[6].x, y - STOP_PARK[6].y);
-  const bridgeDistance = Math.hypot(x - STOP_PARK[1].x, y - STOP_PARK[1].y);
   const gateScale = .57 + .43 * easeInOut(Math.min(1, Math.max(0, (gateDistance - 65) / 125)));
-  // Keep the deck and both passengers together through the bridge approaches.
-  const bridgeScale = .70 + .30 * easeInOut(Math.min(1, Math.max(0, (bridgeDistance - 130) / 175)));
-  const scale = Math.min(gateScale, bridgeScale);
+  const scale = gateScale * Math.min(1,.63 + y/2600);
   elSkate.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${scale})`;
 
   /* Side on: mirrored when the road runs leftwards, so the pair face where
@@ -864,7 +830,15 @@ function rideSkate(from, to, ms, my){
        including the step being abandoned under it — a ride left believing it
        was still running would lock the rest of the game out of skipping */
     riding = true;
-    const done = () => { riding = false; resolve(); };
+    // Keep the camera separate from the question view's CSS transform.
+    // Zoom about the riders so the edges of the map stay inside the frame.
+    const follow = !reducedMotion.matches;
+    const done = () => {
+      world.style.removeProperty('translate');
+      world.style.removeProperty('scale');
+      riding = false;
+      resolve();
+    };
 
     function frame(now){
       if(!alive(my)){ done(); return; }
@@ -889,6 +863,12 @@ function rideSkate(from, to, ms, my){
         setErase(d);                                  // the trail goes with him
       }
 
+      if(follow){
+        const blend = Math.min(1, Math.max(0, Math.min(t,1-t)*ms/580));
+        const extra = .24 * easeInOut(blend);
+        world.style.scale = String(1 + extra);
+        world.style.translate = (-x*extra)+'px '+((55-y)*extra)+'px';
+      }
       placeSkate(x, y, headingAt(d) + back, viewAt(d));
 
       if(t < 1) requestAnimationFrame(frame);
@@ -1094,7 +1074,13 @@ function cardHTML(o, withLabel){
 let orderNext = 0;
 function renderQuestion(q){
   elQ.dataset.question = q.id;
-  elQText.textContent = q.text;
+  /* the question is laid out word by word, so the voice can light each word as it is said */
+  const line = document.createElement('span'); line.className = 'q-line';
+  q.text.split(' ').forEach((w, i) => {
+    if(i) line.appendChild(document.createTextNode(' '));
+    const sp = document.createElement('span'); sp.className = 'q-w'; sp.textContent = w; line.appendChild(sp);
+  });
+  elQText.replaceChildren(line);
   elQText.classList.toggle('long', q.text.length > 38);
   elQText.classList.toggle('compact', q.kind === 'text');
   elQTmpl.classList.remove('in'); void elQTmpl.offsetWidth; elQTmpl.classList.add('in');
@@ -1129,17 +1115,37 @@ function renderQuestion(q){
     const r = L[pos];
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'opt in' + (q.kind === 'text' ? ' opt-txt' : '') + (q.kind === 'order' ? ' opt-ord' : '');
+    /* not dealt yet: the question comes first, then each card arrives on its own (popIn) */
+    b.className = 'opt' + (q.kind === 'text' ? ' opt-txt' : '') + (q.kind === 'order' ? ' opt-ord' : '');
     b.dataset.i = k;
     b.setAttribute('aria-label', it.label || ('चित्र ' + (k + 1)));
-    b.style.cssText = `left:${px(r.x)};top:${px(r.y)};width:${px(r.w)};height:${px(r.h)};` +
-                      `animation-delay:${(pos * OPT_STAGGER / 1000).toFixed(2)}s`;
+    b.style.cssText = `left:${px(r.x)};top:${px(r.y)};width:${px(r.w)};height:${px(r.h)}`;
     b._home = r;
     b.innerHTML = cardHTML(it, q.kind !== 'order');
     b.addEventListener('click', ev => { ev.stopPropagation(); pick(k); });
     elQOpts.appendChild(b);
     b.addEventListener('animationend', () => { b.classList.remove('in'); b.classList.add('shown'); }, { once: true });
   });
+}
+
+/* one card rises into place (asked 2026-12-24: question first, then the options one by one) */
+const popIn = b => { if(b && !b.classList.contains('in') && !b.classList.contains('shown')) b.classList.add('in'); };
+const OPT_DEAL = 650;           // ms between cards when they are not named aloud
+
+/* light the question's words in time with its voice line (cues: ms from the clip's start, word_cues.py) */
+function followWords(a, q){
+  const words = [...elQText.querySelectorAll('.q-w')], cues = q.cues || [];
+  if(!a || !words.length || cues.length < words.length) return;
+  let lit = -1;
+  const tick = () => {
+    if(!elQText.contains(words[0])) return;                   // the next question is up
+    const t = a.currentTime * 1000, done = a.ended || (a.paused && a.currentTime > 0);
+    let k = -1; for(let i = 0; i < words.length; i++) if(t >= cues[i]) k = i;
+    if(done) k = -1;
+    if(k !== lit){ words.forEach((w, i) => w.classList.toggle('say', i === k)); lit = k; }
+    if(!done) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 function revealOptions(my){
@@ -1149,7 +1155,16 @@ function revealOptions(my){
   clearTimeout(namingTimer);
   /* pictures are named one by one, then «सही चित्र चुनिए» (dev game flow). The text question's own line
      already reads its three answers (PDF p25), and the order task's line says what to do - both go live. */
-  namingTimer = setTimeout(() => q.kind === 'pick' ? introduce(my, namingAt) : goLive(my, true), AFTER_QUESTION);
+  namingTimer = setTimeout(() => q.kind === 'pick' ? introduce(my, namingAt) : deal(my, 0), AFTER_QUESTION);
+}
+
+/* text and order tasks: their line already says what to do - the cards are dealt one by one, then live */
+function deal(my, i){
+  if(!alive(my) || optsPhase !== 'naming') return;
+  const cards = [...elQOpts.querySelectorAll('.opt')];
+  if(i >= cards.length){ goLive(my, true); return; }
+  popIn(cards[i]);
+  namingTimer = setTimeout(() => deal(my, i + 1), i === cards.length - 1 ? 520 : OPT_DEAL);
 }
 
 function introduce(my, i){
@@ -1158,6 +1173,7 @@ function introduce(my, i){
   const cards = [...elQOpts.querySelectorAll('.opt')];
   if(i >= cards.length){ goLive(my, false); return; }
   const b = cards[i];
+  popIn(b);
   cards.forEach(c => c.classList.toggle('speaking', c === b));
   const next = () => { b.classList.remove('speaking'); introduce(my, i + 1); };
   const name = QUESTIONS[currentQi].options[Number(b.dataset.i)].voice;
@@ -1170,6 +1186,7 @@ function goLive(my, quiet){
   const open = () => {
     if(!alive(my)) return;
     optsPhase = 'live';
+    elQOpts.querySelectorAll('.opt').forEach(popIn);   /* never a card left undealt */
     elQOpts.classList.add('live');
     Audio2.duckBgm(false);
     answering = true;
@@ -1325,6 +1342,7 @@ function replayVoice(){
         revealOptions(my);
       }
     });
+    followWords(currentVoice, QUESTIONS[step.qi]);    /* the सुनो replay lights the words too */
   }
 }
 
@@ -1332,7 +1350,7 @@ function replayVoice(){
 
 // Centres in the same 1920 x 1080 coordinates as the painted route.
 const world = $('world');
-const views = [null,null,[648,356,1.75],[468,153,3.25],[1400,298,1.76]];
+const views = [null,null,[1030,320,1.65],[880,200,2.8],[1390,270,1.8]];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function focusStop(i, framing = views[i]){
   if(!framing) return resetView();
@@ -1408,7 +1426,7 @@ async function runStep(i){
 
     const shownAt = performance.now();
 
-    await sleep(300);
+    await sleep(from === 0 ? 1150 : 450);
     if(!alive(my)) return;
 
     // The board pulls away first; the sticker it just earned lands in the
@@ -1476,13 +1494,13 @@ async function runStep(i){
     showLayer('map');
     await setPlate(MAP_PLATE);
     if(!alive(my)) return;
-    if(step.qi>=3) elErase.classList.add('onRide');
+
 
     focusStop(step.qi);
     await sleep(reducedMotion.matches || !views[step.qi] ? 500 : 2350);
     if(!alive(my)) return;
-    // Keep the turning wheel in the clear strip beside the Q6 board.
-    if(q.id === 'Q6') focusStop(step.qi, [760,258,2.18]);
+    // Keep the fairground wheel in the clear strip beside the Q6 board.
+    if(q.id === 'Q6') focusStop(step.qi, [1260,258,1.93]);
     world.classList.add('soft');
     await sleep(q.id === 'Q6' && !reducedMotion.matches ? 1100 : 450);
     if(!alive(my)) return;
@@ -1504,6 +1522,7 @@ async function runStep(i){
     if(!voicePlayed.has(step.qi)){
       voicePlayed.add(step.qi);
       currentVoice = Audio2.say(q.voice, { onend: () => revealOptions(my) });
+      followWords(currentVoice, q);
     }else{
       revealOptions(my);        // already heard once — straight to the options
     }
@@ -1751,32 +1770,44 @@ elGate.querySelectorAll('[data-friend]').forEach(button=>{
     const friend=document.createElement('i');
     friend.className='passenger '+button.dataset.friend;
     fairBoard.append(friend);
-    const label='स्केटबोर्ड पर तेज़ और '+button.textContent.trim();
+    const label='स्केटबोर्ड पर तेज़ और '+button.getAttribute("aria-label");
     fairBoard.setAttribute('aria-label',label);
     mapPair=fairBoard.cloneNode(true);
     mapPair.className='duo';
     elSkate.setAttribute('aria-label',label);
     elSkate.replaceChildren(mapPair);
     parkSkate(0);
-    elGate.classList.add('boarding');
+    mapPair.removeAttribute('aria-hidden');
     elGate.querySelector('.companions').inert=true;
-    button.querySelector('i').style.visibility='hidden';
+    button.classList.add('chosen');
     const dest=friend.getBoundingClientRect();
     const dx=origin.left-dest.left+(origin.width-dest.width)/2;
     const dy=origin.top-dest.top+(origin.height-dest.height)/2;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const title=elGate.querySelector('.start-title');
+    title.animate([{translate:'-50% 0'},{translate:'-50% -130%'}],
+      {duration:reduced?0:380,easing:'ease-in',fill:'forwards'});
+    const ready=elGate.querySelector('.fair-ready');
+    const mount=reduced?0:510;
+    ready.animate([{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],
+      {duration:mount,easing:'steps(5,end)',fill:'forwards'});
+    setTimeout(()=>{
+      elGate.classList.add('riding','boarding');
+      ready.setAttribute('aria-hidden','true');
+      fairBoard.removeAttribute('aria-hidden');
+    },mount);
     const jump=friend.animate([
-      {transform:'translate('+dx+'px,'+dy+'px) scale('+origin.width/dest.width+')'},
+      {transform:'translate('+dx+'px,'+dy+'px)'},
       {transform:'translate('+dx*.5+'px,'+(dy*.5-innerHeight*.23)+'px)',offset:.48},
       {transform:'translateY(0)',offset:.88},
       {transform:'translateY(-1vh)',offset:.94},
       {transform:'none'}
-    ],{duration:reduced?1:760,easing:'ease-in-out'});
+    ],{delay:mount,duration:reduced?1:760,easing:'ease-in-out',fill:'backwards'});
     jump.finished.then(()=>{
       Audio2.sfx(A.correct[0],.6);
-      if(!reduced)fairBoard.animate([{transform:'none'},{transform:'translateX(38vw)'}],
-        {delay:460,duration:900,easing:'ease-in',fill:'forwards'});
-      setTimeout(()=>beginGame(false),reduced?650:1080);
+      if(!reduced)fairBoard.animate([{transform:'none'},{transform:'translateX(105vw)'}],
+        {delay:350,duration:1450,easing:'ease-in',fill:'forwards'});
+      setTimeout(()=>beginGame(false),reduced?650:1800);
     });
   });
 });

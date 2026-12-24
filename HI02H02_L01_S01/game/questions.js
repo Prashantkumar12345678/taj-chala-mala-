@@ -29,6 +29,16 @@ window.TCMM_GAME = {
      "emoji": "🛶"
     }
    ],
+   "cues": [
+    270,
+    755,
+    1059,
+    1453,
+    1745,
+    2085,
+    2445,
+    2835
+   ],
    "page": 21,
    "celebPage": 22,
    "tmplY": 118,
@@ -69,6 +79,18 @@ window.TCMM_GAME = {
      "emoji": "🐊"
     }
    ],
+   "cues": [
+    290,
+    575,
+    800,
+    1200,
+    1355,
+    1615,
+    1895,
+    2215,
+    2530,
+    2975
+   ],
    "page": 24,
    "celebPage": 25,
    "tmplY": 129,
@@ -107,6 +129,15 @@ window.TCMM_GAME = {
      "correct": true
     }
    ],
+   "cues": [
+    280,
+    555,
+    885,
+    1600,
+    2005,
+    2195,
+    2430
+   ],
    "page": 27,
    "celebPage": 28,
    "tmplY": 129,
@@ -143,6 +174,21 @@ window.TCMM_GAME = {
     }
    ],
    "stim": "scn_swing",
+   "cues": [
+    250,
+    515,
+    700,
+    1075,
+    1320,
+    1450,
+    1650,
+    2215,
+    2420,
+    2705,
+    2845,
+    3050,
+    3380
+   ],
    "page": 30,
    "celebPage": 31,
    "tmplY": 150,
@@ -181,6 +227,15 @@ window.TCMM_GAME = {
      "img": "scn_q_fair",
      "voice": "../assets/Audio/vo_q8_item4.ogg"
     }
+   ],
+   "cues": [
+    270,
+    650,
+    1080,
+    1335,
+    1475,
+    1855,
+    2074
    ],
    "page": 33,
    "celebPage": 34,

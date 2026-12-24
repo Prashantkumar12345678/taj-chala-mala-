@@ -13,13 +13,13 @@
 <link rel="icon" type="image/png" sizes="64x64" href="Assets/Icons/skateboard-64.png">
 <link rel="icon" type="image/png" sizes="180x180" href="Assets/Icons/skateboard-180.png">
 <link rel="apple-touch-icon" sizes="180x180" href="Assets/Icons/skateboard-180.png">
-<link rel="preload" as="image" href="fair-road.webp">
+<link rel="preload" as="image" href="fair-meadow.webp">
 <!-- The map is the first screen and the biggest thing on it: ask for it
      before anything else, so it is never left waiting behind the fonts and
      scripts. Everything after the first screen is loaded by game.js. -->
-<link rel="preload" as="image" href="park.webp" fetchpriority="high">
+<link rel="preload" as="image" href="river-fair.png" fetchpriority="high">
 <link href="fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=054cd47e76">
+<link rel="stylesheet" href="style.css?v=ride8">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 <div id="fit">
 
   <!-- the current page art, blown up and blurred, so no bare letterbox shows -->
-  <img id="backdrop" class="backdrop" src="park.webp" alt="" aria-hidden="true">
+  <img id="backdrop" class="backdrop" src="river-fair.png" alt="" aria-hidden="true">
 
   <div id="stage">
 
@@ -37,62 +37,25 @@
          tools/build-jpg.py — a quarter of the size or less, and the same
          picture. This one is the first thing anyone sees, so it is fetched
          ahead of everything else on the page. -->
-    <img id="plate" class="plate" src="park.webp" alt="" fetchpriority="high">
+    <img id="plate" class="plate" src="river-fair.png" alt="" fetchpriority="high">
     <img id="plateNext" class="plate plate-next" src="" alt="" aria-hidden="true">
 
 
     <!-- The road, its dotted guide and the ride share one path. -->
     <svg id="erase" class="erase" viewBox="0 0 1920 1080" aria-hidden="true">
       <defs>
-        <path id="trailPath" d="M130 877 C365 807 515 880 725 880 C1020 880 1510 944 1550 706 C1590 460 1130 580 880 572 C560 562 211 655 213 449 C216 235 580 318 760 306 C1100 280 1550 484 1650 248"/>
-        <pattern id="sand" width="142" height="68" patternUnits="userSpaceOnUse">
-          <rect width="142" height="68" fill="#ffcf81"/>
-          <path d="M9 15h7m16 27h4m46-12h8m26 24h5" stroke="#df9348" opacity=".46" stroke-width="4" stroke-linecap="round"/>
-          <path d="M13 62h8m38-51h6m48 12h12" stroke="#fff2b4" opacity=".6" stroke-width="4" stroke-linecap="round"/>
-        </pattern>
-        <linearGradient id="steel"><stop stop-color="#103f58"/><stop offset=".45" stop-color="#3cc9db"/><stop offset="1" stop-color="#08314d"/></linearGradient>
-        <g id="duckling">
-          <ellipse rx="36" ry="8" fill="#11657c" fill-opacity=".4" stroke="#d6ffff" stroke-width="2"/>
-          <image href="duckling.svg" x="-42" y="-65" width="84" height="70"/>
-        </g>
+        <path id="trailPath" d="M112 973 C265 908 540 965 1017 925 C1275 914 1572 854 1572 745 C1572 630 1356 567 1110 583 C765 601 166 617 158 416 C152 302 375 213 648 286 C860 345 921 316 1428 326 Q1540 326 1575 288"/>
         <mask id="ahead" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
           <rect width="1920" height="1080" fill="white"/>
           <use id="erasePath" href="#trailPath" stroke="black" stroke-width="24" fill="none" stroke-dasharray="0 99999"/>
         </mask>
       </defs>
-      <g fill="none" stroke-linecap="round">
-        <use href="#trailPath" stroke="#64802a" stroke-width="119" opacity=".4"/>
-        <use href="#trailPath" stroke="#be7937" stroke-width="104"/>
-        <use href="#trailPath" stroke="#ffe8a2" stroke-width="97"/>
-        <use href="#trailPath" stroke="url(#sand)" stroke-width="85"/>
-      </g>
-      <image id="footbridge" href="little-bridge.webp" width="385" height="257"/>
-      <g class="flock"><g class="paddle">
-        <use href="#duckling" x="1632" y="920"/>
-        <use href="#duckling" x="1735" y="960"/>
-        <use href="#duckling" x="1820" y="882"/>
-      </g></g>
-
-      <image href="../assets/Images/obj_balloons.webp" id="balloonStop" x="0" y="0" width="126" height="143"/>
-      <!-- The sequence activity opens beside the final tent. -->
-      <g class="storyBook" transform="translate(1260 485)">
-        <image href="storybook.webp" x="-97" y="-65" width="194" height="130"/>
-        <path class="pageTurn" d="M0 -45Q27 -59 84 -49L90 26Q36 17 0 30Z" fill="#fff3d3" stroke="#d59144"/>
-      </g>
-      <g class="fairWheel" transform="translate(480 147)">
-        <ellipse cy="132" rx="106" ry="10" fill="#483611" opacity=".32"/>
-        <path d="M-64 126L0 0 64 126Z" fill="none" stroke="#62352c" stroke-width="18" stroke-linejoin="round"/>
-        <path d="M-64 126L0 0 64 126Z" fill="none" stroke="url(#steel)" stroke-width="14" stroke-linejoin="round"/>
-        <g class="turnWheel">
-          <image href="rim.webp" x="-101" y="-101" width="202" height="202"/>
-          <g id="cabins"></g>
-        </g>
-      </g>
+      <circle class="fair-lights" cx="876" cy="132" r="118" fill="none" stroke="#fff7aa" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 22.17"/>
       <g class="guide" fill="none" stroke-linecap="round">
-        <use href="#trailPath" stroke="#fff8dd" stroke-width="7" stroke-opacity=".85" stroke-dasharray="18 22" mask="url(#ahead)"/>
+        <use href="#trailPath" stroke="#fff8dd" stroke-width="7" stroke-opacity=".85" stroke-dasharray="16 21" mask="url(#ahead)"/>
       </g>
     </svg>
-    <img class="arch" src="arch.webp" alt="">
+
     <div id="mapLayer" class="layer"></div>
 
     <!-- Noori and Tez on their skateboard, drawn two ways: side on for the
@@ -155,15 +118,55 @@
 
     <section id="startGate" class="start-gate" aria-labelledby="fairTitle">
       <div class="fair-scene">
-        <h1 id="fairTitle" class="start-title"><span>मेले का</span> <span>सफ़र</span></h1>
-        <div class="fair-riders duo" role="img" aria-label="स्केटबोर्ड पर तेज़"></div>
+        <h1 id="fairTitle" class="start-title" aria-label="मेले का सफ़र">
+          <svg viewBox="0 0 800 459" aria-hidden="true">
+            <!-- sized by measuring the drawn letters against the board's wood (2026-12-24): inside the wood with a margin, lines never touching, curved like the board -->
+            <defs>
+              <path id="fairTop" d="M40 317Q400 177 760 317"/>
+              <path id="fairBottom" d="M100 411Q400 303 700 411"/>
+              <linearGradient id="berry" x2="0" y2="1">
+                <stop stop-color="#ff9a7a"/><stop offset=".45" stop-color="#ff3b2f"/><stop offset="1" stop-color="#c8102e"/>
+              </linearGradient>
+              <linearGradient id="grape" x2="0" y2="1">
+                <stop stop-color="#7fd8ff"/><stop offset=".45" stop-color="#1f8bff"/><stop offset="1" stop-color="#0b4fc4"/>
+              </linearGradient>
+              <linearGradient id="shine" x2="0" y2="1">
+                <stop offset=".1" stop-color="#fff" stop-opacity=".95"/><stop offset=".32" stop-color="#fff" stop-opacity=".5"/>
+                <stop offset=".38" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <text id="fairWordst"><textPath href="#fairTop" startOffset="50%">मेले का</textPath></text>
+              <text id="fairJourneyt"><textPath href="#fairBottom" startOffset="50%">सफ़र</textPath></text>
+            </defs>
+            <g font-family="'Baloo 2', sans-serif" font-weight="800" text-anchor="middle" stroke-linejoin="round" paint-order="stroke fill">
+              <g transform="translate(400 0) scale(1.45 1) translate(-400 0)" font-size="116">
+                <g stroke="#fff" fill="#fff" stroke-width="20" transform="translate(0 10)"><use href="#fairWordst"/></g>
+                <g stroke="#fff" fill="#fff" stroke-width="20"><use href="#fairWordst"/></g>
+                <use href="#fairWordst" fill="#7a0d16" stroke="#7a0d16" stroke-width="6" transform="translate(0 10)"/>
+                <use href="#fairWordst" fill="#8f1020" stroke="#8f1020" stroke-width="6" transform="translate(0 7)"/>
+                <use href="#fairWordst" fill="#a5162a" stroke="#a5162a" stroke-width="6" transform="translate(0 4)"/>
+                <use href="#fairWordst" fill="url(#berry)" stroke="#7a0d16" stroke-width="5"/>
+                <use href="#fairWordst" fill="url(#shine)"/>
+              </g>
+              <g transform="translate(400 0) scale(1.45 1) translate(-400 0)" font-size="116">
+                <g stroke="#fff" fill="#fff" stroke-width="20" transform="translate(0 10)"><use href="#fairJourneyt"/></g>
+                <g stroke="#fff" fill="#fff" stroke-width="20"><use href="#fairJourneyt"/></g>
+                <use href="#fairJourneyt" fill="#08245e" stroke="#08245e" stroke-width="6" transform="translate(0 10)"/>
+                <use href="#fairJourneyt" fill="#0b2f7a" stroke="#0b2f7a" stroke-width="6" transform="translate(0 7)"/>
+                <use href="#fairJourneyt" fill="#103c94" stroke="#103c94" stroke-width="6" transform="translate(0 4)"/>
+                <use href="#fairJourneyt" fill="url(#grape)" stroke="#0a2a6e" stroke-width="5"/>
+                <use href="#fairJourneyt" fill="url(#shine)"/>
+              </g>
+            </g>
+          </svg>
+        </h1>
+        <div class="fair-ready" role="img" aria-label="हाथ में स्केटबोर्ड लिए तेज़"></div>
+        <div class="fair-riders duo" role="img" aria-hidden="true"></div>
       </div>
-      <div class="companions" role="group" aria-labelledby="chooseFriend">
-        <p id="chooseFriend">तेज़ का साथी चुनिए</p>
+      <div class="companions" role="group" aria-label="तेज़ का साथी चुनिए">
         <div class="choices">
-          <button type="button" data-friend="rabbit"><i></i>खरगोश</button>
-          <button type="button" data-friend="squirrel"><i></i>गिलहरी</button>
-          <button type="button" data-friend="cat"><i></i>बिल्ली</button>
+          <button type="button" data-friend="tiger" aria-label="बाघ"><i></i></button>
+          <button type="button" data-friend="elephant" aria-label="हाथी"><i></i></button>
+          <button type="button" data-friend="rabbit" aria-label="खरगोश"><i></i></button>
         </div>
       </div>
       <button id="btnStart" hidden aria-label="सफ़र शुरू करें" type="button"></button>
@@ -175,7 +178,7 @@
      then the game, which only ever talks to GameBus — see XAPI_EVENTS.md -->
 <script src="swiftpal-bridge.js?v=1"></script>
 <script src="xapi.js?v=2"></script>
-<script src="questions.js?v=054cd47e76"></script>
-<script src="game.js?v=054cd47e76"></script>
+<script src="questions.js?v=afd5ff16af"></script>
+<script src="game.js?v=ride8"></script>
 </body>
 </html>
