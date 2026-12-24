@@ -260,7 +260,7 @@ html,body{
 .q-text.in{ animation:textFade 520ms ease 260ms both; }
 /* the word being said turns orange, like the story (asked 2026-12-24) */
 .q-text .q-w{ display:inline-block; transition:color .12s ease, transform .12s ease, -webkit-text-stroke-color .12s ease; }
-.q-text .q-w.say{ color:#F09035; -webkit-text-stroke-color:#fff; text-shadow:none; transform:scale(1.06); }   /* reference highlight: flat orange #F09035, the dark outline turns white */
+.q-text .q-w.say{ color:#FF8A00; -webkit-text-stroke-color:#fff; text-shadow:none; transform:scale(1.06); }   /* same orange as the story highlight #FF8A00 (asked 2026-12-25); the dark outline turns white */
 @keyframes textFade{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
 
 /* ---------- MCQ option cards ---------- */
@@ -671,10 +671,7 @@ html,body{
 
 /* Leave the Ferris wheel visible to the left of the fair entrance question. */
 #world[data-stop="3"].soft{filter:blur(1px)}
-#qLayer[data-question="Q6"]{
-  transform:translateX(277px) scale(.81);
-  background:none;
-}
+/* Q6 used to sit off to the right at 81% (to show the wheel); every question is centred now (asked 2026-12-25) */
 .skate .duo{filter:drop-shadow(0 5px 2px #50210055)}
 .choices button:not(.chosen):has(~ .chosen),.choices .chosen ~ button{opacity:0;transition:opacity .25s}
 .boarding .chosen{visibility:hidden}

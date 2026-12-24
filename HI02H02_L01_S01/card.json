@@ -257,6 +257,7 @@
    "fx_dum": "assets/Images/fx_dum.webp",
    "fx_dum_far": "assets/Images/fx_dum_far.webp",
    "fx_elephant": "assets/Images/fx_elephant.webp",
+   "fx_elephant_still": "assets/Images/fx_elephant_still.webp",
    "fx_hmm": "assets/Images/fx_hmm.webp",
    "obj_baby_crocs": "assets/Images/obj_baby_crocs.webp",
    "obj_balloons": "assets/Images/obj_balloons.webp",
@@ -843,9 +844,11 @@
       "y": 477,
       "w": 395,
       "h": 339,
-      "flip": true
+      "flip": true,
+      "still": true
      }
     ],
+    "sfx_on_mic": true,
     "sfx": "sfx_drum"
    },
    "dev_group": "Story · PDF p4–16",

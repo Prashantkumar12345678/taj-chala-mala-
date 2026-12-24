@@ -1499,10 +1499,9 @@ async function runStep(i){
     focusStop(step.qi);
     await sleep(reducedMotion.matches || !views[step.qi] ? 500 : 2350);
     if(!alive(my)) return;
-    // Keep the fairground wheel in the clear strip beside the Q6 board.
-    if(q.id === 'Q6') focusStop(step.qi, [1260,258,1.93]);
+    // every question board is centred, Q6 too (asked 2026-12-25 «sab center mai hi»)
     world.classList.add('soft');
-    await sleep(q.id === 'Q6' && !reducedMotion.matches ? 1100 : 450);
+    await sleep(450);
     if(!alive(my)) return;
 
     renderQuestion(q);
