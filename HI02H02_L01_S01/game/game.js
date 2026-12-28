@@ -1310,15 +1310,19 @@ function pick(i){
       Audio2.sfx(A.correct[correctTurn++ % A.correct.length], 0.7);
       orderNext++;
       const last = orderNext >= q.items.length;
-      /* a placed picture is not said again (asked 2026-12-28): the hand's hint already named it */
-      setTimeout(() => {
+      /* placed by the child alone, the picture is said; placed after the hand (which already named it) it is not
+         said again (asked 2026-12-28) */
+      const helped = wrongCount >= 3;
+      const after = () => {
         if(!alive(my)) return;
         /* each picture is its own little question (asked 2026-12-28): once one is placed - by the child or after
            the hand showed it - the help stops and the ladder starts again for the next one */
         if(!last){ wrongCount = 0; answering = true; return; }
         q._helped = false;
         revealMapAnswer(q, my);
-      }, 700);
+      };
+      if(!helped && opt.voice) Audio2.say(opt.voice, { onend: after });
+      else setTimeout(after, 700);
       return;
     }
     elQOpts.querySelectorAll('.opt').forEach(n => {
