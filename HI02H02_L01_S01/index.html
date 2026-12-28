@@ -21857,5 +21857,8 @@ boot();
 /* iPad Safari ignores user-scalable=no: a pinch is stopped here (taps are untouched) - asked 2026-12-28 */
 ['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive:false }));
 document.addEventListener('touchmove', e => { if(e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });
+/* laptop trackpad pinch (Chrome sends it as ctrl+wheel) and ctrl/cmd + / - / 0: no zoom either (asked 2026-12-28) */
+document.addEventListener('wheel', e => { if(e.ctrlKey) e.preventDefault(); }, { passive:false });
+document.addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && ['+','=','-','_','0'].includes(e.key)) e.preventDefault(); });
 </script></body>
 </html>
