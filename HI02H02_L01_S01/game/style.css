@@ -349,11 +349,7 @@ html,body{
    put back exactly as it was so the child can simply try again. Nothing is
    greyed out or taken away.                                                */
 .opt.wrong{ animation:optWrong 520ms ease both; }
-.opt.wrong img{
-  filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))
-         drop-shadow(0 0 16px rgba(255,60,60,1))
-         drop-shadow(0 0 34px rgba(255,40,40,.75));
-}
+/* no red on a wrong pick - only the wobble (asked 2026-12-28 «glt krna par red nhi, wiggle okay») */
 @keyframes optWrong{
   0%,100%{ transform:translateX(0)     rotate(0);    }
   16% { transform:translateX(-18px) rotate(-3deg); }
@@ -563,21 +559,16 @@ html,body{
 }
 .start-title svg{width:100%;height:100%;filter:drop-shadow(0 3px 1px #9d491791)}
 .start-title text{font:800 106px 'Baloo 2',sans-serif}   /* the real size is the font-size on the svg's <g> (a <use> copy ignores this rule) */
-.duo{display:block;aspect-ratio:3/2;background:url(friends.webp) 0 0/200% 200% no-repeat}
-.fair-riders{position:absolute;width:min(42vw,74vh);left:1%;bottom:12%;filter:drop-shadow(0 .65vh .4vh #76380d44)}
+.duo{display:block;aspect-ratio:3/2;background:url(deck.svg) center bottom/100% auto no-repeat}
+.fair-riders{position:absolute;width:min(27vw,48vh);left:2%;bottom:9%;filter:drop-shadow(0 .65vh .4vh #76380d44)}
 .companions{position:absolute;inset:28% 0 0;text-align:center;transition:opacity .24s}
-.fair-ready{position:absolute;left:4%;bottom:7%;width:min(25vw,44vh);aspect-ratio:1;background:url(ready.webp) 0 0/600% 100% no-repeat;filter:drop-shadow(0 .5vh .35vh #794a2650)}
-.fair-ready:after{content:"";position:absolute;inset:88% 14% 4%;background:radial-gradient(ellipse,#76350f60,transparent 70%);z-index:-1}
-.fair-riders{visibility:hidden}
-.riding .fair-ready{visibility:hidden}
-.riding .fair-riders{visibility:visible}
 .choices{position:absolute;left:31%;right:3%;bottom:11%;display:flex;align-items:flex-end}
 .choices button[data-friend=elephant]{flex:27}
 .choices button[data-friend=rabbit]{flex:16}
 .choices button{flex:23;min-width:0;border:0;background:transparent;padding:0;color:#253159;
  font:700 min(2.5vw,4.2vh)/1.4 'Baloo 2',sans-serif;cursor:pointer;touch-action:manipulation}
 .choices button:focus-visible{outline:4px dashed #1558bd;outline-offset:2px;border-radius:40%}
-.choices i,.passenger{display:block;aspect-ratio:1;background:url(companions.webp) 0 0/300% 100% no-repeat;transform:scaleX(-1)}
+.choices i,.passenger{display:block;aspect-ratio:1;background:url(front.png) 0 0/300% 100% no-repeat}
 .choices i,.fair-riders .passenger{width:min(23vw,41vh)}
 .choices i{position:relative;margin:0 auto 1.6vh;transition:scale .2s;transform-origin:bottom;isolation:isolate}
 .choices i:after{content:"";position:absolute;inset:94% 11% -4%;background:radial-gradient(ellipse,#76350f69,transparent 70%);z-index:-1}
@@ -587,9 +578,24 @@ html,body{
 [data-friend=rabbit] i,.passenger.rabbit{background-position:100% 0}
 [data-friend=elephant] i,.fair-riders .passenger.elephant{width:min(27vw,48vh)}
 [data-friend=rabbit] i,.fair-riders .passenger.rabbit{width:min(16vw,29vh)}
-.passenger{position:absolute;width:55%;left:77%;translate:-50% 0;bottom:17%;transform:none}
-.passenger.elephant{width:65%}
-.passenger.rabbit{width:39%}
+.passenger{position:absolute;width:79%;left:50%;translate:-50% 0;bottom:25%}
+.passenger.elephant{width:94%}
+.passenger.rabbit{width:56%}
+[data-friend=tiger],.passenger.tiger{--lid:#ffcd89;--eye-x:9.9%;--eye-y:25%;--eye-width:11%;--blink:3.6s}
+[data-friend=elephant],.passenger.elephant{--lid:#a7abc3;--eye-x:10.6%;--eye-y:25%;--eye-width:11%;--blink:4.4s}
+[data-friend=rabbit],.passenger.rabbit{--lid:#fff2df;--eye-x:8.6%;--eye-y:35.5%;--eye-width:9.4%;--blink:2.9s}
+@media(prefers-reduced-motion:no-preference){
+ .eyes:before,.eyes:after{
+  content:"";position:absolute;top:var(--eye-y);left:calc(50% - var(--eye-x));
+  width:var(--eye-width);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(ellipse 62% 58% at 50% 7%,transparent 80%,#482517 83% 92%,transparent 96%),var(--lid);
+
+  animation:blink var(--blink) infinite;
+ }
+ .eyes{position:absolute;inset:0;pointer-events:none}
+ .eyes:after{left:calc(50% + var(--eye-x))}
+ @keyframes blink{0%,94%,100%{clip-path:inset(0 0 100%)}96%,98%{clip-path:inset(0)}}
+}
 .boarding .companions{opacity:0;pointer-events:none}
 .skate .duo{position:absolute;width:calc(var(--deck)*1.15);left:calc(var(--deck)*-.575);top:calc(var(--deck)*-.6);transform-origin:50% 78%}
 @keyframes fair-title{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
@@ -643,7 +649,7 @@ html,body{
 .opt-ord .card{ padding:10px; border-radius:28px; }
 .opt .card img[src*="scn_q_bridge"],.opt .card img[src*="obj_swimming"],.opt .card img[src*="obj_boat"]{object-fit:cover}
 .opt-ord .card img{ object-fit:cover; height:100%; }
-.opt.speaking .card{ border-color:#FFB300; box-shadow:0 10px 0 #2786aa, 0 0 0 10px rgba(255,200,40,.75), 0 18px 26px rgba(10,66,101,.18); }
+.opt.speaking .card{ border-color:#FFB300; box-shadow:0 10px 0 #D98A00, 0 0 0 10px rgba(255,200,40,.75), 0 18px 26px rgba(10,66,101,.18); }
 .opt.hint .card{ border-color:#3FBF4A; box-shadow:0 10px 0 #2E8A36, 0 0 0 12px rgba(90,220,100,.7), 0 18px 26px rgba(10,66,101,.18); }
 .opt.correct .card,.opt.placed .card{ border-color:#3FBF4A; }
 .opt.placed{ transition:left .55s cubic-bezier(.3,1.3,.5,1), top .55s cubic-bezier(.3,1.3,.5,1); z-index:4; }
@@ -658,7 +664,7 @@ html,body{
 
 
 .opt:focus-visible{outline:7px solid #143858;outline-offset:9px;border-radius:35px}
-.opt.wrong .card{border-color:#f35c55;box-shadow:0 9px #b33745}
+/* .opt.wrong .card keeps its own colours (no red) */
 .opt.correct .card,.opt.placed .card{background:#e4ffdd;box-shadow:0 9px #19834e}
 .q-stim{box-sizing:border-box}
 .skate{--deck:205px}
@@ -676,7 +682,39 @@ html,body{
 .choices button:not(.chosen):has(~ .chosen),.choices .chosen ~ button{opacity:0;transition:opacity .25s}
 .boarding .chosen{visibility:hidden}
 
-@media(prefers-reduced-motion:no-preference){
- .fair-lights{animation:chaseLights 3s linear infinite}
- @keyframes chaseLights{to{stroke-dashoffset:-139.02}}
+/* River question — keep the water inside the illustration, above the label. */
+.river-scene{
+ position:relative;isolation:isolate;overflow:hidden;flex:1;width:100%;border-radius:19px;
+ background:linear-gradient(#d5f4ff,#f7fdff 58%);--surface:56%;
 }
+.river-scene::before{
+ content:"";position:absolute;inset:var(--surface) 0 0;
+ background:url(river-water.svg) center/100% 100% no-repeat;
+}
+.opt .card .river-scene img{
+ position:absolute;inset:0;width:100%;height:100%;background:transparent;
+}
+.river-scene.obj_ducks{--surface:60%}
+.opt .card .obj_ducks img{
+ inset:-4% 4% auto;width:92%;mask-image:linear-gradient(black 66%,transparent 71%);
+}
+.river-scene:not(.obj_fish)::after{
+ content:"";position:absolute;left:6%;width:88%;top:calc(var(--surface) + 4%);height:5%;
+ border-radius:50%;background:#58d3eb66;border-bottom:4px solid #efffff;
+ box-shadow:0 5px 0 -2px #38b8df80;
+}
+.opt .card .obj_baby_crocs img,.opt .card .obj_fish img{
+ width:124%;left:-12%;height:124%;top:-12%;
+}
+.river-scene.obj_fish{--surface:19%}
+.river-scene.obj_fish::after{
+ content:"";position:absolute;left:19%;top:69%;width:11px;height:11px;border-radius:50%;
+ border:2px solid #fff;background:#ffffff44;box-shadow:15px 17px 0 -3px #efffff,238px -126px 0 #ffffffad,226px -142px 0 -4px white;
+}
+
+/* hint 2: the answer's words light one by one with its voice - the story's orange (asked 2026-12-28) */
+.opt .card .lbl .w{ transition:color .12s; }
+.opt .card .lbl .w.say{ color:#FF8A00; }
+
+/* the question's closing ? / । stands a little apart from its word (asked 2026-12-28) */
+.q-text .q-punct{ margin-left:.12em; }

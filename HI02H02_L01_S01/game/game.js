@@ -87,11 +87,12 @@ const CHECKPOINTS = Array.from({length:5},()=>({sticker:{w:108,h:108}}));
    card — sits at (110, 85), which is 39.3% across and 23.9% down. Everything
    below places the hand from that point, so the fingertip lands where it is
    told to and the rest of the hand hangs off it wherever it falls.        */
-const HAND_SRC   = 'Assets/Icons/hand-tap.png';
-const HAND_H     = 168;                    // design units tall — 80% of 210
-const HAND_W     = HAND_H * 280 / 356;     // the file's own proportion
-const HAND_TIP_X = 110 / 280;
-const HAND_TIP_Y =  85 / 356;
+// the lesson's own nudge hand, so the game points with the same hand as the story (asked 2026-12-28)
+const HAND_SRC   = '../assets/UI/nudge_hand_new.svg';
+const HAND_H     = 140;                    // design units tall
+const HAND_W     = HAND_H * 75 / 94;       // the file's own proportion
+const HAND_TIP_X = 33 / 75;                // the fingertip inside the svg
+const HAND_TIP_Y =  6 / 94;
 /* How far down the correct card the fingertip lands. Not the middle: the
    hand hangs down and to the right of its own fingertip, and pointing at the
    middle of a sticker would cover the very thing the child is being told to
@@ -1066,10 +1067,13 @@ function layout(q){
   const w = n > 2 ? 432 : 460, h = 450, gap = n > 2 ? 48 : 140, x0 = 960 - (n * w + (n - 1) * gap) / 2;
   return q.options.map((o, i) => ({ x: x0 + i * (w + gap), y: 440, w, h }));
 }
-function cardHTML(o, withLabel){
+function cardHTML(o, withLabel, questionId){
   const pic = o.img ? `<img src="${encodeURI(LESSON_IMG(o.img))}" alt="${o.label || ''}">`
                     : (o.emoji ? `<span class="emo">${o.emoji}</span>` : '');
-  return `<span class="card${pic ? '' : ' txt'}">${pic}${withLabel && o.label ? `<span class="lbl">${o.label}</span>` : ''}</span>`;
+  const picture = questionId === 'Q5'
+    ? `<span class="river-scene ${o.img}">${pic}</span>`
+    : pic;
+  return `<span class="card${pic ? '' : ' txt'}">${picture}${withLabel && o.label ? `<span class="lbl">${o.label.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')}</span>` : ''}</span>`;
 }
 let orderNext = 0;
 function renderQuestion(q){
@@ -1078,7 +1082,12 @@ function renderQuestion(q){
   const line = document.createElement('span'); line.className = 'q-line';
   q.text.split(' ').forEach((w, i) => {
     if(i) line.appendChild(document.createTextNode(' '));
-    const sp = document.createElement('span'); sp.className = 'q-w'; sp.textContent = w; line.appendChild(sp);
+    const sp = document.createElement('span'); sp.className = 'q-w';
+    /* a closing ? / । gets its own little gap - the bold stroke glued it to the word (asked 2026-12-28) */
+    const m = w.match(/^(.*?)([?।!]+)$/);
+    if(m && m[1]){ sp.textContent = m[1]; const pm = document.createElement('span'); pm.className = 'q-punct'; pm.textContent = m[2]; sp.appendChild(pm); }
+    else sp.textContent = w;
+    line.appendChild(sp);
   });
   elQText.replaceChildren(line);
   elQText.classList.toggle('long', q.text.length > 38);
@@ -1121,7 +1130,7 @@ function renderQuestion(q){
     b.setAttribute('aria-label', it.label || ('चित्र ' + (k + 1)));
     b.style.cssText = `left:${px(r.x)};top:${px(r.y)};width:${px(r.w)};height:${px(r.h)}`;
     b._home = r;
-    b.innerHTML = cardHTML(it, q.kind !== 'order');
+    b.innerHTML = cardHTML(it, q.kind !== 'order', q.id);
     b.addEventListener('click', ev => { ev.stopPropagation(); pick(k); });
     elQOpts.appendChild(b);
     b.addEventListener('animationend', () => { b.classList.remove('in'); b.classList.add('shown'); }, { once: true });
@@ -1153,9 +1162,9 @@ function revealOptions(my){
   const q = QUESTIONS[currentQi];
   optsPhase = 'naming';
   clearTimeout(namingTimer);
-  /* pictures are named one by one, then «सही चित्र चुनिए» (dev game flow). The text question's own line
-     already reads its three answers (PDF p25), and the order task's line says what to do - both go live. */
-  namingTimer = setTimeout(() => q.kind === 'pick' ? introduce(my, namingAt) : deal(my, 0), AFTER_QUESTION);
+  /* pictures and text answers are named one by one, each with its own voice (the text question's line
+     now stops at «कि वह», asked 2026-12-28); the order task's line says what to do - it goes live. */
+  namingTimer = setTimeout(() => q.kind !== 'order' ? introduce(my, namingAt) : deal(my, 0), AFTER_QUESTION);
 }
 
 /* text and order tasks: their line already says what to do - the cards are dealt one by one, then live */
@@ -1171,7 +1180,7 @@ function introduce(my, i){
   if(!alive(my) || optsPhase !== 'naming') return;
   namingAt = i;
   const cards = [...elQOpts.querySelectorAll('.opt')];
-  if(i >= cards.length){ goLive(my, false); return; }
+  if(i >= cards.length){ goLive(my, QUESTIONS[currentQi].kind !== 'pick'); return; }   /* «सही चित्र चुनिए» only for pictures */
   const b = cards[i];
   popIn(b);
   cards.forEach(c => c.classList.toggle('speaking', c === b));
@@ -1215,8 +1224,10 @@ function showNudge(){
   img.src = encodeURI(HAND_SRC);
   img.alt = '';
   img.style.cssText =
-    `left:${px(r.x + r.w / 2 - HAND_W * HAND_TIP_X)};` +
-    `top:${px(r.y + r.h * NUDGE_AT - HAND_H * HAND_TIP_Y)};` +
+    /* the fingertip rests on the card's lower edge, never on its words; word cards (Q7) are stacked with
+       their words centred, so there it touches the right end of the edge (asked 2026-12-28) */
+    `left:${px((QUESTIONS[currentQi].kind === 'text' ? r.x + r.w * 0.86 : r.x + r.w / 2) - HAND_W * HAND_TIP_X)};` +
+    `top:${px(r.y + r.h - 12 - HAND_H * HAND_TIP_Y)};` +
     `width:${px(HAND_W)};height:${px(HAND_H)}`;
   elQOpts.appendChild(img);
 }
@@ -1237,7 +1248,11 @@ function walkOptions(my, done){
     if(k >= cards.length){ done(); return; }
     const c = cards[k++]; c.classList.add('speaking');
     const it = (q.kind === 'order' ? q.items : q.options)[Number(c.dataset.i)];
-    if(it && it.voice) Audio2.say(it.voice, { onend: () => setTimeout(nx, 180) });
+    /* each word of the answer lights as its voice says it, like the lesson's questions (asked 2026-12-28) */
+    const ws = [...c.querySelectorAll('.lbl .w')];
+    const lit = j => ws.forEach((w, m) => w.classList.toggle('say', m === j));
+    const ts = ((it && it.cues) || []).map((t, j) => setTimeout(() => { if(alive(my)) lit(j); }, t));
+    if(it && it.voice) Audio2.say(it.voice, { onend: () => { ts.forEach(clearTimeout); lit(-1); setTimeout(nx, 180); } });
     else setTimeout(nx, 600);
   })();
 }
@@ -1247,7 +1262,7 @@ let correctTurn = 0;
 function revealMapAnswer(q, my){
   showLayer('map');
   world.classList.remove('soft');
-  if(q.id === 'Q6') focusStop(2); // Keep the riders beside the wheel.
+  // no zoom on the fair for Q6, before or after the answer (asked 2026-12-28 «focus nhi karna»)
   Audio2.say(q.ok, { onend: () => {
     if(alive(my)) setTimeout(() => { if(alive(my)) nextStep(); }, 400);
   } });
@@ -1282,7 +1297,9 @@ function pick(i){
       const last = orderNext >= q.items.length;
       Audio2.say(opt.voice, { onend: () => {
         if(!alive(my)) return;
-        if(!last){ answering = true; if(wrongCount >= 3) showNudge(); return; }
+        /* each picture is its own little question (asked 2026-12-28): once one is placed - by the child or after
+           the hand showed it - the help stops and the ladder starts again for the next one */
+        if(!last){ wrongCount = 0; answering = true; return; }
         revealMapAnswer(q, my);
       } });
       return;
@@ -1322,6 +1339,9 @@ function pick(i){
     else if(wrongCount === 2){
       if(q.hint2) Audio2.say(q.hint2, { onend: () => walkOptions(my, reopen) });
       else walkOptions(my, reopen);
+    } else if(q.kind === 'order'){
+      /* order task, 3rd wrong: only the hand on the next picture - no line that tells the whole order (asked 2026-12-28) */
+      showNudge(); reopen();
     } else { showNudge(); Audio2.say(q.h3, { onend: reopen }); }
   }, 640);
 }
@@ -1428,6 +1448,16 @@ async function runStep(i){
 
     await sleep(from === 0 ? 1150 : 450);
     if(!alive(my)) return;
+    /* the first map after the friend is picked: «इस दोस्त को आगे बढ़ाने के लिए…» is said, THEN the board rolls
+       (studio audio_10, asked 2026-12-28) */
+    if(from === 0){
+      Audio2.duckBgm(true);
+      await new Promise(res => { if(!Audio2.say('../assets/Audio/vo_game_go.ogg', { onend: res })) res(); });
+      Audio2.duckBgm(false);
+      if(!alive(my)) return;
+      await sleep(250);
+      if(!alive(my)) return;
+    }
 
     // The board pulls away first; the sticker it just earned lands in the
     // circle behind it, so the two never share the same spot.
@@ -1496,8 +1526,10 @@ async function runStep(i){
     if(!alive(my)) return;
 
 
-    focusStop(step.qi);
-    await sleep(reducedMotion.matches || !views[step.qi] ? 500 : 2350);
+    /* Q6 asks what Tez liked at the fair: zooming on the wheel would give «झूला» away (asked 2026-12-28) */
+    const view = q.id === 'Q6' ? null : views[step.qi];
+    focusStop(step.qi, view);
+    await sleep(reducedMotion.matches || !view ? 500 : 2350);
     if(!alive(my)) return;
     // every question board is centred, Q6 too (asked 2026-12-25 «sab center mai hi»)
     world.classList.add('soft');
@@ -1761,15 +1793,19 @@ function openGate(){
 let mapPair=null;
 const fairBoard=elGate.querySelector('.fair-riders');
 elGate.querySelectorAll('[data-friend]').forEach(button=>{
+  const eyes=document.createElement('span');
+  eyes.className='eyes';
+  button.querySelector('i').append(eyes);
   button.addEventListener('click',event=>{
     event.stopPropagation();
     if(mapPair || gameStarted)return;
     Audio2.unlock();
+    Audio2.hush();                     // the title line stops once a friend is picked
     const origin=button.querySelector('i').getBoundingClientRect();
-    const friend=document.createElement('i');
+    const friend=button.querySelector('i').cloneNode(true);
     friend.className='passenger '+button.dataset.friend;
     fairBoard.append(friend);
-    const label='स्केटबोर्ड पर तेज़ और '+button.getAttribute("aria-label");
+    const label='स्केटबोर्ड पर '+button.getAttribute("aria-label");
     fairBoard.setAttribute('aria-label',label);
     mapPair=fairBoard.cloneNode(true);
     mapPair.className='duo';
@@ -1786,22 +1822,14 @@ elGate.querySelectorAll('[data-friend]').forEach(button=>{
     const title=elGate.querySelector('.start-title');
     title.animate([{translate:'-50% 0'},{translate:'-50% -130%'}],
       {duration:reduced?0:380,easing:'ease-in',fill:'forwards'});
-    const ready=elGate.querySelector('.fair-ready');
-    const mount=reduced?0:510;
-    ready.animate([{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],
-      {duration:mount,easing:'steps(5,end)',fill:'forwards'});
-    setTimeout(()=>{
-      elGate.classList.add('riding','boarding');
-      ready.setAttribute('aria-hidden','true');
-      fairBoard.removeAttribute('aria-hidden');
-    },mount);
+    elGate.classList.add('boarding');
     const jump=friend.animate([
       {transform:'translate('+dx+'px,'+dy+'px)'},
-      {transform:'translate('+dx*.5+'px,'+(dy*.5-innerHeight*.23)+'px)',offset:.48},
+      {transform:'translate('+dx*.5+'px,'+(dy*.5-innerHeight*.16)+'px)',offset:.48},
       {transform:'translateY(0)',offset:.88},
       {transform:'translateY(-1vh)',offset:.94},
       {transform:'none'}
-    ],{delay:mount,duration:reduced?1:760,easing:'ease-in-out',fill:'backwards'});
+    ],{duration:reduced?1:850,easing:'ease-in-out',fill:'backwards'});
     jump.finished.then(()=>{
       Audio2.sfx(A.correct[0],.6);
       if(!reduced)fairBoard.animate([{transform:'none'},{transform:'translateX(105vw)'}],
@@ -1839,6 +1867,8 @@ window.TCMMGame = {
   parkSkate(0);
   showLayer('map');
   runStep(0);
+  /* the title screen's own line (studio, asked 2026-12-28) - only while the child is still choosing */
+  setTimeout(() => { if(!mapPair && !gameStarted){ Audio2.unlock(); Audio2.say('../assets/Audio/vo_game_title.ogg'); } }, 900);
   /* the first screen first: nothing else is asked for until it has arrived */
   if(document.readyState === 'complete') loadTheRest();
   else window.addEventListener('load', loadTheRest, { once: true });

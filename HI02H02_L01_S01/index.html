@@ -4757,6 +4757,19 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
 .ra-wait .ra-ov{ animation-play-state:paused !important; }
 
 
+#stage .eq-lbl .eq-w{ transition:color .12s; }
+#stage .eq-lbl .eq-w.eq-say{ color:#FF8A00; }
+
+
+#startGate.sign-in:has(#sgBtn:not(.sg-waiting):not([disabled])) .sg-content::before,
+#startGate.sign-in:has(#sgBtn:not(.sg-waiting):not([disabled])) .sg-content::after{ animation:none !important; transform:none; }
+
+body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting):not(:disabled){ animation:sgBtnPulse 1.4s ease-in-out infinite !important; }
+@media (prefers-reduced-motion:reduce){ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting):not(:disabled){ animation:none !important; } }
+
+.ra-mic.mx-mic{ margin-top:-48px; }
+
+
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/scn_title.webp?v=c4622a89fc0f"><link rel="preload" as="image" href="assets/Images/scn_tree.webp?v=c4622a89fc0f"><style id="swcKitCss">
 
@@ -4975,8 +4988,11 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
  "assets": {
   "audio": {
    "vo_cel_prompt": "assets/Audio/vo_cel_prompt.ogg",
+   "vo_game_go": "assets/Audio/vo_game_go.ogg",
+   "vo_game_title": "assets/Audio/vo_game_title.ogg",
    "vo_hint1": "assets/Audio/vo_hint1.ogg",
    "vo_landing": "assets/Audio/vo_landing.ogg",
+   "vo_mic_prompt": "assets/Audio/vo_mic_prompt.ogg",
    "vo_nav_nudge": "assets/Audio/vo_nav_nudge.ogg",
    "vo_pt_guided": "assets/Audio/vo_pt_guided.ogg",
    "vo_pt_practice": "assets/Audio/vo_pt_practice.ogg",
@@ -5091,7 +5107,7 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
    "vo_q1_ok": "शाबाश! कहानी की शुरुआत में तेज़, पेड़ के नीचे आराम से लेटा था।",
    "vo_q2_opt1": "जंगल के रास्ते",
    "vo_q2_opt2": "समुद्र के रास्ते",
-   "vo_q2_opt3": "रेलगाड़ी से",
+   "vo_q2_opt3": "गुफ़ा के रास्ते",
    "vo_q2_prompt": "मेले तक पहुँचने के लिए तेज़ और नूरी किस रास्ते से गए थे?",
    "vo_q2_h3": "तेज़ और नूरी जंगल के रास्ते से मेले को गए थे। यह सही उत्तर है, इस पर टैप कीजिए।",
    "vo_q2_ok": "शाबाश! तेज़ और नूरी जंगल के रास्ते से मेले को गए थे।",
@@ -5101,28 +5117,28 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
    "vo_q3_prompt": "तेज़ और नूरी पगडंडी पर किसे देखकर डर गए थे?",
    "vo_q3_h3": "तेज़ और नूरी सोए हुए भेड़िये को देखकर डर गए थे। यह सही उत्तर है, इस पर टैप कीजिए।",
    "vo_q3_ok": "शाबाश! तेज़ और नूरी सोए हुए भेड़िये को देखकर डर गए थे।",
-   "vo_q4_opt1": "लकड़ी के पुल से",
-   "vo_q4_opt2": "नदी में तैरकर",
-   "vo_q4_opt3": "नाव में बैठकर",
-   "vo_q4_prompt": "तेज़ और नूरी ने नदी कैसे पार की?",
-   "vo_q4_h3": "तेज़ और नूरी ने लकड़ी के पुल से नदी पार की थी। यह सही उत्तर है, इस पर टैप कीजिए।",
-   "vo_q4_ok": "शाबाश! तेज़ और नूरी ने लकड़ी के पुल से नदी पार की थी।",
    "vo_q5_opt1": "बत्तख के बच्चे",
    "vo_q5_opt2": "छोटी मछलियाँ",
    "vo_q5_opt3": "मगरमच्छ के बच्चे",
    "vo_q5_prompt": "तेज़ और नूरी को नदी में क्या तैरते हुए दिखे?",
    "vo_q5_h3": "तेज़ और नूरी को नदी में बत्तख के बच्चे तैरते हुए दिखे थे। यह सही उत्तर है, इस पर टैप कीजिए।",
    "vo_q5_ok": "शाबाश! तेज़ और नूरी को नदी में बत्तख के बच्चे तैरते हुए दिखे थे।",
+   "vo_q4_opt1": "लकड़ी के पुल से",
+   "vo_q4_opt2": "नदी में तैरकर",
+   "vo_q4_opt3": "नाव में बैठकर",
+   "vo_q4_prompt": "तेज़ और नूरी ने नदी कैसे पार की?",
+   "vo_q4_h3": "तेज़ और नूरी ने लकड़ी के पुल से नदी पार की थी। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_q4_ok": "शाबाश! तेज़ और नूरी ने लकड़ी के पुल से नदी पार की थी।",
    "vo_q6_opt1": "आइसक्रीम",
    "vo_q6_opt2": "गुब्बारे",
    "vo_q6_opt3": "झूला",
    "vo_q6_prompt": "मेले में पहुँचकर तेज़ को क्या भाया?",
    "vo_q6_h3": "तेज़ को मेले में झूला भाया। यह सही उत्तर है, इस पर टैप कीजिए।",
    "vo_q6_ok": "शाबाश! तेज़ को मेले में झूला भाया।",
-   "vo_q7_opt1": "बहुत ख़ुश और रोमांचित है",
-   "vo_q7_opt2": "डरा हुआ है",
-   "vo_q7_opt3": "झूला पसंद नहीं आया",
-   "vo_q7_prompt": "चरखी में बैठे तेज़ का चेहरा देखकर पता चलता है कि वह — बहुत ख़ुश और रोमांचित है, डरा हुआ है, या उसे झूला पसंद नहीं आया?",
+   "vo_q7_opt1": "वह खुश और रोमांचित है।",
+   "vo_q7_opt2": "वह डरा हुआ है।",
+   "vo_q7_opt3": "उसे झूला पसंद नहीं आया।",
+   "vo_q7_prompt": "चरखी में बैठे तेज़ का चेहरा देखकर हमें क्या पता चलता है?",
    "vo_q7_h1": "फिर से कोशिश कीजिए, चित्र को ध्यान से देखिए।",
    "vo_q7_h3": "चरखी में बैठकर तेज़ बहुत ख़ुश और रोमांचित लग रहा है। यह सही उत्तर है, इस पर टैप कीजिए।",
    "vo_q7_ok": "शाबाश! चरखी में बैठकर तेज़ बहुत ख़ुश और रोमांचित लग रहा है।",
@@ -5138,6 +5154,9 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
    "vo_landing": "नमस्ते दोस्त, मैं हूँ स्विफ्टी। आज हम एक कहानी पढ़ेंगे — तेज़ चला मेले में।",
    "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
    "vo_try_again": "फिर से कोशिश कीजिए।",
+   "vo_game_title": "(गेम का शीर्षक स्क्रीन - मेले का सफ़र, स्टूडियो VO)",
+   "vo_game_go": "इस दोस्त को आगे बढ़ाने के लिए कुछ प्रश्नों के उत्तर देते जाइए और आगे बढ़िए।",
+   "vo_mic_prompt": "इस बटन पर टैप कीजिए और कहानी पढ़िए।",
    "vo_pt_tutorial": "ध्यान से देखिए और मेरे साथ पढ़िए, चलिए शुरू करें।",
    "vo_pt_guided": "बहुत बढ़िया! अब हम साथ मिलकर शुरू करते हैं। चलिए, साथ में करें!",
    "vo_pt_practice": "शाबाश! अब आपकी बारी।"
@@ -5399,8 +5418,8 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
      "“चलो",
      "मेरे",
      "साथ,",
-     "मैं",
      "रास्ता",
+     "मैं",
      "बताती",
      "हूँ।”"
     ],
@@ -5419,7 +5438,7 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
       577,
       890,
       1440,
-      1710,
+      1935,
       2230,
       2550
      ]
@@ -5458,17 +5477,17 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
     "cues": [
      [
       290,
-      740,
-      935,
-      1445,
-      1780,
-      2155,
-      2535,
-      3040,
-      3170,
-      3860,
-      4595,
-      4865
+      650,
+      1150,
+      1500,
+      1895,
+      2130,
+      2740,
+      3230,
+      3360,
+      4070,
+      4850,
+      5165
      ]
     ],
     "sfx": "sfx_skate"
@@ -5630,16 +5649,17 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
      [
       260,
       980,
-      1545,
-      2160,
-      3050,
-      3725,
-      4265,
-      4856,
-      5200
+      1560,
+      2000,
+      3040,
+      4440,
+      4720,
+      5040,
+      5240
      ]
     ],
-    "sfx": "sfx_ducks"
+    "sfx": "sfx_ducks",
+    "hold_max": 1150
    },
    "dev_group": "Story · PDF p4–16",
    "dev_short": "Story 10",
@@ -5797,17 +5817,41 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
      {
       "label_hi": "पेड़ के नीचे आराम से लेटा था",
       "audio": "vo_q1_opt1",
+      "cues": [
+       270,
+       605,
+       960,
+       1225,
+       1935,
+       2065,
+       2475
+      ],
       "img": "q1_rest",
       "correct": true
      },
      {
       "label_hi": "नदी में तैर रहा था",
       "audio": "vo_q1_opt2",
+      "cues": [
+       270,
+       653,
+       945,
+       1275,
+       1605
+      ],
       "img": "q1_swim"
      },
      {
       "label_hi": "मेले में झूला झूल रहा था",
       "audio": "vo_q1_opt3",
+      "cues": [
+       260,
+       595,
+       945,
+       1275,
+       1580,
+       2085
+      ],
       "img": "q1_ride"
      }
     ]
@@ -5833,15 +5877,30 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
      {
       "label_hi": "जंगल के रास्ते",
       "audio": "vo_q2_opt1",
+      "cues": [
+       270,
+       815,
+       945
+      ],
       "correct": true
      },
      {
       "label_hi": "समुद्र के रास्ते",
-      "audio": "vo_q2_opt2"
+      "audio": "vo_q2_opt2",
+      "cues": [
+       110,
+       760,
+       895
+      ]
      },
      {
-      "label_hi": "रेलगाड़ी से",
-      "audio": "vo_q2_opt3"
+      "label_hi": "गुफ़ा के रास्ते",
+      "audio": "vo_q2_opt3",
+      "cues": [
+       280,
+       730,
+       860
+      ]
      }
     ],
     "stim_img": "scn_walk"
@@ -5867,17 +5926,35 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
      {
       "label_hi": "सोए हुए भेड़िये को",
       "audio": "vo_q3_opt1",
+      "cues": [
+       310,
+       830,
+       1250,
+       1845
+      ],
       "img": "q3_wolf",
       "correct": true
      },
      {
       "label_hi": "सोए हुए शेर को",
       "audio": "vo_q3_opt2",
+      "cues": [
+       250,
+       815,
+       1285,
+       1580
+      ],
       "img": "q3_lion"
      },
      {
       "label_hi": "सोए हुए हाथी को",
       "audio": "vo_q3_opt3",
+      "cues": [
+       360,
+       735,
+       1285,
+       1520
+      ],
       "img": "q3_elephant"
      }
     ]
@@ -5897,42 +5974,58 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
     "src": "game/index.html?embed=1",
     "questions": [
      {
-      "id": "Q4",
+      "id": "Q5",
       "kind": "pick",
-      "text": "तेज़ और नूरी ने नदी कैसे पार की?",
-      "voice": "../assets/Audio/vo_q4_prompt.ogg",
+      "text": "तेज़ और नूरी को नदी में क्या तैरते हुए दिखे?",
+      "voice": "../assets/Audio/vo_q5_prompt.ogg",
       "hint1": "../assets/Audio/vo_hint1.ogg",
-      "h3": "../assets/Audio/vo_q4_h3.ogg",
-      "ok": "../assets/Audio/vo_q4_ok.ogg",
+      "h3": "../assets/Audio/vo_q5_h3.ogg",
+      "ok": "../assets/Audio/vo_q5_ok.ogg",
       "options": [
        {
-        "label": "लकड़ी के पुल से",
-        "voice": "../assets/Audio/vo_q4_opt1.ogg",
-        "img": "scn_q_bridge",
-        "correct": true
+        "label": "बत्तख के बच्चे",
+        "voice": "../assets/Audio/vo_q5_opt1.ogg",
+        "img": "obj_ducks",
+        "correct": true,
+        "cues": [
+         260,
+         990,
+         1205
+        ]
        },
        {
-        "label": "नदी में तैरकर",
-        "voice": "../assets/Audio/vo_q4_opt2.ogg",
-        "img": "obj_swimming",
-        "emoji": "🏊"
+        "label": "छोटी मछलियाँ",
+        "voice": "../assets/Audio/vo_q5_opt2.ogg",
+        "img": "obj_fish",
+        "emoji": "🐟",
+        "cues": [
+         270,
+         585
+        ]
        },
        {
-        "label": "नाव में बैठकर",
-        "voice": "../assets/Audio/vo_q4_opt3.ogg",
-        "img": "obj_boat",
-        "emoji": "🛶"
+        "label": "मगरमच्छ के बच्चे",
+        "voice": "../assets/Audio/vo_q5_opt3.ogg",
+        "img": "obj_baby_crocs",
+        "emoji": "🐊",
+        "cues": [
+         270,
+         1040,
+         1235
+        ]
        }
       ],
       "cues": [
-       270,
-       755,
-       1059,
-       1453,
-       1745,
-       2085,
-       2445,
-       2835
+       290,
+       575,
+       800,
+       1200,
+       1355,
+       1615,
+       1895,
+       2215,
+       2530,
+       2975
       ],
       "page": 21,
       "celebPage": 22,
@@ -5947,44 +6040,58 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
       }
      },
      {
-      "id": "Q5",
+      "id": "Q4",
       "kind": "pick",
-      "text": "तेज़ और नूरी को नदी में क्या तैरते हुए दिखे?",
-      "voice": "../assets/Audio/vo_q5_prompt.ogg",
+      "text": "तेज़ और नूरी ने नदी कैसे पार की?",
+      "voice": "../assets/Audio/vo_q4_prompt.ogg",
       "hint1": "../assets/Audio/vo_hint1.ogg",
-      "h3": "../assets/Audio/vo_q5_h3.ogg",
-      "ok": "../assets/Audio/vo_q5_ok.ogg",
+      "h3": "../assets/Audio/vo_q4_h3.ogg",
+      "ok": "../assets/Audio/vo_q4_ok.ogg",
       "options": [
        {
-        "label": "बत्तख के बच्चे",
-        "voice": "../assets/Audio/vo_q5_opt1.ogg",
-        "img": "obj_ducks",
-        "correct": true
+        "label": "लकड़ी के पुल से",
+        "voice": "../assets/Audio/vo_q4_opt1.ogg",
+        "img": "scn_q_bridge",
+        "correct": true,
+        "cues": [
+         210,
+         770,
+         995,
+         1290
+        ]
        },
        {
-        "label": "छोटी मछलियाँ",
-        "voice": "../assets/Audio/vo_q5_opt2.ogg",
-        "img": "obj_fish",
-        "emoji": "🐟"
+        "label": "नदी में तैरकर",
+        "voice": "../assets/Audio/vo_q4_opt2.ogg",
+        "img": "obj_swimming",
+        "emoji": "🏊",
+        "cues": [
+         260,
+         555,
+         885
+        ]
        },
        {
-        "label": "मगरमच्छ के बच्चे",
-        "voice": "../assets/Audio/vo_q5_opt3.ogg",
-        "img": "obj_baby_crocs",
-        "emoji": "🐊"
+        "label": "नाव में बैठकर",
+        "voice": "../assets/Audio/vo_q4_opt3.ogg",
+        "img": "obj_boat",
+        "emoji": "🛶",
+        "cues": [
+         260,
+         606,
+         779
+        ]
        }
       ],
       "cues": [
-       290,
-       575,
-       800,
-       1200,
-       1355,
-       1615,
-       1895,
-       2215,
-       2530,
-       2975
+       270,
+       755,
+       1059,
+       1453,
+       1745,
+       2085,
+       2445,
+       2835
       ],
       "page": 24,
       "celebPage": 25,
@@ -6010,18 +6117,27 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
        {
         "label": "आइसक्रीम",
         "voice": "../assets/Audio/vo_q6_opt1.ogg",
-        "img": "obj_icecream"
+        "img": "obj_icecream",
+        "cues": [
+         300
+        ]
        },
        {
         "label": "गुब्बारे",
         "voice": "../assets/Audio/vo_q6_opt2.ogg",
-        "img": "obj_balloons"
+        "img": "obj_balloons",
+        "cues": [
+         290
+        ]
        },
        {
         "label": "झूला",
         "voice": "../assets/Audio/vo_q6_opt3.ogg",
         "img": "obj_jhoola",
-        "correct": true
+        "correct": true,
+        "cues": [
+         330
+        ]
        }
       ],
       "cues": [
@@ -6048,24 +6164,44 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
      {
       "id": "Q7",
       "kind": "text",
-      "text": "चरखी में बैठे तेज़ का चेहरा देखकर पता चलता है कि वह —",
+      "text": "चरखी में बैठे तेज़ का चेहरा देखकर हमें क्या पता चलता है?",
       "voice": "../assets/Audio/vo_q7_prompt.ogg",
       "hint1": "../assets/Audio/vo_q7_h1.ogg",
       "h3": "../assets/Audio/vo_q7_h3.ogg",
       "ok": "../assets/Audio/vo_q7_ok.ogg",
       "options": [
        {
-        "label": "बहुत ख़ुश और रोमांचित है",
+        "label": "वह खुश और रोमांचित है।",
         "voice": "../assets/Audio/vo_q7_opt1.ogg",
-        "correct": true
+        "correct": true,
+        "cues": [
+         280,
+         710,
+         1090,
+         1390,
+         2095
+        ]
        },
        {
-        "label": "डरा हुआ है",
-        "voice": "../assets/Audio/vo_q7_opt2.ogg"
+        "label": "वह डरा हुआ है।",
+        "voice": "../assets/Audio/vo_q7_opt2.ogg",
+        "cues": [
+         260,
+         695,
+         1045,
+         1350
+        ]
        },
        {
-        "label": "झूला पसंद नहीं आया",
-        "voice": "../assets/Audio/vo_q7_opt3.ogg"
+        "label": "उसे झूला पसंद नहीं आया।",
+        "voice": "../assets/Audio/vo_q7_opt3.ogg",
+        "cues": [
+         260,
+         570,
+         900,
+         1280,
+         1785
+        ]
        }
       ],
       "stim": "scn_swing",
@@ -6079,9 +6215,8 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
        1650,
        2215,
        2420,
-       2705,
+       2595,
        2845,
-       3050,
        3380
       ],
       "page": 30,
@@ -6123,6 +6258,12 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
         "voice": "../assets/Audio/vo_q8_item4.ogg"
        }
       ],
+      "h3Cues": [
+       270,
+       3130,
+       7260,
+       11150
+      ],
       "cues": [
        270,
        650,
@@ -6151,69 +6292,128 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting){animation:none!im
     ],
     "options": [
      {
-      "label": "लकड़ी के पुल से",
-      "voice": "../assets/Audio/vo_q4_opt1.ogg",
-      "img": "scn_q_bridge",
-      "correct": true
-     },
-     {
-      "label": "नदी में तैरकर",
-      "voice": "../assets/Audio/vo_q4_opt2.ogg",
-      "img": "obj_swimming",
-      "emoji": "🏊"
-     },
-     {
-      "label": "नाव में बैठकर",
-      "voice": "../assets/Audio/vo_q4_opt3.ogg",
-      "img": "obj_boat",
-      "emoji": "🛶"
-     },
-     {
       "label": "बत्तख के बच्चे",
       "voice": "../assets/Audio/vo_q5_opt1.ogg",
       "img": "obj_ducks",
-      "correct": true
+      "correct": true,
+      "cues": [
+       260,
+       990,
+       1205
+      ]
      },
      {
       "label": "छोटी मछलियाँ",
       "voice": "../assets/Audio/vo_q5_opt2.ogg",
       "img": "obj_fish",
-      "emoji": "🐟"
+      "emoji": "🐟",
+      "cues": [
+       270,
+       585
+      ]
      },
      {
       "label": "मगरमच्छ के बच्चे",
       "voice": "../assets/Audio/vo_q5_opt3.ogg",
       "img": "obj_baby_crocs",
-      "emoji": "🐊"
+      "emoji": "🐊",
+      "cues": [
+       270,
+       1040,
+       1235
+      ]
+     },
+     {
+      "label": "लकड़ी के पुल से",
+      "voice": "../assets/Audio/vo_q4_opt1.ogg",
+      "img": "scn_q_bridge",
+      "correct": true,
+      "cues": [
+       210,
+       770,
+       995,
+       1290
+      ]
+     },
+     {
+      "label": "नदी में तैरकर",
+      "voice": "../assets/Audio/vo_q4_opt2.ogg",
+      "img": "obj_swimming",
+      "emoji": "🏊",
+      "cues": [
+       260,
+       555,
+       885
+      ]
+     },
+     {
+      "label": "नाव में बैठकर",
+      "voice": "../assets/Audio/vo_q4_opt3.ogg",
+      "img": "obj_boat",
+      "emoji": "🛶",
+      "cues": [
+       260,
+       606,
+       779
+      ]
      },
      {
       "label": "आइसक्रीम",
       "voice": "../assets/Audio/vo_q6_opt1.ogg",
-      "img": "obj_icecream"
+      "img": "obj_icecream",
+      "cues": [
+       300
+      ]
      },
      {
       "label": "गुब्बारे",
       "voice": "../assets/Audio/vo_q6_opt2.ogg",
-      "img": "obj_balloons"
+      "img": "obj_balloons",
+      "cues": [
+       290
+      ]
      },
      {
       "label": "झूला",
       "voice": "../assets/Audio/vo_q6_opt3.ogg",
       "img": "obj_jhoola",
-      "correct": true
+      "correct": true,
+      "cues": [
+       330
+      ]
      },
      {
-      "label": "बहुत ख़ुश और रोमांचित है",
+      "label": "वह खुश और रोमांचित है।",
       "voice": "../assets/Audio/vo_q7_opt1.ogg",
-      "correct": true
+      "correct": true,
+      "cues": [
+       280,
+       710,
+       1090,
+       1390,
+       2095
+      ]
      },
      {
-      "label": "डरा हुआ है",
-      "voice": "../assets/Audio/vo_q7_opt2.ogg"
+      "label": "वह डरा हुआ है।",
+      "voice": "../assets/Audio/vo_q7_opt2.ogg",
+      "cues": [
+       260,
+       695,
+       1045,
+       1350
+      ]
      },
      {
-      "label": "झूला पसंद नहीं आया",
-      "voice": "../assets/Audio/vo_q7_opt3.ogg"
+      "label": "उसे झूला पसंद नहीं आया।",
+      "voice": "../assets/Audio/vo_q7_opt3.ogg",
+      "cues": [
+       260,
+       570,
+       900,
+       1280,
+       1785
+      ]
      }
     ],
     "items": [
@@ -6865,7 +7065,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "94f4c1cde3c0";
+var __AUDIO_V = "e4589be0497a";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -7222,7 +7422,7 @@ function nudgeNavBtn(){
   const sw = document.querySelector(".slide-stage").getBoundingClientRect();
   const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
   nh.style.left = ((r.left - sw.left)/scale + r.width/scale/2 - 48) + "px";
-  nh.style.top  = ((r.top  - sw.top )/scale + r.height/scale/2 - 6) + "px";
+  nh.style.top  = ((r.top  - sw.top )/scale + r.height/scale/2 - 28) + "px";   /* [TCMM 2026-12-28] a little higher - still clear of the sentence */
   nh.classList.add("show","hint-glow");
 }
 
@@ -7506,6 +7706,9 @@ function _placeNudge(el, nh){
   }
   // Never off-stage, and never flipped above (see (a)) — clamp into the stage as a last resort.
   if(below + HAND_H > stageH) below = Math.max(0, stageH - HAND_H);
+  /* [TCMM 2026-12-28] stacked word cards (G2): below the card is ON the next card - the fingertip rests inside
+     the answer's own lower edge instead, clear of its words */
+  if(el.closest && el.closest(".eq-textonly")) below = top + h - 22;
   nh.style.top = below + "px";
 }
 
@@ -7757,14 +7960,16 @@ function mountTapOptions({slide, host, signalName, stimulus, options, isCorrect,
              flash and applying the lock is correct whether or not terminal help is up — a wrong card should
              read the same as the distractors terminal help fades. */
           cell.classList.remove("wrong-flash");
-          if(state.attempts >= 2) cell.classList.add("crossed");
+          if(state.attempts >= 2 && slide.type !== "EVIDENCE_QA") cell.classList.add("crossed");   /* [TCMM 2026-12-28] G1-G3: no grey on the 2nd wrong - the options are read out as they are */
         }, 700);
         // (do NOT count masteryAttempts here — the correct branch counts one attempt PER ITEM.)
         SwiftPAL.emit("answer_wrong", { slide_id: slide.id, phase: slide.phase, attempts: state.attempts });
         // LAYERED SCAFFOLD (A1): L1 re-listen → L2 hint → L3 REVEAL at max_attempts (never stuck).
         const _maxA = (CARD.scaffold_rules && CARD.scaffold_rules.max_attempts) || 3;
         $("hintBtn").classList.add("show","hint-glow");
-        _afterWord(()=>{   // speak the tapped word FIRST, then the layered feedback VO (no overlap)
+        /* [TCMM 2026-12-28] G1-G3: the FIRST wrong tap says no option words - only the shake and hint1 */
+        const _skipWord = slide.type === "EVIDENCE_QA";   /* every wrong tap (1st, 2nd, 3rd): the tapped option is never said */
+        (_skipWord ? (cb)=>{ clearTimeout(_vb); _busy = false; cb(); } : _afterWord)(()=>{   // speak the tapped word FIRST, then the layered feedback VO (no overlap)
           _fb = true;                        /* [28t] from here the audio is FEEDBACK — a retry may interrupt it */
           if(state.attempts >= _maxA){ revealAnswer("wrong"); _fb = false; }
           else if(state.attempts >= 2){ state.scaffoldLevel = Math.max(state.scaffoldLevel, 2);
@@ -17866,7 +18071,8 @@ function storyMotion(frame, slide, alive) {
       const walk = (from, cues)=>{ (cues || []).forEach((t, i)=>{
         const u = words[from + i]; if(!u) return;
         const nx = cues[i + 1];
-        const hold = Math.max(220, Math.min(620, (nx === undefined ? 620 : nx - t) - 40));
+        const cap = d.hold_max || 620;   /* R10: «एक-दो» stays lit through both numbers */
+        const hold = Math.max(220, Math.min(cap, (nx === undefined ? 620 : nx - t) - 40));
         timers.push(setTimeout(()=>{ if(!alive()) return; motion(from+i); if(slide.id==="R9" && from+i===2) effect(d.sfx); u.classList.add("saying");
           timers.push(setTimeout(()=> u.classList.remove("saying"), hold)); }, t));
       }); };
@@ -17906,6 +18112,7 @@ function storyMotion(frame, slide, alive) {
       let selfRun = 0;
       const selfRead = ()=>{
         const me = ++selfRun; runId++; clearT(); try{ stopAudio(); }catch(e){}
+        { const nh = document.getElementById("nudgeHand"); if(nh && nh.classList.contains("ra-mic-hand")) nh.classList.remove("show", "hint-glow", "ra-mic-hand"); }
         words.forEach(w => w.classList.remove("ra-read"));
         mic.classList.remove("mx-live"); mic.classList.add("mx-rec"); mic.disabled = true;
         setSwMood("point"); motion(-1);
@@ -17930,7 +18137,30 @@ function storyMotion(frame, slide, alive) {
       /* the scene's own sound comes with the picture; the voice waits for the child */
       if(d.sfx && slide.id!=="R9" && !d.sfx_on_mic) setTimeout(()=>{ if(alive()&&!runId) try{ effect(d.sfx); }catch(e){} }, d.sfx_ms || 200);
       setSwMood("point");
-      setTimeout(()=>{ if(alive() && !runId && !selfRun) setSwMood("idle"); }, 1500);
+      /* asked 2026-12-28: on arrival the voice points at the mic «इस बटन पर टैप कीजिए और कहानी पढ़िए»; a tap cuts it */
+      /* the mic prompt (asked 2026-12-28):
+         - first story page: «इस बटन पर टैप कीजिए और कहानी पढ़िए» on arrival, and the hand STAYS on the mic until it is tapped
+         - every other story page: nothing on arrival; only if the child does nothing for a while do the hand and that
+           line come, together - the hand goes when the line ends, and comes back with it after another quiet spell */
+      const firstStory = CARD.slides.find(x => x.type === slide.type) === slide;
+      const micHand = (on)=>{ const nh = document.getElementById("nudgeHand"); if(!nh) return;
+        if(!on){ nh.classList.remove("show", "hint-glow", "ra-mic-hand"); return; }
+        const r = mic.getBoundingClientRect(), sw = document.querySelector(".slide-stage").getBoundingClientRect();
+        const sc = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
+        /* the fingertip rests on the mic's lower edge, not over the mic itself */
+        nh.style.left = ((r.left - sw.left)/sc + r.width/sc/2 - 30) + "px";
+        nh.style.top  = ((r.top  - sw.top )/sc + r.height/sc/2 + 22) + "px";
+        nh.classList.add("show", "ra-mic-hand"); };
+      const waiting = ()=> alive() && !runId && !selfRun;
+      const IDLE_FIRST = 7000, IDLE_AGAIN = 10000;
+      const prompt = (keepHand)=>{ if(!waiting()) return;
+        try{ micHand(true); say(clip("vo_mic_prompt"), ()=>{
+          if(!waiting()) return;
+          if(!keepHand) micHand(false);
+          timers.push(setTimeout(()=>prompt(keepHand), IDLE_AGAIN)); }); }catch(e){} };
+      if(firstStory) setTimeout(()=>prompt(true), 700);
+      else timers.push(setTimeout(()=>prompt(false), IDLE_FIRST));
+      setTimeout(()=>{ if(alive() && !runId && !selfRun) setSwMood("idle"); }, 4300);
     }
   };
 
@@ -17968,7 +18198,11 @@ function storyMotion(frame, slide, alive) {
           const o = opts.find(x => x.label_hi === c.dataset.label) || {};
           if(c.classList.contains("faded")){ nx(); return; }
           c.classList.add("opt-speaking");
-          sayOpt(clip(o.audio), nx);
+          /* each word of the option lights as its voice says it (asked 2026-12-28) */
+          const ws = [...c.querySelectorAll(".eq-w")], oc = o.cues || [];
+          const lt = oc.map((t, j)=> setTimeout(()=>{ if(!alive()) return;
+            ws.forEach((w, m)=> w.classList.toggle("eq-say", m === j)); }, t));
+          sayOpt(clip(o.audio), ()=>{ lt.forEach(clearTimeout); ws.forEach(w => w.classList.remove("eq-say")); nx(); });
         })();
       };
       mountTapOptions({
@@ -17983,11 +18217,12 @@ function storyMotion(frame, slide, alive) {
         optionRenderer: (opt) => {
           const cell = document.createElement("div");
           cell.dataset.label = opt.label_hi || "";
-          if(textOnly){ cell.classList.add("eq-txt"); cell.innerHTML = '<span class="eq-lbl">' + (opt.label_hi || "") + '</span>'; }
+          const lbl = '<span class="eq-lbl"><span>' + (opt.label_hi || "").split(" ").map(w => '<span class="eq-w">' + w + '</span>').join(" ") + '</span></span>';
+          if(textOnly){ cell.classList.add("eq-txt"); cell.innerHTML = lbl; }
           else {
             cell.classList.add("eq-pic" + (opt.wide ? " eq-wide" : ""));
             cell.innerHTML = '<div class="eq-picbox">' + imgOrEmoji(opt.img, opt.emoji, "eq-img", "eq-emoji") + '</div>' +
-                             '<span class="eq-lbl">' + (opt.label_hi || "") + '</span>';
+                             lbl;
           }
           return cell;
         }
@@ -20597,7 +20832,7 @@ window.__afterCover = function(fn){
      exact URL play() uses; pictures are decoded and held in memory; the music's <audio> gets a
      blob: URL (window.__hi03Local), with a one-time fallback to the file if the blob ever fails.
    Browser support: WebP + Ogg (Vorbis) - Chrome, Edge, Firefox, Safari 14.1+ / iOS 14.5+. */
-const _HI03_PRE = [["assets/Audio/bgm_lesson.ogg?v=94f4c1cde3c0",173451],["assets/Audio/sfx_birds.ogg?v=94f4c1cde3c0",16088],["assets/Audio/sfx_breeze.ogg?v=94f4c1cde3c0",22470],["assets/Audio/sfx_bridge_steps.ogg?v=94f4c1cde3c0",18168],["assets/Audio/sfx_celebrate.ogg?v=94f4c1cde3c0",5939],["assets/Audio/sfx_correct.ogg?v=94f4c1cde3c0",3069],["assets/Audio/sfx_drum.ogg?v=94f4c1cde3c0",8280],["assets/Audio/sfx_ducks.ogg?v=94f4c1cde3c0",23906],["assets/Audio/sfx_dumdum.ogg?v=94f4c1cde3c0",24434],["assets/Audio/sfx_dumdum2.ogg?v=94f4c1cde3c0",19690],["assets/Audio/sfx_fair.ogg?v=94f4c1cde3c0",29990],["assets/Audio/sfx_fb_correct.ogg?v=94f4c1cde3c0",24614],["assets/Audio/sfx_fb_incorrect.ogg?v=94f4c1cde3c0",15178],["assets/Audio/sfx_next_button.ogg?v=94f4c1cde3c0",5099],["assets/Audio/sfx_noori.ogg?v=94f4c1cde3c0",10109],["assets/Audio/sfx_play_button.ogg?v=94f4c1cde3c0",7797],["assets/Audio/sfx_pop.ogg?v=94f4c1cde3c0",793],["assets/Audio/sfx_river.ogg?v=94f4c1cde3c0",19676],["assets/Audio/sfx_skate.ogg?v=94f4c1cde3c0",31657],["assets/Audio/sfx_snore.ogg?v=94f4c1cde3c0",36204],["assets/Audio/sfx_tap.ogg?v=94f4c1cde3c0",621],["assets/Audio/sfx_train_move.ogg?v=94f4c1cde3c0",115278],["assets/Audio/sfx_whistle.ogg?v=94f4c1cde3c0",52878],["assets/Audio/sfx_whoosh.ogg?v=94f4c1cde3c0",22384],["assets/Audio/sfx_wrong.ogg?v=94f4c1cde3c0",1599],["assets/Audio/vo_cel_prompt.ogg?v=94f4c1cde3c0",25790],["assets/Audio/vo_hint1.ogg?v=94f4c1cde3c0",29393],["assets/Audio/vo_landing.ogg?v=94f4c1cde3c0",53106],["assets/Audio/vo_nav_nudge.ogg?v=94f4c1cde3c0",18833],["assets/Audio/vo_pt_guided.ogg?v=94f4c1cde3c0",44018],["assets/Audio/vo_pt_practice.ogg?v=94f4c1cde3c0",23519],["assets/Audio/vo_pt_tutorial.ogg?v=94f4c1cde3c0",41142],["assets/Audio/vo_q1_h3.ogg?v=94f4c1cde3c0",57131],["assets/Audio/vo_q1_ok.ogg?v=94f4c1cde3c0",47346],["assets/Audio/vo_q1_opt1.ogg?v=94f4c1cde3c0",25275],["assets/Audio/vo_q1_opt2.ogg?v=94f4c1cde3c0",17762],["assets/Audio/vo_q1_opt3.ogg?v=94f4c1cde3c0",22542],["assets/Audio/vo_q1_prompt.ogg?v=94f4c1cde3c0",26777],["assets/Audio/vo_q2_h3.ogg?v=94f4c1cde3c0",52645],["assets/Audio/vo_q2_ok.ogg?v=94f4c1cde3c0",40965],["assets/Audio/vo_q2_opt1.ogg?v=94f4c1cde3c0",16937],["assets/Audio/vo_q2_opt2.ogg?v=94f4c1cde3c0",15480],["assets/Audio/vo_q2_opt3.ogg?v=94f4c1cde3c0",15033],["assets/Audio/vo_q2_prompt.ogg?v=94f4c1cde3c0",36806],["assets/Audio/vo_q3_h3.ogg?v=94f4c1cde3c0",46043],["assets/Audio/vo_q3_ok.ogg?v=94f4c1cde3c0",43295],["assets/Audio/vo_q3_opt1.ogg?v=94f4c1cde3c0",19143],["assets/Audio/vo_q3_opt2.ogg?v=94f4c1cde3c0",18087],["assets/Audio/vo_q3_opt3.ogg?v=94f4c1cde3c0",17463],["assets/Audio/vo_q3_prompt.ogg?v=94f4c1cde3c0",29843],["assets/Audio/vo_q4_h3.ogg?v=94f4c1cde3c0",51814],["assets/Audio/vo_q4_ok.ogg?v=94f4c1cde3c0",48235],["assets/Audio/vo_q4_opt1.ogg?v=94f4c1cde3c0",17362],["assets/Audio/vo_q4_opt2.ogg?v=94f4c1cde3c0",16979],["assets/Audio/vo_q4_opt3.ogg?v=94f4c1cde3c0",16462],["assets/Audio/vo_q4_prompt.ogg?v=94f4c1cde3c0",28291],["assets/Audio/vo_q5_h3.ogg?v=94f4c1cde3c0",56616],["assets/Audio/vo_q5_ok.ogg?v=94f4c1cde3c0",48856],["assets/Audio/vo_q5_opt1.ogg?v=94f4c1cde3c0",17046],["assets/Audio/vo_q5_opt2.ogg?v=94f4c1cde3c0",14504],["assets/Audio/vo_q5_opt3.ogg?v=94f4c1cde3c0",18028],["assets/Audio/vo_q5_prompt.ogg?v=94f4c1cde3c0",28626],["assets/Audio/vo_q6_h3.ogg?v=94f4c1cde3c0",41186],["assets/Audio/vo_q6_ok.ogg?v=94f4c1cde3c0",34110],["assets/Audio/vo_q6_opt1.ogg?v=94f4c1cde3c0",13153],["assets/Audio/vo_q6_opt2.ogg?v=94f4c1cde3c0",13176],["assets/Audio/vo_q6_opt3.ogg?v=94f4c1cde3c0",12830],["assets/Audio/vo_q6_prompt.ogg?v=94f4c1cde3c0",26455],["assets/Audio/vo_q7_h1.ogg?v=94f4c1cde3c0",30698],["assets/Audio/vo_q7_h3.ogg?v=94f4c1cde3c0",54874],["assets/Audio/vo_q7_ok.ogg?v=94f4c1cde3c0",45808],["assets/Audio/vo_q7_opt1.ogg?v=94f4c1cde3c0",22029],["assets/Audio/vo_q7_opt2.ogg?v=94f4c1cde3c0",14880],["assets/Audio/vo_q7_opt3.ogg?v=94f4c1cde3c0",18795],["assets/Audio/vo_q7_prompt.ogg?v=94f4c1cde3c0",76151],["assets/Audio/vo_q8_h2.ogg?v=94f4c1cde3c0",28387],["assets/Audio/vo_q8_h3.ogg?v=94f4c1cde3c0",108515],["assets/Audio/vo_q8_item1.ogg?v=94f4c1cde3c0",20254],["assets/Audio/vo_q8_item2.ogg?v=94f4c1cde3c0",20581],["assets/Audio/vo_q8_item3.ogg?v=94f4c1cde3c0",19595],["assets/Audio/vo_q8_item4.ogg?v=94f4c1cde3c0",21874],["assets/Audio/vo_q8_ok.ogg?v=94f4c1cde3c0",39125],["assets/Audio/vo_q8_prompt.ogg?v=94f4c1cde3c0",47961],["assets/Audio/vo_read_prompt.ogg?v=94f4c1cde3c0",157280],["assets/Audio/vo_s01.ogg?v=94f4c1cde3c0",30199],["assets/Audio/vo_s02.ogg?v=94f4c1cde3c0",19546],["assets/Audio/vo_s03_lead.ogg?v=94f4c1cde3c0",15043],["assets/Audio/vo_s03_say.ogg?v=94f4c1cde3c0",30619],["assets/Audio/vo_s04_lead.ogg?v=94f4c1cde3c0",14041],["assets/Audio/vo_s04_say.ogg?v=94f4c1cde3c0",31455],["assets/Audio/vo_s05_say.ogg?v=94f4c1cde3c0",27118],["assets/Audio/vo_s06.ogg?v=94f4c1cde3c0",46279],["assets/Audio/vo_s07.ogg?v=94f4c1cde3c0",39270],["assets/Audio/vo_s08.ogg?v=94f4c1cde3c0",39827],["assets/Audio/vo_s09.ogg?v=94f4c1cde3c0",40880],["assets/Audio/vo_s10.ogg?v=94f4c1cde3c0",45778],["assets/Audio/vo_s11.ogg?v=94f4c1cde3c0",40373],["assets/Audio/vo_s12.ogg?v=94f4c1cde3c0",23474],["assets/Audio/vo_s13.ogg?v=94f4c1cde3c0",22900],["assets/Audio/vo_try_again.ogg?v=94f4c1cde3c0",16726],["assets/Images/balloon_cover_0.webp?v=c4622a89fc0f",93034],["assets/Images/balloon_cover_1.webp?v=c4622a89fc0f",90044],["assets/Images/bg_sky.webp?v=c4622a89fc0f",43552],["assets/Images/fx_dum.webp?v=c4622a89fc0f",56180],["assets/Images/fx_dum_far.webp?v=c4622a89fc0f",35942],["assets/Images/fx_elephant.webp?v=c4622a89fc0f",1198826],["assets/Images/fx_elephant_still.webp?v=c4622a89fc0f",38022],["assets/Images/fx_hmm.webp?v=c4622a89fc0f",7856],["assets/Images/intro_rider.webp?v=c4622a89fc0f",203768],["assets/Images/intro_wings.webp?v=c4622a89fc0f",145726],["assets/Images/intro_wings.webp",145726],["assets/Images/obj_baby_crocs.webp?v=c4622a89fc0f",59444],["assets/Images/obj_balloons.webp?v=c4622a89fc0f",30514],["assets/Images/obj_bear.webp?v=c4622a89fc0f",35530],["assets/Images/obj_boat.webp?v=c4622a89fc0f",122660],["assets/Images/obj_ducks.webp?v=c4622a89fc0f",39178],["assets/Images/obj_elephant_sleep.webp?v=c4622a89fc0f",61320],["assets/Images/obj_fish.webp?v=c4622a89fc0f",57740],["assets/Images/obj_icecream.webp?v=c4622a89fc0f",30762],["assets/Images/obj_jhoola.webp?v=c4622a89fc0f",48026],["assets/Images/obj_lion_sleep.webp?v=c4622a89fc0f",77038],["assets/Images/obj_rabbit.webp?v=c4622a89fc0f",25940],["assets/Images/obj_swimming.webp?v=c4622a89fc0f",127220],["assets/Images/obj_wolf.webp?v=c4622a89fc0f",29388],["assets/Images/play_btn.svg?v=c4622a89fc0f",2645],["assets/Images/play_btn.svg",2645],["assets/Images/play_btn_disabled.svg?v=c4622a89fc0f",2655],["assets/Images/q1_rest.webp?v=c4622a89fc0f",115942],["assets/Images/q1_ride.webp?v=c4622a89fc0f",76420],["assets/Images/q1_swim.webp?v=c4622a89fc0f",111502],["assets/Images/q3_elephant.webp?v=c4622a89fc0f",148132],["assets/Images/q3_lion.webp?v=c4622a89fc0f",148938],["assets/Images/q3_wolf.webp?v=c4622a89fc0f",144856],["assets/Images/scn_bridge.webp?v=c4622a89fc0f",205096],["assets/Images/scn_cover.webp?v=c4622a89fc0f",226202],["assets/Images/scn_ducks.webp?v=c4622a89fc0f",224384],["assets/Images/scn_dum.webp?v=c4622a89fc0f",189142],["assets/Images/scn_fair.webp?v=c4622a89fc0f",219438],["assets/Images/scn_flowers.webp?v=c4622a89fc0f",155858],["assets/Images/scn_noori.webp?v=c4622a89fc0f",188956],["assets/Images/scn_path.webp?v=c4622a89fc0f",206336],["assets/Images/scn_q_bridge.webp?v=c4622a89fc0f",74122],["assets/Images/scn_q_ducks.webp?v=c4622a89fc0f",88910],["assets/Images/scn_q_fair.webp?v=c4622a89fc0f",92518],["assets/Images/scn_q_river.webp?v=c4622a89fc0f",76546],["assets/Images/scn_q_swing.webp?v=c4622a89fc0f",71606],["assets/Images/scn_q_tree.webp?v=c4622a89fc0f",61662],["assets/Images/scn_q_wolf.webp?v=c4622a89fc0f",71252],["assets/Images/scn_river.webp?v=c4622a89fc0f",217638],["assets/Images/scn_swing.webp?v=c4622a89fc0f",135210],["assets/Images/scn_title.webp?v=c4622a89fc0f",236574],["assets/Images/scn_tree.webp?v=c4622a89fc0f",149560],["assets/Images/scn_walk.webp?v=c4622a89fc0f",169234],["assets/Images/scn_wolf.webp?v=c4622a89fc0f",688084],["assets/UI/bgdeco_spark.svg",220],["assets/UI/bgdeco_star.svg",391],["assets/UI/bgdeco_star_o.svg",448],["assets/UI/end_screen.webp",20240],["assets/UI/favicon.ico",9036],["assets/UI/loader.webp",207538],["assets/UI/mascot.webp",6614],["assets/UI/mic.svg",5309],["assets/UI/mic_button.svg",1460],["assets/UI/new_landing_swiftee_anim.webp",1345868],["assets/UI/nudge_hand_new.svg",6860],["assets/UI/peeking.webp",557962],["assets/UI/peeking_talk_up.webp",1561680],["assets/UI/start_card.webp",1024],["assets/UI/start_mascot.webp",12566],["assets/UI/startnew_bg.webp",22512],["assets/UI/startnew_bg_plain.webp",19858],["assets/UI/sw_anim_rest.webp",7214],["assets/UI/sw_head_celebrate.webp",32852],["assets/UI/sw_head_celebrate_anim.webp",390546],["assets/UI/sw_head_hint.webp",29374],["assets/UI/sw_head_hint_anim.webp",435706],["assets/UI/sw_head_neutral.webp",25434],["assets/UI/sw_head_talking.webp",29412],["assets/UI/sw_head_tryagain.webp",39598],["assets/UI/sw_head_tryagain_anim.webp",429222],["assets/UI/sw_lg_celebrating_anim.webp",518146],["assets/UI/sw_lg_hint_anim.webp",878778],["assets/UI/train_spritesheet.webp",799966],["assets/UI/train_still.webp",154620],["assets/UI/celebration/cel_idle.webp",651146],["assets/UI/celebration/cel_shabaash.webp",684852],["assets/UI/celebration/cel_talk.webp",650742]];
+const _HI03_PRE = [["assets/Audio/bgm_lesson.ogg?v=e4589be0497a",173451],["assets/Audio/sfx_birds.ogg?v=e4589be0497a",16088],["assets/Audio/sfx_breeze.ogg?v=e4589be0497a",22470],["assets/Audio/sfx_bridge_steps.ogg?v=e4589be0497a",18168],["assets/Audio/sfx_celebrate.ogg?v=e4589be0497a",5939],["assets/Audio/sfx_correct.ogg?v=e4589be0497a",3069],["assets/Audio/sfx_drum.ogg?v=e4589be0497a",8280],["assets/Audio/sfx_ducks.ogg?v=e4589be0497a",23906],["assets/Audio/sfx_dumdum.ogg?v=e4589be0497a",24434],["assets/Audio/sfx_dumdum2.ogg?v=e4589be0497a",19690],["assets/Audio/sfx_fair.ogg?v=e4589be0497a",29990],["assets/Audio/sfx_fb_correct.ogg?v=e4589be0497a",24614],["assets/Audio/sfx_fb_incorrect.ogg?v=e4589be0497a",15178],["assets/Audio/sfx_next_button.ogg?v=e4589be0497a",5099],["assets/Audio/sfx_noori.ogg?v=e4589be0497a",10109],["assets/Audio/sfx_play_button.ogg?v=e4589be0497a",7797],["assets/Audio/sfx_pop.ogg?v=e4589be0497a",793],["assets/Audio/sfx_river.ogg?v=e4589be0497a",19676],["assets/Audio/sfx_skate.ogg?v=e4589be0497a",31657],["assets/Audio/sfx_snore.ogg?v=e4589be0497a",36204],["assets/Audio/sfx_tap.ogg?v=e4589be0497a",621],["assets/Audio/sfx_train_move.ogg?v=e4589be0497a",115278],["assets/Audio/sfx_whistle.ogg?v=e4589be0497a",52878],["assets/Audio/sfx_whoosh.ogg?v=e4589be0497a",22384],["assets/Audio/sfx_wrong.ogg?v=e4589be0497a",1599],["assets/Audio/vo_cel_prompt.ogg?v=e4589be0497a",25790],["assets/Audio/vo_game_go.ogg?v=e4589be0497a",60774],["assets/Audio/vo_game_title.ogg?v=e4589be0497a",60810],["assets/Audio/vo_hint1.ogg?v=e4589be0497a",29393],["assets/Audio/vo_landing.ogg?v=e4589be0497a",53106],["assets/Audio/vo_mic_prompt.ogg?v=e4589be0497a",28471],["assets/Audio/vo_nav_nudge.ogg?v=e4589be0497a",18833],["assets/Audio/vo_pt_guided.ogg?v=e4589be0497a",44018],["assets/Audio/vo_pt_practice.ogg?v=e4589be0497a",23519],["assets/Audio/vo_pt_tutorial.ogg?v=e4589be0497a",41142],["assets/Audio/vo_q1_h3.ogg?v=e4589be0497a",57131],["assets/Audio/vo_q1_ok.ogg?v=e4589be0497a",47346],["assets/Audio/vo_q1_opt1.ogg?v=e4589be0497a",25275],["assets/Audio/vo_q1_opt2.ogg?v=e4589be0497a",17762],["assets/Audio/vo_q1_opt3.ogg?v=e4589be0497a",22542],["assets/Audio/vo_q1_prompt.ogg?v=e4589be0497a",26777],["assets/Audio/vo_q2_h3.ogg?v=e4589be0497a",52645],["assets/Audio/vo_q2_ok.ogg?v=e4589be0497a",40965],["assets/Audio/vo_q2_opt1.ogg?v=e4589be0497a",16937],["assets/Audio/vo_q2_opt2.ogg?v=e4589be0497a",15480],["assets/Audio/vo_q2_opt3.ogg?v=e4589be0497a",15791],["assets/Audio/vo_q2_prompt.ogg?v=e4589be0497a",36806],["assets/Audio/vo_q3_h3.ogg?v=e4589be0497a",46043],["assets/Audio/vo_q3_ok.ogg?v=e4589be0497a",43295],["assets/Audio/vo_q3_opt1.ogg?v=e4589be0497a",19143],["assets/Audio/vo_q3_opt2.ogg?v=e4589be0497a",18087],["assets/Audio/vo_q3_opt3.ogg?v=e4589be0497a",17463],["assets/Audio/vo_q3_prompt.ogg?v=e4589be0497a",29843],["assets/Audio/vo_q4_h3.ogg?v=e4589be0497a",51814],["assets/Audio/vo_q4_ok.ogg?v=e4589be0497a",48235],["assets/Audio/vo_q4_opt1.ogg?v=e4589be0497a",17362],["assets/Audio/vo_q4_opt2.ogg?v=e4589be0497a",16979],["assets/Audio/vo_q4_opt3.ogg?v=e4589be0497a",16462],["assets/Audio/vo_q4_prompt.ogg?v=e4589be0497a",28291],["assets/Audio/vo_q5_h3.ogg?v=e4589be0497a",56616],["assets/Audio/vo_q5_ok.ogg?v=e4589be0497a",48856],["assets/Audio/vo_q5_opt1.ogg?v=e4589be0497a",17046],["assets/Audio/vo_q5_opt2.ogg?v=e4589be0497a",14504],["assets/Audio/vo_q5_opt3.ogg?v=e4589be0497a",18028],["assets/Audio/vo_q5_prompt.ogg?v=e4589be0497a",28626],["assets/Audio/vo_q6_h3.ogg?v=e4589be0497a",41186],["assets/Audio/vo_q6_ok.ogg?v=e4589be0497a",34110],["assets/Audio/vo_q6_opt1.ogg?v=e4589be0497a",13153],["assets/Audio/vo_q6_opt2.ogg?v=e4589be0497a",13176],["assets/Audio/vo_q6_opt3.ogg?v=e4589be0497a",12830],["assets/Audio/vo_q6_prompt.ogg?v=e4589be0497a",26455],["assets/Audio/vo_q7_h1.ogg?v=e4589be0497a",30698],["assets/Audio/vo_q7_h3.ogg?v=e4589be0497a",54874],["assets/Audio/vo_q7_ok.ogg?v=e4589be0497a",45808],["assets/Audio/vo_q7_opt1.ogg?v=e4589be0497a",22138],["assets/Audio/vo_q7_opt2.ogg?v=e4589be0497a",16197],["assets/Audio/vo_q7_opt3.ogg?v=e4589be0497a",19860],["assets/Audio/vo_q7_prompt.ogg?v=e4589be0497a",31266],["assets/Audio/vo_q8_h2.ogg?v=e4589be0497a",28387],["assets/Audio/vo_q8_h3.ogg?v=e4589be0497a",108515],["assets/Audio/vo_q8_item1.ogg?v=e4589be0497a",20254],["assets/Audio/vo_q8_item2.ogg?v=e4589be0497a",20581],["assets/Audio/vo_q8_item3.ogg?v=e4589be0497a",19595],["assets/Audio/vo_q8_item4.ogg?v=e4589be0497a",21874],["assets/Audio/vo_q8_ok.ogg?v=e4589be0497a",39125],["assets/Audio/vo_q8_prompt.ogg?v=e4589be0497a",47961],["assets/Audio/vo_read_prompt.ogg?v=e4589be0497a",157280],["assets/Audio/vo_s01.ogg?v=e4589be0497a",30199],["assets/Audio/vo_s02.ogg?v=e4589be0497a",19546],["assets/Audio/vo_s03_lead.ogg?v=e4589be0497a",15043],["assets/Audio/vo_s03_say.ogg?v=e4589be0497a",30619],["assets/Audio/vo_s04_lead.ogg?v=e4589be0497a",14041],["assets/Audio/vo_s04_say.ogg?v=e4589be0497a",31455],["assets/Audio/vo_s05_say.ogg?v=e4589be0497a",27118],["assets/Audio/vo_s06.ogg?v=e4589be0497a",47187],["assets/Audio/vo_s07.ogg?v=e4589be0497a",39270],["assets/Audio/vo_s08.ogg?v=e4589be0497a",39827],["assets/Audio/vo_s09.ogg?v=e4589be0497a",40880],["assets/Audio/vo_s10.ogg?v=e4589be0497a",45778],["assets/Audio/vo_s11.ogg?v=e4589be0497a",40373],["assets/Audio/vo_s12.ogg?v=e4589be0497a",23474],["assets/Audio/vo_s13.ogg?v=e4589be0497a",22900],["assets/Audio/vo_try_again.ogg?v=e4589be0497a",16726],["assets/Images/balloon_cover_0.webp?v=c4622a89fc0f",93034],["assets/Images/balloon_cover_1.webp?v=c4622a89fc0f",90044],["assets/Images/bg_sky.webp?v=c4622a89fc0f",43552],["assets/Images/fx_dum.webp?v=c4622a89fc0f",56180],["assets/Images/fx_dum_far.webp?v=c4622a89fc0f",35942],["assets/Images/fx_elephant.webp?v=c4622a89fc0f",1198826],["assets/Images/fx_elephant_still.webp?v=c4622a89fc0f",38022],["assets/Images/fx_hmm.webp?v=c4622a89fc0f",7856],["assets/Images/intro_rider.webp?v=c4622a89fc0f",203768],["assets/Images/intro_wings.webp?v=c4622a89fc0f",145726],["assets/Images/intro_wings.webp",145726],["assets/Images/obj_baby_crocs.webp?v=c4622a89fc0f",59444],["assets/Images/obj_balloons.webp?v=c4622a89fc0f",30514],["assets/Images/obj_bear.webp?v=c4622a89fc0f",35530],["assets/Images/obj_boat.webp?v=c4622a89fc0f",122660],["assets/Images/obj_ducks.webp?v=c4622a89fc0f",39178],["assets/Images/obj_elephant_sleep.webp?v=c4622a89fc0f",61320],["assets/Images/obj_fish.webp?v=c4622a89fc0f",57740],["assets/Images/obj_icecream.webp?v=c4622a89fc0f",30762],["assets/Images/obj_jhoola.webp?v=c4622a89fc0f",48026],["assets/Images/obj_lion_sleep.webp?v=c4622a89fc0f",77038],["assets/Images/obj_rabbit.webp?v=c4622a89fc0f",25940],["assets/Images/obj_swimming.webp?v=c4622a89fc0f",127220],["assets/Images/obj_wolf.webp?v=c4622a89fc0f",29388],["assets/Images/play_btn.svg?v=c4622a89fc0f",2645],["assets/Images/play_btn.svg",2645],["assets/Images/play_btn_disabled.svg?v=c4622a89fc0f",2655],["assets/Images/q1_rest.webp?v=c4622a89fc0f",115942],["assets/Images/q1_ride.webp?v=c4622a89fc0f",76420],["assets/Images/q1_swim.webp?v=c4622a89fc0f",111502],["assets/Images/q3_elephant.webp?v=c4622a89fc0f",148132],["assets/Images/q3_lion.webp?v=c4622a89fc0f",148938],["assets/Images/q3_wolf.webp?v=c4622a89fc0f",144856],["assets/Images/scn_bridge.webp?v=c4622a89fc0f",205096],["assets/Images/scn_cover.webp?v=c4622a89fc0f",226202],["assets/Images/scn_ducks.webp?v=c4622a89fc0f",224384],["assets/Images/scn_dum.webp?v=c4622a89fc0f",189142],["assets/Images/scn_fair.webp?v=c4622a89fc0f",219438],["assets/Images/scn_flowers.webp?v=c4622a89fc0f",155858],["assets/Images/scn_noori.webp?v=c4622a89fc0f",188956],["assets/Images/scn_path.webp?v=c4622a89fc0f",206336],["assets/Images/scn_q_bridge.webp?v=c4622a89fc0f",74122],["assets/Images/scn_q_ducks.webp?v=c4622a89fc0f",88910],["assets/Images/scn_q_fair.webp?v=c4622a89fc0f",92518],["assets/Images/scn_q_river.webp?v=c4622a89fc0f",76546],["assets/Images/scn_q_swing.webp?v=c4622a89fc0f",71606],["assets/Images/scn_q_tree.webp?v=c4622a89fc0f",61662],["assets/Images/scn_q_wolf.webp?v=c4622a89fc0f",71252],["assets/Images/scn_river.webp?v=c4622a89fc0f",217638],["assets/Images/scn_swing.webp?v=c4622a89fc0f",135210],["assets/Images/scn_title.webp?v=c4622a89fc0f",236574],["assets/Images/scn_tree.webp?v=c4622a89fc0f",149560],["assets/Images/scn_walk.webp?v=c4622a89fc0f",169234],["assets/Images/scn_wolf.webp?v=c4622a89fc0f",688084],["assets/UI/bgdeco_spark.svg",220],["assets/UI/bgdeco_star.svg",391],["assets/UI/bgdeco_star_o.svg",448],["assets/UI/end_screen.webp",20240],["assets/UI/favicon.ico",9036],["assets/UI/loader.webp",207538],["assets/UI/mascot.webp",6614],["assets/UI/mic.svg",5309],["assets/UI/mic_button.svg",1460],["assets/UI/new_landing_swiftee_anim.webp",1345868],["assets/UI/nudge_hand_new.svg",6860],["assets/UI/peeking.webp",557962],["assets/UI/peeking_talk_up.webp",1561680],["assets/UI/start_card.webp",1024],["assets/UI/start_mascot.webp",12566],["assets/UI/startnew_bg.webp",22512],["assets/UI/startnew_bg_plain.webp",19858],["assets/UI/sw_anim_rest.webp",7214],["assets/UI/sw_head_celebrate.webp",32852],["assets/UI/sw_head_celebrate_anim.webp",390546],["assets/UI/sw_head_hint.webp",29374],["assets/UI/sw_head_hint_anim.webp",435706],["assets/UI/sw_head_neutral.webp",25434],["assets/UI/sw_head_talking.webp",29412],["assets/UI/sw_head_tryagain.webp",39598],["assets/UI/sw_head_tryagain_anim.webp",429222],["assets/UI/sw_lg_celebrating_anim.webp",518146],["assets/UI/sw_lg_hint_anim.webp",878778],["assets/UI/train_spritesheet.webp",799966],["assets/UI/train_still.webp",154620],["assets/UI/celebration/cel_idle.webp",651146],["assets/UI/celebration/cel_shabaash.webp",684852],["assets/UI/celebration/cel_talk.webp",650742]];
 window.__hi03Blobs = window.__hi03Blobs || {};
 window.__hi03Local = (u)=> (window.__hi03Blobs && window.__hi03Blobs[u]) || u;
 function _hi03Preload(){
@@ -21457,9 +21692,8 @@ boot();
  });
  sync();
 })();
-</script><script>/* Cover sign (asked 2026-12-25): Tez rides in first (intro.js); when Swiftee's welcome line starts, the empty
-   wooden sign drops in on its ropes; when the line reaches «तेज़ चला मेले में» the words type onto the plank,
-   akshar by akshar, in time with the voice. Built by _tools/build_skill_HI02H02_L01_S01.py, which fills in:
+</script><script>/* Cover sign: Tez rides in first (intro.js); when Swiftee's welcome line reaches «तेज़ चला मेले में» the wooden
+   sign drops in on its ropes with the title already on it (2026-12-28: no typewriter). Built by _tools/build_skill_HI02H02_L01_S01.py, which fills in:
      [
  {
   "x": 0.20293757907593446,
@@ -21543,12 +21777,18 @@ boot();
     }
     return f;
   }
+  /* asked 2026-12-28: the board (title already on it, no typing) comes in only when the line says «तेज़ चला मेले में» */
+  /* the drop is heard (asked 2026-12-28): a whoosh as it falls, a soft knock as it settles on its ropes */
+  const sfx={};
+  function load(ctx,id){ fetch('assets/Audio/'+id+'.ogg').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(buf=>{sfx[id]=buf;}).catch(()=>{}); }
+  function hit(ctx,id,at,vol){ const buf=sfx[id]; if(!buf)return; try{ const g=ctx.createGain(); g.gain.value=vol; g.connect(ctx.destination);
+    const src=ctx.createBufferSource(); src.buffer=buf; src.connect(g); src.start(ctx.currentTime+at); }catch(e){} }
   function play(ctx){
     clearTimeout(fallback); cancelAnimationFrame(raf);
-    boardIn(); setTw(0);
-    if(still){ setTimeout(()=>setTw(1),CUES[0]); return; }
+    load(ctx,'sfx_whoosh'); load(ctx,'sfx_tap');
     const t0=ctx.currentTime;
-    const tick=()=>{ const t=(ctx.currentTime-t0)*1000; setTw(reach(t)); if(t<CUES[CUES.length-1]+200)raf=requestAnimationFrame(tick); else setTw(1); };
+    const tick=()=>{ if((ctx.currentTime-t0)*1000>=CUES[0]){ full(); if(!still){ hit(ctx,'sfx_whoosh',0,.55); hit(ctx,'sfx_tap',.62,.8); } }
+      else raf=requestAnimationFrame(tick); };
     raf=requestAnimationFrame(tick);
   }
   // the engine plays the welcome line as a Web Audio buffer: know it by its length, while the cover is up

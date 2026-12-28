@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 140">
+<defs>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9280"/><stop offset=".32" stop-color="#ff363a"/><stop offset=".75" stop-color="#de0a21"/><stop offset="1" stop-color="#990f19"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#464344"/><stop offset=".5" stop-color="#eeeae3"/><stop offset="1" stop-color="#655859"/></linearGradient>
+ <linearGradient id="rubber" x2="0" y2="1"><stop stop-color="#211a22"/><stop offset=".32" stop-color="#68616a"/><stop offset=".65" stop-color="#29252c"/><stop offset="1" stop-color="#0c0c12"/></linearGradient>
+ <g id="axle" stroke="#2e1c1b" stroke-width="4">
+ <path fill="url(#metal)" d="M58 50H168L139 88H87Z"/>
+ <rect x="60" y="89" width="108" height="17" rx="6" fill="url(#metal)"/>
+ <rect x="46" y="73" width="45" height="56" rx="13" fill="url(#rubber)"/>
+ <rect x="135" y="73" width="45" height="56" rx="13" fill="url(#rubber)"/>
+ <ellipse cx="60" cy="101" rx="13" ry="26" fill="#302a30"/><ellipse cx="60" cy="101" rx="6" ry="12" fill="url(#metal)"/>
+ </g>
+</defs>
+<path d="M55 54H171L135 96H91Z M429 54H545L509 96H465Z" fill="#534944" stroke="#281717" stroke-width="4"/><use href="#axle"/><use href="#axle" transform="translate(600 0) scale(-1 1)"/>
+<path fill="#a71419" stroke="#541215" stroke-width="5" d="M6 22Q6 62 67 68H533Q594 62 594 22Z"/>
+<path fill="url(#red)" stroke="#651015" stroke-width="5" d="M12 13Q29 6 78 19H522Q590 2 594 22Q585 50 522 53H78Q16 50 6 22Z"/>
+<path d="M18 21Q35 34 83 35H517Q565 34 582 21" stroke="#ffc6a4" fill="none" stroke-width="4" stroke-linecap="round"/>
+</svg>

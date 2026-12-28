@@ -2,42 +2,58 @@
 window.TCMM_GAME = {
  "questions": [
   {
-   "id": "Q4",
+   "id": "Q5",
    "kind": "pick",
-   "text": "तेज़ और नूरी ने नदी कैसे पार की?",
-   "voice": "../assets/Audio/vo_q4_prompt.ogg",
+   "text": "तेज़ और नूरी को नदी में क्या तैरते हुए दिखे?",
+   "voice": "../assets/Audio/vo_q5_prompt.ogg",
    "hint1": "../assets/Audio/vo_hint1.ogg",
-   "h3": "../assets/Audio/vo_q4_h3.ogg",
-   "ok": "../assets/Audio/vo_q4_ok.ogg",
+   "h3": "../assets/Audio/vo_q5_h3.ogg",
+   "ok": "../assets/Audio/vo_q5_ok.ogg",
    "options": [
     {
-     "label": "लकड़ी के पुल से",
-     "voice": "../assets/Audio/vo_q4_opt1.ogg",
-     "img": "scn_q_bridge",
-     "correct": true
+     "label": "बत्तख के बच्चे",
+     "voice": "../assets/Audio/vo_q5_opt1.ogg",
+     "img": "obj_ducks",
+     "correct": true,
+     "cues": [
+      260,
+      990,
+      1205
+     ]
     },
     {
-     "label": "नदी में तैरकर",
-     "voice": "../assets/Audio/vo_q4_opt2.ogg",
-     "img": "obj_swimming",
-     "emoji": "🏊"
+     "label": "छोटी मछलियाँ",
+     "voice": "../assets/Audio/vo_q5_opt2.ogg",
+     "img": "obj_fish",
+     "emoji": "🐟",
+     "cues": [
+      270,
+      585
+     ]
     },
     {
-     "label": "नाव में बैठकर",
-     "voice": "../assets/Audio/vo_q4_opt3.ogg",
-     "img": "obj_boat",
-     "emoji": "🛶"
+     "label": "मगरमच्छ के बच्चे",
+     "voice": "../assets/Audio/vo_q5_opt3.ogg",
+     "img": "obj_baby_crocs",
+     "emoji": "🐊",
+     "cues": [
+      270,
+      1040,
+      1235
+     ]
     }
    ],
    "cues": [
-    270,
-    755,
-    1059,
-    1453,
-    1745,
-    2085,
-    2445,
-    2835
+    290,
+    575,
+    800,
+    1200,
+    1355,
+    1615,
+    1895,
+    2215,
+    2530,
+    2975
    ],
    "page": 21,
    "celebPage": 22,
@@ -52,44 +68,58 @@ window.TCMM_GAME = {
    }
   },
   {
-   "id": "Q5",
+   "id": "Q4",
    "kind": "pick",
-   "text": "तेज़ और नूरी को नदी में क्या तैरते हुए दिखे?",
-   "voice": "../assets/Audio/vo_q5_prompt.ogg",
+   "text": "तेज़ और नूरी ने नदी कैसे पार की?",
+   "voice": "../assets/Audio/vo_q4_prompt.ogg",
    "hint1": "../assets/Audio/vo_hint1.ogg",
-   "h3": "../assets/Audio/vo_q5_h3.ogg",
-   "ok": "../assets/Audio/vo_q5_ok.ogg",
+   "h3": "../assets/Audio/vo_q4_h3.ogg",
+   "ok": "../assets/Audio/vo_q4_ok.ogg",
    "options": [
     {
-     "label": "बत्तख के बच्चे",
-     "voice": "../assets/Audio/vo_q5_opt1.ogg",
-     "img": "obj_ducks",
-     "correct": true
+     "label": "लकड़ी के पुल से",
+     "voice": "../assets/Audio/vo_q4_opt1.ogg",
+     "img": "scn_q_bridge",
+     "correct": true,
+     "cues": [
+      210,
+      770,
+      995,
+      1290
+     ]
     },
     {
-     "label": "छोटी मछलियाँ",
-     "voice": "../assets/Audio/vo_q5_opt2.ogg",
-     "img": "obj_fish",
-     "emoji": "🐟"
+     "label": "नदी में तैरकर",
+     "voice": "../assets/Audio/vo_q4_opt2.ogg",
+     "img": "obj_swimming",
+     "emoji": "🏊",
+     "cues": [
+      260,
+      555,
+      885
+     ]
     },
     {
-     "label": "मगरमच्छ के बच्चे",
-     "voice": "../assets/Audio/vo_q5_opt3.ogg",
-     "img": "obj_baby_crocs",
-     "emoji": "🐊"
+     "label": "नाव में बैठकर",
+     "voice": "../assets/Audio/vo_q4_opt3.ogg",
+     "img": "obj_boat",
+     "emoji": "🛶",
+     "cues": [
+      260,
+      606,
+      779
+     ]
     }
    ],
    "cues": [
-    290,
-    575,
-    800,
-    1200,
-    1355,
-    1615,
-    1895,
-    2215,
-    2530,
-    2975
+    270,
+    755,
+    1059,
+    1453,
+    1745,
+    2085,
+    2445,
+    2835
    ],
    "page": 24,
    "celebPage": 25,
@@ -115,18 +145,27 @@ window.TCMM_GAME = {
     {
      "label": "आइसक्रीम",
      "voice": "../assets/Audio/vo_q6_opt1.ogg",
-     "img": "obj_icecream"
+     "img": "obj_icecream",
+     "cues": [
+      300
+     ]
     },
     {
      "label": "गुब्बारे",
      "voice": "../assets/Audio/vo_q6_opt2.ogg",
-     "img": "obj_balloons"
+     "img": "obj_balloons",
+     "cues": [
+      290
+     ]
     },
     {
      "label": "झूला",
      "voice": "../assets/Audio/vo_q6_opt3.ogg",
      "img": "obj_jhoola",
-     "correct": true
+     "correct": true,
+     "cues": [
+      330
+     ]
     }
    ],
    "cues": [
@@ -153,24 +192,44 @@ window.TCMM_GAME = {
   {
    "id": "Q7",
    "kind": "text",
-   "text": "चरखी में बैठे तेज़ का चेहरा देखकर पता चलता है कि वह —",
+   "text": "चरखी में बैठे तेज़ का चेहरा देखकर हमें क्या पता चलता है?",
    "voice": "../assets/Audio/vo_q7_prompt.ogg",
    "hint1": "../assets/Audio/vo_q7_h1.ogg",
    "h3": "../assets/Audio/vo_q7_h3.ogg",
    "ok": "../assets/Audio/vo_q7_ok.ogg",
    "options": [
     {
-     "label": "बहुत ख़ुश और रोमांचित है",
+     "label": "वह खुश और रोमांचित है।",
      "voice": "../assets/Audio/vo_q7_opt1.ogg",
-     "correct": true
+     "correct": true,
+     "cues": [
+      280,
+      710,
+      1090,
+      1390,
+      2095
+     ]
     },
     {
-     "label": "डरा हुआ है",
-     "voice": "../assets/Audio/vo_q7_opt2.ogg"
+     "label": "वह डरा हुआ है।",
+     "voice": "../assets/Audio/vo_q7_opt2.ogg",
+     "cues": [
+      260,
+      695,
+      1045,
+      1350
+     ]
     },
     {
-     "label": "झूला पसंद नहीं आया",
-     "voice": "../assets/Audio/vo_q7_opt3.ogg"
+     "label": "उसे झूला पसंद नहीं आया।",
+     "voice": "../assets/Audio/vo_q7_opt3.ogg",
+     "cues": [
+      260,
+      570,
+      900,
+      1280,
+      1785
+     ]
     }
    ],
    "stim": "scn_swing",
@@ -184,9 +243,8 @@ window.TCMM_GAME = {
     1650,
     2215,
     2420,
-    2705,
+    2595,
     2845,
-    3050,
     3380
    ],
    "page": 30,
@@ -227,6 +285,12 @@ window.TCMM_GAME = {
      "img": "scn_q_fair",
      "voice": "../assets/Audio/vo_q8_item4.ogg"
     }
+   ],
+   "h3Cues": [
+    270,
+    3130,
+    7260,
+    11150
    ],
    "cues": [
     270,

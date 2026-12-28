@@ -19,7 +19,7 @@
      scripts. Everything after the first screen is loaded by game.js. -->
 <link rel="preload" as="image" href="river-fair.png" fetchpriority="high">
 <link href="fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=ride8">
+<link rel="stylesheet" href="style.css?v=river2">
 </head>
 <body>
 
@@ -50,7 +50,6 @@
           <use id="erasePath" href="#trailPath" stroke="black" stroke-width="24" fill="none" stroke-dasharray="0 99999"/>
         </mask>
       </defs>
-      <circle class="fair-lights" cx="876" cy="132" r="118" fill="none" stroke="#fff7aa" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 22.17"/>
       <g class="guide" fill="none" stroke-linecap="round">
         <use href="#trailPath" stroke="#fff8dd" stroke-width="7" stroke-opacity=".85" stroke-dasharray="16 21" mask="url(#ahead)"/>
       </g>
@@ -64,7 +63,7 @@
          the road and crossfades between them — see "the board's two
          drawings" there. The box itself is a point: the middle of the deck,
          which is what rides the route. -->
-    <div id="skate" class="skate" role="img" aria-label="स्केटबोर्ड पर नूरी और तेज़">
+    <div id="skate" class="skate" role="img" aria-label="स्केटबोर्ड">
       <img id="skateSide" class="skate-side" src="Assets/Story elements/Skateboard horizontal.png" alt="">
       <img id="skateTop"  class="skate-top"  src="Assets/Story elements/Skateboard diagonal.png"  alt="">
     </div>
@@ -159,10 +158,9 @@
             </g>
           </svg>
         </h1>
-        <div class="fair-ready" role="img" aria-label="हाथ में स्केटबोर्ड लिए तेज़"></div>
-        <div class="fair-riders duo" role="img" aria-hidden="true"></div>
+        <div class="fair-riders duo" role="img" aria-label="स्केटबोर्ड"></div>
       </div>
-      <div class="companions" role="group" aria-label="तेज़ का साथी चुनिए">
+      <div class="companions" role="group" aria-label="अपना खिलाड़ी चुनिए">
         <div class="choices">
           <button type="button" data-friend="tiger" aria-label="बाघ"><i></i></button>
           <button type="button" data-friend="elephant" aria-label="हाथी"><i></i></button>
@@ -179,6 +177,6 @@
 <script src="swiftpal-bridge.js?v=1"></script>
 <script src="xapi.js?v=2"></script>
 <script src="questions.js?v=afd5ff16af"></script>
-<script src="game.js?v=ride8"></script>
+<script src="game.js?v=river2"></script>
 </body>
 </html>
