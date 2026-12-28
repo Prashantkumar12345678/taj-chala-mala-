@@ -45,10 +45,16 @@ const A = {
   bgm:        'Assets/Audio/TCMM BGM 1.mp3',
   plaquePop:  'Assets/Audio/Question Template pop.mp3',
   stickerPop: 'Assets/Audio/Stickers POP sound.mp3',
+  optPop:     '../assets/Audio/sfx_pop.ogg',
   skateboard: 'Assets/Audio/Skateboard.mp3',
   celebration:'Assets/Audio/Celebration 1.mp3',
   leaves:     'Assets/Audio/Shedding leaves.mp3',
   drum:       'Assets/Audio/Drum.mp3',
+  /* title screen: each friend pops in, the picked one whooshes onto the board and lands (asked 2026-12-28) */
+  greetings: {tiger:'tiger-cub-call.wav', elephant:'baby-elephant-call.wav', rabbit:'bunny-squeaks.wav'},
+  tigerRun: 'tiger-run.wav', elephantWalk: 'elephant-walk.wav', rabbitHop: 'rabbit-hop.wav',
+  friendJump: '../assets/Audio/sfx_whoosh.ogg',
+  friendLand: '../assets/Audio/sfx_tap.ogg',
   /* Said once per question, after the last option has been dealt and named:
      everything is on the table, now choose. It is the line that opens the
      options up — nothing is tappable until it has been heard out.         */
@@ -177,6 +183,7 @@ const Audio2 = (() => {
   let unlocked = false;
   let musicOn  = true;
   let bgm = null;
+  let greetingSound = null;
   let voice = null;           // currently playing narration
   let voiceCut = null;        // tears down the line in flight without reporting it
   let bgmHushed = false;      // the finale film owns the sound while it runs
@@ -222,7 +229,7 @@ const Audio2 = (() => {
 
   return {
     preload(){
-      const all = [A.bgm, A.plaquePop, A.stickerPop, A.skateboard, A.celebration,
+      const all = [...Object.values(A.greetings), A.tigerRun, A.elephantWalk, A.rabbitHop, A.bgm, A.plaquePop, A.stickerPop, A.skateboard, A.celebration,
                    A.leaves, A.drum, A.choose, ...A.correct, ...A.praise];
       if(A.wrong) all.push(A.wrong);
       QUESTIONS.forEach(q => {
@@ -267,6 +274,10 @@ const Audio2 = (() => {
        moment — the option cards used to, and now arrive in silence so that
        their names are the only thing to listen to — but a rapid-fire effect
        needs this rather than sfx(), so it is kept for the next one.        */
+    greet(animal){
+      if(document.hidden) return;
+      greetingSound = this.pop(A.greetings[animal], voice ? .13 : .38);
+    },
     pop(path, volume){
       if(!unlocked) return null;
       const a = get(path).cloneNode();
@@ -326,7 +337,8 @@ const Audio2 = (() => {
 
     /* narration — only one voice line at a time */
     say(path, { volume = 1, onend } = {}){
-      this.hush();
+      if(greetingSound) greetingSound.volume = .13;
+      this.hush(true);
       const a = play(path, { volume });
       if(!a) { if(onend) onend(); return null; }
       voice = a;
@@ -365,7 +377,8 @@ const Audio2 = (() => {
       arm();
       return a;
     },
-    hush(){
+    hush(keepGreeting = false){
+      if(!keepGreeting){ stop(greetingSound); greetingSound = null; }
       if(voiceCut) voiceCut();          // a line that is cut short never reports back
       stop(voice); voice = null;
     },
@@ -1164,7 +1177,8 @@ function revealOptions(my){
   clearTimeout(namingTimer);
   /* pictures and text answers are named one by one, each with its own voice (the text question's line
      now stops at «कि वह», asked 2026-12-28); the order task's line says what to do - it goes live. */
-  namingTimer = setTimeout(() => q.kind !== 'order' ? introduce(my, namingAt) : deal(my, 0), AFTER_QUESTION);
+  /* every kind is dealt silently now, as in the lesson's G1-G3: no option is said before a 2nd wrong tap (asked 2026-12-28) */
+  namingTimer = setTimeout(() => deal(my, 0), AFTER_QUESTION);
 }
 
 /* text and order tasks: their line already says what to do - the cards are dealt one by one, then live */
@@ -1173,6 +1187,7 @@ function deal(my, i){
   const cards = [...elQOpts.querySelectorAll('.opt')];
   if(i >= cards.length){ goLive(my, true); return; }
   popIn(cards[i]);
+  Audio2.pop(A.optPop, .6);          /* each option lands with a pop (asked 2026-12-28) */
   namingTimer = setTimeout(() => deal(my, i + 1), i === cards.length - 1 ? 520 : OPT_DEAL);
 }
 
@@ -1260,9 +1275,9 @@ function walkOptions(my, done){
 let correctTurn = 0;
 // Keep the selected riders and the current landmark visible during feedback.
 function revealMapAnswer(q, my){
-  showLayer('map');
-  world.classList.remove('soft');
-  // no zoom on the fair for Q6, before or after the answer (asked 2026-12-28 «focus nhi karna»)
+  /* the answer line is said over the question itself - no trip to the map first; the map comes back only
+     for the confetti at this stop and the ride on (asked 2026-12-28) */
+  if(q._helped){ setTimeout(() => { if(alive(my)) nextStep(); }, 300); return; }
   Audio2.say(q.ok, { onend: () => {
     if(alive(my)) setTimeout(() => { if(alive(my)) nextStep(); }, 400);
   } });
@@ -1295,13 +1310,15 @@ function pick(i){
       Audio2.sfx(A.correct[correctTurn++ % A.correct.length], 0.7);
       orderNext++;
       const last = orderNext >= q.items.length;
-      Audio2.say(opt.voice, { onend: () => {
+      /* a placed picture is not said again (asked 2026-12-28): the hand's hint already named it */
+      setTimeout(() => {
         if(!alive(my)) return;
         /* each picture is its own little question (asked 2026-12-28): once one is placed - by the child or after
            the hand showed it - the help stops and the ladder starts again for the next one */
         if(!last){ wrongCount = 0; answering = true; return; }
+        q._helped = false;
         revealMapAnswer(q, my);
-      } });
+      }, 700);
       return;
     }
     elQOpts.querySelectorAll('.opt').forEach(n => {
@@ -1313,6 +1330,15 @@ function pick(i){
     const r = node._home;
     sparkle(r.x + r.w / 2, r.y + r.h / 2, 22);
     Audio2.sfx(A.correct[correctTurn++ % A.correct.length], 0.85);
+    if(wrongCount >= 3){
+      q._helped = true;
+      setTimeout(() => {
+        if(!alive(my)) return;
+        Audio2.say(A.praise[0], { onend: () => { if(alive(my)) revealMapAnswer(q, my); } });
+      }, 500);
+      return;
+    }
+    q._helped = false;
     /* the answer's own words, then the PDF's «शाबाश! …» line for this question */
     setTimeout(() => {
       if(!alive(my)) return;
@@ -1341,7 +1367,9 @@ function pick(i){
       else walkOptions(my, reopen);
     } else if(q.kind === 'order'){
       /* order task, 3rd wrong: only the hand on the next picture - no line that tells the whole order (asked 2026-12-28) */
-      showNudge(); reopen();
+      showNudge();
+      const it = q.items[orderNext];
+      if(it && it.voice) Audio2.say(it.voice, { onend: reopen }); else reopen();
     } else { showNudge(); Audio2.say(q.h3, { onend: reopen }); }
   }, 640);
 }
@@ -1527,7 +1555,7 @@ async function runStep(i){
 
 
     /* Q6 asks what Tez liked at the fair: zooming on the wheel would give «झूला» away (asked 2026-12-28) */
-    const view = q.id === 'Q6' ? null : views[step.qi];
+    const view = (q.id === 'Q6' || q.id === 'Q7') ? null : views[step.qi];   /* Q7: no zoom on the swing either */
     focusStop(step.qi, view);
     await sleep(reducedMotion.matches || !view ? 500 : 2350);
     if(!alive(my)) return;
@@ -1823,6 +1851,7 @@ elGate.querySelectorAll('[data-friend]').forEach(button=>{
     title.animate([{translate:'-50% 0'},{translate:'-50% -130%'}],
       {duration:reduced?0:380,easing:'ease-in',fill:'forwards'});
     elGate.classList.add('boarding');
+    Audio2.pop(A.friendJump,.7);
     const jump=friend.animate([
       {transform:'translate('+dx+'px,'+dy+'px)'},
       {transform:'translate('+dx*.5+'px,'+(dy*.5-innerHeight*.16)+'px)',offset:.48},
@@ -1831,9 +1860,15 @@ elGate.querySelectorAll('[data-friend]').forEach(button=>{
       {transform:'none'}
     ],{duration:reduced?1:850,easing:'ease-in-out',fill:'backwards'});
     jump.finished.then(()=>{
+      Audio2.pop(A.friendLand,.8);
       Audio2.sfx(A.correct[0],.6);
-      if(!reduced)fairBoard.animate([{transform:'none'},{transform:'translateX(105vw)'}],
-        {delay:350,duration:1450,easing:'ease-in',fill:'forwards'});
+      if(!reduced){
+        fairBoard.animate([{transform:'none'},{transform:'translateX(105vw)'}],
+          {delay:350,duration:1450,easing:'ease-in',fill:'forwards'});
+        /* the board rolls off with its own sound, cut once it is off screen */
+        setTimeout(()=>Audio2.loopSfx(A.skateboard,.7),350);
+        setTimeout(()=>Audio2.stopSfx(A.skateboard),1800);
+      }
       setTimeout(()=>beginGame(false),reduced?650:1800);
     });
   });
@@ -1867,8 +1902,55 @@ window.TCMMGame = {
   parkSkate(0);
   showLayer('map');
   runStep(0);
-  /* the title screen's own line (studio, asked 2026-12-28) - only while the child is still choosing */
-  setTimeout(() => { if(!mapPair && !gameStarted){ Audio2.unlock(); Audio2.say('../assets/Audio/vo_game_title.ogg'); } }, 900);
+  const friendsIn = [...elGate.querySelectorAll('[data-friend]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const choosing = () => !mapPair && !gameStarted && elGate.isConnected;
+  const later = (ms, action) => setTimeout(() => { if(choosing()) action(); }, ms);
+  function greet(button){
+    button.classList.add('greeting');
+    Audio2.greet(button.dataset.friend);
+    setTimeout(() => button.classList.remove('greeting'), 960);
+  }
+  function arrive(button, cycles, cycleMs, sound){
+    const duration = cycles * cycleMs;
+    button.style.setProperty('--cycle', cycleMs+'ms');
+    button.classList.replace('waiting','arriving');
+    const entrance = button.animate([
+      {transform:'translateX('+ (innerWidth-button.getBoundingClientRect().left+20) +'px)'},
+      {transform:'translateX(-2%)',offset:.93},
+      {transform:'none'}
+    ], {duration,easing:'cubic-bezier(.32,0,.62,1)'});
+    // Each clip covers one six-frame stride, including its landing.
+    for(let i=0;i<cycles;i++) later(i*cycleMs,()=>{
+      if(button.classList.contains('arriving')) Audio2.pop(sound,.56);
+    });
+    entrance.onfinish = () => {
+      button.classList.remove('arriving');
+      button.disabled=false;
+      if(choosing()) greet(button);
+    };
+  }
+  if(!calm){
+    const poses=new Image();
+    poses.src='gestures.png';
+    friendsIn.forEach(button=>{button.disabled=true;button.classList.add('waiting');});
+    const sheet=new Image();
+    sheet.src='arrivals.png';
+    sheet.decode().then(()=>{
+      later(350,()=>{Audio2.unlock();arrive(friendsIn[0],3,400,A.tigerRun);});
+      later(1600,()=>arrive(friendsIn[1],2,800,A.elephantWalk));
+      later(3250,()=>arrive(friendsIn[2],3,400,A.rabbitHop));
+      function wave(i){
+        greet(friendsIn[i]);
+        later(4000,()=>wave((i+1)%friendsIn.length));
+      }
+      later(7400,()=>wave(0));
+    }).catch(()=>friendsIn.forEach(button=>{
+      button.disabled=false;
+      button.classList.remove('waiting');
+    }));
+  }
+  later(calm?500:4650,()=>{Audio2.unlock();Audio2.say('../assets/Audio/vo_game_title.ogg');});
   /* the first screen first: nothing else is asked for until it has arrived */
   if(document.readyState === 'complete') loadTheRest();
   else window.addEventListener('load', loadTheRest, { once: true });

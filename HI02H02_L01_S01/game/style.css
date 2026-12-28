@@ -247,7 +247,7 @@ html,body{
   display:flex; align-items:center; justify-content:center;
   font-family:'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;
   font-weight:800;
-  font-size:80px;
+  font-size:82px;
   line-height:1.2;
   color:#fff;
   text-align:center;
@@ -658,8 +658,8 @@ html,body{
 .q-stim img{ width:100%; height:100%; object-fit:cover; display:block; }
 .q-slot{ position:absolute; border:6px dashed #4b9bb7; border-radius:28px; background:#c2e9f4; display:flex; align-items:center; justify-content:center; box-sizing:border-box; }
 .q-slot .num{ width:84px; height:84px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:52px; color:#185884; box-shadow:0 4px 10px rgba(0,0,0,.2); }
-.q-text.long{ font-size:66px; }
-.q-text.compact{ font-size:58px; }
+.q-text.long{ font-size:68px; }
+.q-text.compact{ font-size:60px; }
 
 
 
@@ -718,3 +718,39 @@ html,body{
 
 /* the question's closing ? / । stands a little apart from its word (asked 2026-12-28) */
 .q-text .q-punct{ margin-left:.12em; }
+
+/* Each button carries the moving ground shadow. Sprite frames move above it. */
+.choices button.waiting{visibility:hidden}
+.choices button.arriving i,.choices button.greeting i{background:none}
+.arriving .eyes,.greeting .eyes{visibility:hidden}
+.choices .arriving i::before,.choices .greeting i::before{
+ content:"";position:absolute;inset:0;pointer-events:none;transform-origin:bottom;
+}
+.choices .arriving i::before{
+ background:url(arrivals.png) 0 var(--row,0%) / 600% 300% no-repeat;
+ animation:stride var(--cycle) steps(6) infinite;
+ transform:translateY(4%) scale(1.06);
+}
+.choices .arriving[data-friend=elephant]{--row:50%}
+.choices .arriving[data-friend=rabbit]{--row:100%}
+.choices .arriving[data-friend=rabbit] i::before{animation:stride var(--cycle) steps(6) infinite,leap var(--cycle) ease-in-out infinite}
+.choices .arriving[data-friend=rabbit] i::after{animation:groundShadow var(--cycle) ease-in-out infinite}
+@keyframes stride{to{background-position-x:120%}}
+@keyframes leap{0%,100%{translate:0 0}45%{translate:0 -17%}}
+@keyframes groundShadow{45%{scale:.68;opacity:.55}}
+.choices .greeting i::before{
+ background:url(gestures.png) var(--col,0%) 0 / 300% 300% no-repeat;
+ animation:hello 960ms steps(1) both;
+}
+.choices [data-friend=elephant]{--col:50%}
+.choices [data-friend=rabbit]{--col:100%}
+.choices .greeting[data-friend=rabbit] i::before{animation:hello 960ms steps(1) both,leap 960ms ease-in-out}
+@keyframes hello{
+ 0%,84%{background-position-y:0%;transform:translateY(8%) scale(1.09);clip-path:inset(0 0 6%)}
+ 16%,67%{background-position-y:50%;transform:translateY(9%) scale(1.07);clip-path:inset(0 0 6%)}
+ 33%{background-position-y:100%;transform:translateY(6%) scale(1.04);clip-path:inset(0)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .choices button:not(.arriving) i{animation:choiceBreath var(--blink) ease-in-out infinite}
+ @keyframes choiceBreath{50%{scale:1 1.014}}
+}
