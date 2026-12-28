@@ -1959,3 +1959,7 @@ window.TCMMGame = {
   if(document.readyState === 'complete') loadTheRest();
   else window.addEventListener('load', loadTheRest, { once: true });
 })();
+
+/* iPad Safari ignores user-scalable=no: a pinch is stopped here (taps are untouched) - asked 2026-12-28 */
+['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive:false }));
+document.addEventListener('touchmove', e => { if(e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });

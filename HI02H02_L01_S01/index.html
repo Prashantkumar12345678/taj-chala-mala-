@@ -4771,6 +4771,12 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting):not(:disabled){ a
 .ra-mic.mx-mic{ margin-top:-48px; }
 
 
+html, body, body *{ touch-action:manipulation; -webkit-user-select:none !important; user-select:none !important;
+  -webkit-touch-callout:none !important; -webkit-tap-highlight-color:transparent !important; caret-color:transparent; }
+body{ cursor:default; }
+input, textarea, select{ -webkit-user-select:auto !important; user-select:auto !important; caret-color:auto; }
+
+
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/scn_title.webp?v=c4622a89fc0f"><link rel="preload" as="image" href="assets/Images/scn_tree.webp?v=c4622a89fc0f"><style id="swcKitCss">
 
@@ -5867,7 +5873,8 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting):not(:disabled){ a
       ],
       "img": "q1_ride"
      }
-    ]
+    ],
+    "h3_tap_ms": 6100
    },
    "dev_group": "Guided questions · PDF p18–20",
    "dev_short": "Guided 1",
@@ -5916,6 +5923,7 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting):not(:disabled){ a
       ]
      }
     ],
+    "h3_tap_ms": 5470,
     "stim_img": "scn_walk"
    },
    "dev_group": "Guided questions · PDF p18–20",
@@ -5970,7 +5978,8 @@ body.is-start #startGate #sgBtn.lt-play-shown:not(.sg-waiting):not(:disabled){ a
       ],
       "img": "q3_elephant"
      }
-    ]
+    ],
+    "h3_tap_ms": 4730
    },
    "dev_group": "Guided questions · PDF p18–20",
    "dev_short": "Guided 3",
@@ -7722,6 +7731,8 @@ function _placeNudge(el, nh){
   /* [TCMM 2026-12-28] stacked word cards (G2): below the card is ON the next card - the fingertip rests inside
      the answer's own lower edge instead, clear of its words */
   if(el.closest && el.closest(".eq-textonly")) below = top + h - 22;
+  /* picture cards (G1, G3): a little higher, the fingertip on the card's lower edge - still under the words (asked 2026-12-28) */
+  else if(el.closest && el.closest(".eq-pics")) below = top + h - 10;
   nh.style.top = below + "px";
 }
 
@@ -8037,7 +8048,11 @@ function mountTapOptions({slide, host, signalName, stimulus, options, isCorrect,
       // stopNudge() FIRST kills any flow-nudge timer already in flight, so it cannot fire a moment
       // later and drag the hand off the answer (see the [27e] guard in startNudge).
       stopNudge();
-      handOnAnswer(el, slide);
+      /* EVIDENCE_QA: the hand waits for «इस पर टैप कीजिए» in hint 3 (asked 2026-12-28) - not if the child taps first */
+      const _tapMs = slide.type === "EVIDENCE_QA" && slide.data && slide.data.h3_tap_ms;
+      if(_tapMs) setTimeout(()=>{ if(CARD.slides[state.idx] === slide && !state.locked && el.isConnected
+                                    && !el.classList.contains("correct")) handOnAnswer(el, slide); }, _tapMs);
+      else handOnAnswer(el, slide);
     }
     SwiftPAL.emit("answer_revealed", { slide_id: slide.id, phase: slide.phase, attempts: state.attempts, reason });
     // speak hint2 (the rung that NAMES the answer), then wait for the child — no auto-advance.
@@ -21838,5 +21853,9 @@ boot();
   else new MutationObserver((m,o)=>{ if(document.body.classList.contains('loaded')){o.disconnect();arm();} })
         .observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
+
+/* iPad Safari ignores user-scalable=no: a pinch is stopped here (taps are untouched) - asked 2026-12-28 */
+['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive:false }));
+document.addEventListener('touchmove', e => { if(e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });
 </script></body>
 </html>

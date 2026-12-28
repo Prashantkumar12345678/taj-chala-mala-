@@ -964,7 +964,8 @@
       ],
       "img": "q1_ride"
      }
-    ]
+    ],
+    "h3_tap_ms": 6100
    },
    "dev_group": "Guided questions · PDF p18–20",
    "dev_short": "Guided 1",
@@ -1013,6 +1014,7 @@
       ]
      }
     ],
+    "h3_tap_ms": 5470,
     "stim_img": "scn_walk"
    },
    "dev_group": "Guided questions · PDF p18–20",
@@ -1067,7 +1069,8 @@
       ],
       "img": "q3_elephant"
      }
-    ]
+    ],
+    "h3_tap_ms": 4730
    },
    "dev_group": "Guided questions · PDF p18–20",
    "dev_short": "Guided 3",

@@ -754,3 +754,9 @@ html,body{
  .choices button:not(.arriving) i{animation:choiceBreath var(--blink) ease-in-out infinite}
  @keyframes choiceBreath{50%{scale:1 1.014}}
 }
+
+/* touch screens (asked 2026-12-28): no double-tap zoom, no blue select / copy menu, no tap flash, no text cursor.
+   Only how things look on touch - every tap still reaches its card. */
+html, body, body *{ touch-action:manipulation; -webkit-user-select:none !important; user-select:none !important;
+  -webkit-touch-callout:none !important; -webkit-tap-highlight-color:transparent !important; caret-color:transparent; }
+body{ cursor:default; }
